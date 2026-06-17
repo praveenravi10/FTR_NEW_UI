@@ -1,0 +1,182 @@
+<style>
+  main .form-control {
+    height: 43px;
+    font-size: 14px;
+  }
+</style>
+<main class="container mainTop mb-0 pb-5 mt-1" id="errorContent" style="display: none;">
+
+</main>
+<main class="container mainTop mb-0 pb-5 mt-1" *ngIf="objsessionHelper.UserDetail.UserType == 'MASTER'">
+  <form class="row" [formGroup]="Users" (ngSubmit)="validateAllFormFields(Users) && Users.valid && CreateNewUser();">
+    <div class="col-12">
+      <h6 class="border-bottom pb-2 mb-4"><b>Create User</b></h6>
+    </div>
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="FirstName" class="form-label">First Name</label>
+        <input type="text" class="form-control" id="FirstName" formControlName="FirstName"
+          [ngClass]="{'is-invalid':Users.get('FirstName').touched && Users.get('FirstName').invalid}">
+        <div class="invalid-feedback">
+          <div>First Name is required.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="LastName" class="form-label">Last Name</label>
+        <input type="text" class="form-control" id="LastName" formControlName="LastName"
+          [ngClass]="{'is-invalid':Users.get('LastName').touched && Users.get('LastName').invalid}">
+        <div class="invalid-feedback">
+          <div>Last Name is required.</div>
+        </div>
+      </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="EmailId" class="form-label">EmailID</label>
+        <input type="text" class="form-control" id="EmailId" formControlName="EmailId" (keyup)="ClearError();"
+          [ngClass]="{'is-invalid':Users.get('EmailId').touched && Users.get('EmailId').invalid}">
+        <div *ngIf="Users.get('EmailId').touched && Users.get('EmailId').invalid" class="invalid-feedback">
+          <div *ngIf="Users.get('EmailId').errors.required">Email is required.</div>
+          <div *ngIf="Users.get('EmailId').errors.email">Email is not valid.</div>
+        </div>
+        <div *ngIf="emailExists" style="color: #dc3545; width: 100%; font-size: 13px;">
+          <div>EmailID already exists, please try with new one.</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="Designation" class="form-label">Designation</label>
+        <input type="text" class="form-control" id="Designation" formControlName="Designation"
+          [ngClass]="{'is-invalid':Users.get('Designation').touched && Users.get('Designation').invalid}">
+        <div class="invalid-feedback">
+          <div>Designation is required.</div>
+        </div>
+      </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="Password" class="form-label">Password</label>
+        <input type="Password" class="form-control" id="Password" formControlName="Password"
+          [ngClass]="{'is-invalid':Users.get('Password').touched && Users.get('Password').invalid}">
+        <div *ngIf="Users.get('Password').touched && Users.get('Password').invalid" class="invalid-feedback">
+          <div *ngIf="Users.get('Password').errors.required">Password is required.</div>
+          <div *ngIf="Users.get('Password').hasError('minlength')">Password must have atleast 6 charcters</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="mb-4">
+        <label for="ConfirmPassword" class="form-label">Confirm Password</label>
+        <input type="Password" class="form-control" id="ConfirmPassword" formControlName="ConfirmPassword"
+          [ngClass]="{'is-invalid':Users.get('ConfirmPassword').touched && Users.get('ConfirmPassword').invalid}">
+        <div *ngIf="Users.get('ConfirmPassword').touched && Users.get('ConfirmPassword').invalid"
+          class="invalid-feedback">
+          <div *ngIf="Users.get('ConfirmPassword').errors.required">ConfirmPassword is required.</div>
+          <div *ngIf="Users.get('ConfirmPassword').hasError('minlength')">ConfirmPassword must have atleast 6 charcters
+          </div>
+          <div *ngIf="Users.get('ConfirmPassword').errors.mustMatch">Password and confirm password not matching</div>
+        </div>
+      </div>
+    </div>
+    <div class="clearfix"></div>
+    <div class="col-2 customFile">
+      <label class="form-label w-100">ProfilePic</label> 
+      <input class="form-control border-0" type="file" id="profilepic" placeholder="List Name"
+        (change)="UploadFile($event, 'profilepic');" />
+      <label class="d-inline-block">
+        <span>
+          <label for="profilepic" id="profilepicPhoto">
+            <img id='profilepicUploadFile' [src]="fileImage" />
+          </label>
+          <small id="profilepicLbl">Upload File</small>
+        </span>
+      </label>
+      <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('profilepic');" id="profilepicDelete">
+        <i class="far fa-times-circle"></i>
+      </label>
+    </div>
+    <div class="col-2 customFile">
+      <label class="form-label w-100">Signature</label>
+      <input class="form-control border-0" type="file" id="signature" placeholder="List Name"
+        (change)="UploadFile($event, 'signature');" />
+      <label class="d-inline-block">
+        <span>
+          <label for="signature" id="signaturePhoto">
+            <img id='signatureUploadFile' [src]="fileImage" />
+          </label>
+          <small id="signatureLbl">Upload File</small>
+        </span>
+      </label>
+      <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('signature');" id="signatureDelete">
+        <i class="far fa-times-circle"></i>
+      </label>
+    </div>
+    <!-- <div class="col-3">
+      <div class="mb-4 customFile">
+        <label class="form-check-label">Access to:</label>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="PrilmReportWriter">
+          <label class="form-check-label" for="PrilmReportWriter">
+            Preliminary Report Writer
+          </label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="DetailReportWriter">
+          <label class="form-check-label" for="DetailReportWriter">
+            Detailed Report Writer
+          </label>
+        </div>
+      </div>
+    </div> -->
+    <!-- <div class="col-2">
+      <label class="form-check-label" for="">Is Active</label>
+      <div class="form-check form-switch mt-1 mb-0">
+        <input class="form-check-input" type="checkbox" role="switch" id="IsActive">
+      </div>
+    </div> -->
+    <div class="clearfix"></div>
+    <div class="col-8">
+      <div class="mb-4 float-end">
+        <button class="btn btn-primary btn-md" type="submit">Save</button>
+        <button class="btn btn-primary btn-md save" style="display: none;" id="save" type="button"></button>
+      </div>
+    </div>
+  </form>
+  <ul id="FileSource" style="display: none;"></ul>
+</main>
+
+<!-- Photo Modal -->
+<div class="modal fade" id="photoModal" aria-labelledby="photoModalLabel" aria-hidden="true"
+  *ngIf="objsessionHelper.UserDetail.UserType == 'MASTER'">
+  <div class="modal-dialog  modal-dialog-centered modal-md ">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="PhotoViewer" [src]="resetImage" class="img-responsive w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal" id="successModal" aria-labelledby="successModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog  modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-5 mb-4 text-center">
+        <img [src]="tickMarkImage" class="img-responsive mt-5 pt-4 mb-5" width="12%"
+          id="modelImage" />
+        <h5 class="mb-5 pb-5" id="modelText"></h5>
+      </div>
+    </div>
+  </div>
+</div>

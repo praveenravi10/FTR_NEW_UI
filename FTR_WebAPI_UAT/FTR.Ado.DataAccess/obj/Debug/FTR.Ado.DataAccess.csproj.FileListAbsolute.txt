@@ -1,0 +1,139 @@
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportSource.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.Shared.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\EPPlus.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\EPPlus.Interfaces.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\EPPlus.System.Drawing.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\itextsharp.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\log4net.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\PdfSharp.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.DataDefModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ClientDoc.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ReportDefModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.Controllers.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommLayer.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.DataSetConversion.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.Prompting.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.XmlSerialize.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CubeDefModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommonObjectModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ObjectFactory.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommonControls.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\stdole.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\EPPlus.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\itextsharp.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\log4net.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\PdfSharp.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.resources.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.Charting.resources.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.csprojResolveAssemblyReference.cache
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportSource.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.Shared.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.Interfaces.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.System.Drawing.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\itextsharp.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\log4net.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.DataDefModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ClientDoc.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ReportDefModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.Controllers.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommLayer.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.DataSetConversion.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.Prompting.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.XmlSerialize.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CubeDefModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommonObjectModel.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ObjectFactory.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommonControls.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\stdole.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\itextsharp.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\log4net.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.xml
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.resources.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.Charting.resources.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.csprojResolveAssemblyReference.cache
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.pdb
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.pdb
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.CrystalReports.Engine.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportSource.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.Shared.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.Interfaces.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.System.Drawing.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\itextsharp.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.DataDefModel.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ClientDoc.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ReportDefModel.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.Controllers.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommLayer.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.DataSetConversion.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.Prompting.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.XmlSerialize.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CubeDefModel.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommonObjectModel.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.ObjectFactory.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\CrystalDecisions.ReportAppServer.CommonControls.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\stdole.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.pdb
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.xml
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\itextsharp.xml
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.xml
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.xml
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.xml
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.resources.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.Charting.resources.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.pdb
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.csprojResolveAssemblyReference.cache
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.csprojResolveAssemblyReference.cache
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.Ado.DataAccess.pdb
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.Interfaces.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.System.Drawing.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\itextsharp.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\log4net.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\stdole.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\FTR.BusinessObjects.pdb
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\EPPlus.xml
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\itextsharp.xml
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\log4net.xml
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\Newtonsoft.Json.xml
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.xml
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\PdfSharp.Charting.xml
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.resources.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\bin\Debug\de\PdfSharp.Charting.resources.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.dll
+C:\Praveen WorkSpace\FTR\FTR_WebAPI_UAT\FTR.Ado.DataAccess\obj\Debug\FTR.Ado.DataAccess.pdb

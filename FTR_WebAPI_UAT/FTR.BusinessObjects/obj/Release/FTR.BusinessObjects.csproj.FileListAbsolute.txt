@@ -1,0 +1,13 @@
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.BusinessObjects\bin\Release\FTR.BusinessObjects.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.BusinessObjects\bin\Release\FTR.BusinessObjects.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.csprojResolveAssemblyReference.cache
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.BusinessObjects\bin\Release\FTR.BusinessObjects.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.BusinessObjects\bin\Release\FTR.BusinessObjects.pdb
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.dll
+D:\Dhivakar\FTR Report Writer\FTRProjects\FTR_WebAPI_UAT\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.pdb
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.BusinessObjects\bin\Release\FTR.BusinessObjects.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.BusinessObjects\bin\Release\FTR.BusinessObjects.pdb
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.dll
+C:\Thirumurugan\Application Codes\1. UAT\FTR UAT Merge\FTR_WebAPI_UAT\FTR.BusinessObjects\obj\Release\FTR.BusinessObjects.pdb

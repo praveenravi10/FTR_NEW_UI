@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-NetTCPConnection -LocalPort 4200 -ErrorAction SilentlyContinue)",
+      "Bash(npx ng *)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(powershell -Command \"if \\(Test-Path 'D:\\\\SW_Projects_AI\\\\FTR_ReportWriter_WEB_NewVersion\\\\ng-serve.log'\\) { Get-Content 'D:\\\\SW_Projects_AI\\\\FTR_ReportWriter_WEB_NewVersion\\\\ng-serve.log' -Tail 40 } else { 'NO LOG' }\")",
+      "PowerShell($f='C:\\\\Users\\\\naveenk\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--SW-Projects-AI-FTR-ReportWriter-WEB-NewVersion\\\\e5da60a6-579e-461b-8b53-0dca9e77ae92\\\\tasks\\\\bdk79h5qf.output'; Write-Output \\(\"LastWrite: \" + \\(Get-Item $f\\).LastWriteTime\\); Get-Content $f -Tail 30)",
+      "Bash(node -e ' *)",
+      "Bash(xargs grep -ln \"class WebConfig\\\\|WebConfig {\")",
+      "mcp__Claude_in_Chrome__list_connected_browsers",
+      "Read(//c/Thirumurugan/Application Codes/1. UAT/FTR CHECK/FTR_WEB_Angular17/FTR_WEB_UAT/src/app/**)",
+      "Read(//c/Thirumurugan/Application Codes/1. UAT/FTR UAT Merge/FTR_WebAPI_UAT/**)"
+    ]
+  }
+}

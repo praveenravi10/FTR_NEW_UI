@@ -1,0 +1,72 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FTR_WebAPI", "FTR_WebAPI\FTR_WebAPI.csproj", "{18551C58-9BFE-4232-904F-5841DB9B49E9}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FTR.Ado.DataAccess", "FTR.Ado.DataAccess", "{210DA5B3-4770-48B0-9596-66E930ED6E9D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FTR.Ado.DataAccess", "FTR.Ado.DataAccess\FTR.Ado.DataAccess.csproj", "{03DD1810-C9A3-46A6-8BE7-D8630B07E0A4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FTR.BusinessObjects", "FTR.BusinessObjects", "{3D724DF5-6598-4B05-BD34-0A761CB45F67}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FTR.BusinessObjects", "FTR.BusinessObjects\FTR.BusinessObjects.csproj", "{35CA9B74-B0E9-4282-AA4C-4B2811A18220}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FTR.BusinessServices", "FTR.BusinessServices", "{A669BBD8-A8A2-4B21-881F-4AA5F8706436}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FTR.BusinessServices", "FTR.BusinessServices\FTR.BusinessServices.csproj", "{0DE4F002-CE15-44FB-950F-8B3BD9C15DF3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{18551C58-9BFE-4232-904F-5841DB9B49E9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{18551C58-9BFE-4232-904F-5841DB9B49E9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{18551C58-9BFE-4232-904F-5841DB9B49E9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{18551C58-9BFE-4232-904F-5841DB9B49E9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{03DD1810-C9A3-46A6-8BE7-D8630B07E0A4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{03DD1810-C9A3-46A6-8BE7-D8630B07E0A4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{03DD1810-C9A3-46A6-8BE7-D8630B07E0A4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{03DD1810-C9A3-46A6-8BE7-D8630B07E0A4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{35CA9B74-B0E9-4282-AA4C-4B2811A18220}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{35CA9B74-B0E9-4282-AA4C-4B2811A18220}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{35CA9B74-B0E9-4282-AA4C-4B2811A18220}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{35CA9B74-B0E9-4282-AA4C-4B2811A18220}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0DE4F002-CE15-44FB-950F-8B3BD9C15DF3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0DE4F002-CE15-44FB-950F-8B3BD9C15DF3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0DE4F002-CE15-44FB-950F-8B3BD9C15DF3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0DE4F002-CE15-44FB-950F-8B3BD9C15DF3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{03DD1810-C9A3-46A6-8BE7-D8630B07E0A4} = {210DA5B3-4770-48B0-9596-66E930ED6E9D}
+		{35CA9B74-B0E9-4282-AA4C-4B2811A18220} = {3D724DF5-6598-4B05-BD34-0A761CB45F67}
+		{0DE4F002-CE15-44FB-950F-8B3BD9C15DF3} = {A669BBD8-A8A2-4B21-881F-4AA5F8706436}
+	EndGlobalSection
+	GlobalSection(TeamFoundationVersionControl) = preSolution
+		SccNumberOfProjects = 5
+		SccEnterpriseProvider = {4CA58AB2-18FA-4F8D-95D4-32DDF27D184C}
+		SccTeamFoundationServer = http://teamsrv:8080/tfs/defaultcollection
+		SccProjectUniqueName0 = FTR.Ado.DataAccess\\FTR.Ado.DataAccess.csproj
+		SccProjectTopLevelParentUniqueName0 = FTR_WebAPI_UAT.sln
+		SccProjectName0 = FTR.Ado.DataAccess
+		SccLocalPath0 = FTR.Ado.DataAccess
+		SccProjectUniqueName1 = FTR.BusinessObjects\\FTR.BusinessObjects.csproj
+		SccProjectTopLevelParentUniqueName1 = FTR_WebAPI_UAT.sln
+		SccProjectName1 = FTR.BusinessObjects
+		SccLocalPath1 = FTR.BusinessObjects
+		SccProjectUniqueName2 = FTR.BusinessServices\\FTR.BusinessServices.csproj
+		SccProjectTopLevelParentUniqueName2 = FTR_WebAPI_UAT.sln
+		SccProjectName2 = FTR.BusinessServices
+		SccLocalPath2 = FTR.BusinessServices
+		SccLocalPath3 = .
+		SccProjectUniqueName4 = FTR_WebAPI\\FTR_WebAPI.csproj
+		SccProjectName4 = FTR_WebAPI
+		SccLocalPath4 = FTR_WebAPI
+	EndGlobalSection
+EndGlobal

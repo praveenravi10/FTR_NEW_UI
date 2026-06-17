@@ -1,0 +1,7 @@
+{
+    "ApiLink": "http://localhost:63506/api",
+    "SessionTimeOutInMinutes": 300,
+    "URL":"http://localhost:4200",
+    "IsFTRServer": false,
+    "AssetPath": "../../../"
+}

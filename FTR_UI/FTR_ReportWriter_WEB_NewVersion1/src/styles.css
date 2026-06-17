@@ -1,0 +1,580 @@
+/* You can add global styles to this file, and also import other style files */
+
+
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+
+@font-face{
+    font-family:Roboto-Regular;
+    src:url("./assets/fonts/poppins/Poppins-Regular.ttf");
+}
+
+@font-face{
+    font-family:Roboto-Light;
+    src:url("./assets/fonts/poppins/Poppins-Light.ttf");
+}
+
+@font-face{
+    font-family:Roboto-Bold;
+    src:url("./assets/fonts/poppins/Poppins-Bold.ttf");
+}
+
+@font-face{
+    font-family:Roboto-Medium;
+    src:url("./assets/fonts/poppins/Poppins-Medium.ttf");
+}
+
+@font-face{
+    font-family:Roboto-Medium;
+    src:url("./assets/fonts/poppins/Poppins-Black.ttf");
+}
+
+/* label,input,p{
+    font-family: 'Roboto-Regular';
+} */
+
+/* .collapse.navbar-collapse a{
+    font-family: 'Roboto-Bold';
+    font-size: 23px;
+} */
+
+/* body{
+    background-color: #e8e8e8;
+} */
+
+body, html {
+    overflow-x: hidden;
+}
+
+.container.layout{
+    margin-top: 85px;
+    margin-bottom: 35px;
+}
+/* 
+#navbarSupportedContent ul li a:hover{
+    font-weight: 500;
+    color: white;
+} */
+
+#navbarSupportedContent ul li a{
+    pointer-events: none;
+}
+
+.frmborder{
+    border: 1px solid;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 7px;
+    margin-bottom: 15px;
+}
+
+.bordertitle{    
+    margin-top: -28px;
+    margin-left: -7px;    
+    margin-bottom: 4px;
+    background-color:  #e8e8e8;
+    width: fit-content;
+    font-style: italic;
+    color: red;
+    font-weight: 500;
+}
+
+.form-header{
+    margin-bottom: 4px;
+    background-color:transparent;
+    width: fit-content;
+    font-style: italic;
+    color: red;
+    font-weight: 500;
+}
+
+/* .navbar-brand {
+    font-size: 2rem;
+    font-style: oblique;
+    margin-left: 2rem;
+    margin-right: 2rem;
+    font-weight: 700;
+} */
+
+.invalid-feedback {
+    margin-top: 0px;
+    margin-bottom: 5px;
+}
+
+/* .btn{
+    margin-top: 10px;
+} */
+
+.input-group-prepend,.input-group-append{
+    height: 24px;
+    width: 20px;
+}
+
+/* .input-group>.input-group-append>.input-group-text{
+    padding: 3px;
+    border-top-right-radius: 4px !important;
+    border-bottom-right-radius: 4px !important;
+} */
+
+/* .input-group-text{
+    padding: 5px;
+} */
+
+/* .input-group input{
+    border-top-right-radius: 4px !important;
+    border-bottom-right-radius: 4px  !important;
+    padding-left:2px; 
+} */
+
+input{
+    padding-left:2px; 
+}
+
+.part-info{
+    margin-top: 20px;
+}
+
+@media only screen and (max-width: 900px) {
+    #pdf-report{
+        min-width: 1500px;
+        width: 100%;
+    }
+  }
+
+
+
+
+  .modal-dialog-title{
+    font-weight: 600;
+    font-style: italic;
+    color: seagreen;
+  }
+
+  input[type="text"]:disabled,button:disabled {
+      pointer-events: none;
+      opacity: 0.4;
+  }
+  
+.invalidcredential{
+    color: red;
+    font-weight: 500;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.datepicker.-bottom-left-.-from-bottom-.active{
+    z-index: 1000;
+}
+
+.modal-dialog.modal-xl{
+    color: black;
+}
+
+/* .row{
+    margin-top: 10px;
+} */
+
+.mat-radio-group{
+    font-size: 16px;
+    color: black;
+}
+/* 
+body {
+  background: url(../src/assets/images/familybg.jpg) no-repeat fixed 100% 0;
+  background-size: cover;
+} */
+
+.invalid-feedback{
+    padding-left: 24px;
+    font-size: 13px;
+}
+
+/* Index html style */
+/* input[type=text],
+    input[type=password] {
+      width: 100%;
+      padding: 12px 20px;
+      margin: 8px 0;
+      display: inline-block;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+      text-transform: capitalize;
+      cursor: text;
+    } */
+
+    button.sign-up-btn {
+      border: none;
+      cursor: pointer;
+      background-color: #4CAF50;
+      font-weight: 600;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+    }
+
+    button.log-in-btn {
+      border: 1px solid #fff;
+      cursor: pointer;
+      background-color: transparent;
+      font-weight: 600;
+      color: #fff;
+      padding: 15px 30px;
+      border-radius: 50px;
+      margin-right: 15px;
+    }
+
+    button.sign-up-btn:focus,
+    button.log-in-btn:focus {
+      outline: none
+    }
+
+    button:hover {
+      opacity: 0.8;
+    }
+
+    /* Center the image and position the close button */
+    .imgcontainer {
+      text-align: center;
+      margin: 24px 0 12px 0;
+      position: relative;
+    }
+
+    img.avatar {
+      width: 40%;
+      border-radius: 50%;
+    }
+
+    span.psw {
+      float: right;
+      padding-top: 16px;
+    }
+
+    /* Add Zoom Animation */
+    .animate {
+      -webkit-animation: animatezoom 0.6s;
+      animation: animatezoom 0.6s
+    }
+
+    @-webkit-keyframes animatezoom {
+      from {
+        -webkit-transform: scale(0)
+      }
+
+      to {
+        -webkit-transform: scale(1)
+      }
+    }
+
+    @keyframes animatezoom {
+      from {
+        transform: scale(0)
+      }
+
+      to {
+        transform: scale(1)
+      }
+    }
+
+    /* Change styles for span and cancel button on extra small screens */
+    @media screen and (max-width: 300px) {
+      span.psw {
+        display: block;
+        float: none;
+      }
+
+      .cancelbtn {
+        width: 100%;
+      }
+    }
+/* Index html style End */
+
+input.form-control.append.ng-pristine.ng-invalid.is-invalid.ng-touched,
+input.form-control.prepend.ng-pristine.ng-invalid.is-invalid.ng-touched {
+  border-color: #dc3545;
+}
+
+
+.small-input.mat-form-field {
+  font-size: 13px;
+}
+
+
+.small-input.mat-form-field-appearance-fill .mat-form-field-flex {
+
+  padding: 0 !important;
+  height: 22px;
+}
+
+::ng-deep .mat-option {
+  font-size: 12px !important;
+  height: 40px !important;
+  padding: 0 6px !important;
+  line-height: 40px !important;
+  z-index: 100 !important;
+}
+
+.readonly-box {
+  background-color: #f8f9fa;
+  border: 1px solid #ced4da;
+  padding: 6px 12px;
+  border-radius: 4px;
+  height: calc(2.25rem + 2px);
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================================
+   Global Modern Page Loader – dark blurred overlay
+   ========================================================= */
+.ftr-loader-overlay {
+  position: fixed;
+  top: 64px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1025;
+  background: rgba(8, 16, 30, 0.52);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ftr-loader-inner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.ftr-loader-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.20);
+  border-top-color: #ffffff;
+  border-right-color: rgba(255, 255, 255, 0.65);
+  animation: ftr-ring-spin 0.80s linear infinite;
+}
+
+@keyframes ftr-ring-spin {
+  to { transform: rotate(360deg); }
+}
+
+.ftr-loader-label {
+  font-size: 0.9rem;
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================================
+   Global Toast Notifications  –  ftr-notif-*
+   ========================================================= */
+.ftr-notif-wrap {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 340px;
+  pointer-events: none;
+}
+
+.ftr-notif {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 14px 18px;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.14);
+  border-left: 4px solid #ccc;
+  pointer-events: all;
+  position: relative;
+  overflow: hidden;
+  animation: ftr-notif-in 0.3s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.ftr-notif-success { border-left-color: #2E7D32; }
+.ftr-notif-error   { border-left-color: #dc3545; }
+.ftr-notif-warning { border-left-color: #f59e0b; }
+.ftr-notif-info    { border-left-color: #0d6efd; }
+
+.ftr-notif-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 0.95rem;
+}
+
+.ftr-notif-success .ftr-notif-icon { background: #e8f5e9; color: #2E7D32; }
+.ftr-notif-error   .ftr-notif-icon { background: #fff1f1; color: #dc3545; }
+.ftr-notif-warning .ftr-notif-icon { background: #fffbeb; color: #d97706; }
+.ftr-notif-info    .ftr-notif-icon { background: #eff6ff; color: #0d6efd; }
+
+.ftr-notif-body { flex: 1; min-width: 0; }
+
+.ftr-notif-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #212529;
+  margin: 0 0 2px;
+}
+
+.ftr-notif-msg {
+  font-size: 0.80rem;
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.ftr-notif-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: none;
+  border: none;
+  font-size: 0.75rem;
+  color: #adb5bd;
+  cursor: pointer;
+  padding: 2px 5px;
+  line-height: 1;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+}
+.ftr-notif-close:hover { color: #495057; background: #f1f3f5; }
+
+.ftr-notif-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  border-radius: 0 0 12px 12px;
+  animation: ftr-notif-bar 5s linear forwards;
+}
+
+.ftr-notif-success .ftr-notif-bar { background: #2E7D32; }
+.ftr-notif-error   .ftr-notif-bar { background: #dc3545; }
+.ftr-notif-warning .ftr-notif-bar { background: #f59e0b; }
+.ftr-notif-info    .ftr-notif-bar { background: #0d6efd; }
+
+.ftr-notif-out { animation: ftr-notif-out 0.35s ease forwards; }
+
+@keyframes ftr-notif-in {
+  from { opacity: 0; transform: translateX(40px) scale(0.95); }
+  to   { opacity: 1; transform: translateX(0)    scale(1);    }
+}
+@keyframes ftr-notif-out {
+  to   { opacity: 0; transform: translateX(50px) scale(0.92); }
+}
+@keyframes ftr-notif-bar {
+  from { width: 100%; }
+  to   { width: 0%; }
+}
+
+/* =========================================================
+   Global Confirm Dialog  –  ftr-confirm-*
+   ========================================================= */
+.ftr-confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 16, 30, 0.48);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: ftr-confirm-fade-in 0.2s ease both;
+}
+
+.ftr-confirm-box {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 36px 32px 28px;
+  width: 360px;
+  max-width: 90vw;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+  animation: ftr-confirm-pop 0.25s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+
+.ftr-confirm-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 1.5rem;
+}
+.ftr-confirm-icon-danger  { background: #fff1f1; color: #dc3545; }
+.ftr-confirm-icon-warning { background: #fffbeb; color: #d97706; }
+
+.ftr-confirm-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #212529;
+  margin: 0 0 8px;
+}
+
+.ftr-confirm-msg {
+  font-size: 0.875rem;
+  color: #6c757d;
+  margin: 0 0 28px;
+  line-height: 1.5;
+}
+
+.ftr-confirm-actions { display: flex; gap: 10px; }
+
+.ftr-confirm-no {
+  flex: 1;
+  padding: 11px;
+  background: transparent;
+  border: 1.5px solid #dee2e6;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #6c757d;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.ftr-confirm-no:hover { background: #f8f9fa; color: #343a40; }
+
+.ftr-confirm-yes {
+  flex: 1;
+  padding: 11px;
+  background: linear-gradient(135deg, #dc3545, #c82333);
+  border: none;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.ftr-confirm-yes:hover { opacity: 0.88; }
+
+@keyframes ftr-confirm-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes ftr-confirm-pop {
+  from { opacity: 0; transform: scale(0.88); }
+  to   { opacity: 1; transform: scale(1);    }
+}

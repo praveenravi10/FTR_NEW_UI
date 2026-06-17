@@ -1,0 +1,1437 @@
+/* =========================================================
+   Detailed Report Summary – Modern UI
+   ========================================================= */
+
+/* --- Tab Navigation --- */
+.drs-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #e9ecef;
+  padding-bottom: 0;
+  margin-bottom: 0;
+}
+
+.drs-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 22px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #6c757d;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 8px 8px 0 0;
+  transition: color 0.15s, background 0.15s, border-color 0.15s;
+  margin-bottom: -2px;
+  letter-spacing: 0.1px;
+}
+
+.drs-tab-btn:hover {
+  color: #2E7D32;
+  background: #f0fdf4;
+}
+
+.drs-tab-btn.active {
+  color: #2E7D32;
+  border-bottom-color: #2E7D32;
+  background: #f0fdf4;
+}
+
+.drs-tab-btn i {
+  font-size: 0.82rem;
+}
+
+/* --- Green Title Bar (inside card) --- */
+.drs-title-bar {
+  background: linear-gradient(90deg, #2E7D32, #388E3C);
+  color: #fff;
+  text-align: center;
+  padding: 14px 24px;
+  font-size: 1rem;
+  letter-spacing: 0.2px;
+}
+
+/* --- Add New Button --- */
+.drs-btn-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  background: linear-gradient(135deg, #2E7D32, #1B5E20);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, 0.35);
+  transition: transform 0.18s, box-shadow 0.18s;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.drs-btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(46, 125, 50, 0.45);
+  color: #fff;
+}
+
+.drs-btn-add:active { transform: translateY(0); }
+
+/* --- Content Card --- */
+.drs-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  border: 1px solid #eef0f2;
+}
+
+/* --- Card Toolbar (search row) --- */
+.drs-card-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 20px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+.drs-search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 300px;
+}
+
+.drs-search-icon {
+  position: absolute;
+  left: 14px;
+  color: #aaa;
+  font-size: 0.82rem;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.drs-empty-badge {
+  font-size: 0.78rem;
+  color: #9e9e9e;
+  background: #f5f5f5;
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+
+.drs-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.drs-toolbar-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #343a40;
+  display: flex;
+  align-items: center;
+}
+
+/* --- Search Input (plain input — no Angular Material) --- */
+.drs-search-input {
+  width: 100%;
+  height: 40px;
+  border: 1.5px solid #e0e0e0;
+  border-radius: 50px;
+  background: #f5f7fa;
+  padding: 0 16px 0 38px;
+  font-size: 0.875rem;
+  color: #333;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.drs-search-input:focus {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+  background: #fff;
+}
+
+.drs-search-input::placeholder {
+  color: #aaa;
+  font-size: 0.875rem;
+}
+
+/* --- Table – Angular Material override --- */
+::ng-deep .drs-table { width: 100%; }
+
+::ng-deep .drs-table .mat-mdc-header-row {
+  background: #f8f9fa;
+  border-bottom: 2px solid #e9ecef;
+  min-height: 48px;
+}
+
+::ng-deep .drs-table .mat-mdc-header-cell {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #495057;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  padding: 12px 16px;
+  border-bottom: none !important;
+}
+
+::ng-deep .drs-table .mat-mdc-cell {
+  font-size: 0.875rem;
+  color: #343a40;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f3f3f3;
+  vertical-align: middle;
+}
+
+::ng-deep .drs-table .mat-mdc-row:hover {
+  background: #f0f7f0 !important;
+  transition: background 0.12s;
+}
+
+::ng-deep .drs-table .mat-sort-header-arrow { color: #2E7D32; }
+
+/* Paginator */
+::ng-deep .drs-card .mat-mdc-paginator {
+  background: #fafafa;
+  border-top: 1px solid #f0f0f0;
+  font-size: 0.8rem;
+  color: #666;
+}
+
+/* --- Action Buttons --- */
+.drs-action-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.drs-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: all 0.15s ease;
+  outline: none;
+}
+
+.drs-btn-edit  { background: #E3F2FD; color: #1565C0; }
+.drs-btn-share { background: #E8F5E9; color: #2E7D32; }
+.drs-btn-delete{ background: #FFEBEE; color: #C62828; }
+
+.drs-btn-edit:hover {
+  background: #1565C0; color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(21,101,192,0.35);
+}
+
+.drs-btn-share:hover {
+  background: #2E7D32; color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(46,125,50,0.35);
+}
+
+.drs-btn-delete:hover {
+  background: #C62828; color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(198,40,40,0.35);
+}
+
+/* --- Cell Content --- */
+.drs-cell-content {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px 0;
+}
+
+.drs-cell-row {
+  font-size: 0.875rem;
+  color: #343a40;
+  line-height: 1.5;
+}
+
+.drs-lbl {
+  font-weight: 600;
+  color: #343a40;
+}
+
+/* =========================================================
+   Modals
+   ========================================================= */
+
+.drs-modal {
+  border-radius: 16px !important;
+  overflow: hidden;
+  border: none !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.drs-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 26px 32px 22px;
+  background: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+}
+
+.drs-modal-title {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+  letter-spacing: -0.2px;
+}
+
+.drs-modal-subtitle {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.78rem;
+  margin: 0;
+}
+
+.drs-modal-close {
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #fff;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.875rem;
+  transition: background 0.15s;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.drs-modal-close:hover { background: rgba(255, 255, 255, 0.28); }
+
+.drs-modal-body {
+  padding: 28px 32px 20px;
+  background: #fff;
+}
+
+.drs-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 32px 22px;
+  border-top: 1px solid #f0f0f0;
+  background: #fafafa;
+}
+
+/* --- Form Labels & Controls --- */
+.drs-form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.drs-required { color: #d32f2f; }
+
+.drs-form-control {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  color: #212529;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  line-height: 1.5;
+}
+
+.drs-form-control:focus {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.drs-form-control.is-invalid { border-color: #dc3545; }
+
+.drs-form-control.readonly-box {
+  background: #f8f9fa;
+  color: #6c757d;
+  cursor: default;
+  border-color: #e9ecef;
+}
+
+.drs-form-select {
+  display: block;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.875rem;
+  color: #212529;
+  background: #fff;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.drs-form-select:focus {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+.drs-invalid {
+  font-size: 0.76rem;
+  color: #dc3545;
+  margin-top: 4px;
+}
+
+/* --- Modal Buttons --- */
+.drs-btn-save {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 24px;
+  background: linear-gradient(135deg, #2E7D32, #1B5E20);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+
+.drs-btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4);
+  color: #fff;
+}
+
+.drs-btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 20px;
+  background: #fff;
+  color: #495057;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.drs-btn-cancel:hover {
+  background: #f8f9fa;
+  border-color: #adb5bd;
+}
+
+/* --- Share Modal: Angular-managed chips --- */
+.share-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.share-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #2E7D32;
+  color: #fff;
+  border-radius: 5px;
+  padding: 5px 6px 5px 10px;
+  font-size: 0.775rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.share-chip-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: none;
+  color: #fff;
+  font-size: 0.6rem;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.share-chip-remove:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/* --- Shared Users --- */
+.drs-shared-users {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  min-height: 32px;
+}
+
+.drs-user-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: #E8F5E9;
+  color: #2E7D32;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+/* --- Success text --- */
+.drs-success-text {
+  color: #1a1a2e;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+/* =========================================================
+   Cityformfield (updated border to match design)
+   ========================================================= */
+.Cityformfield.mat-form-field {
+  display: block;
+  width: 100%;
+}
+
+::ng-deep mat-form-field.Cityformfield .mdc-text-field--filled {
+  background-color: #fff !important;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  padding: 0 14px;
+  height: 45px;
+  min-height: 45px;
+}
+
+::ng-deep mat-form-field.Cityformfield .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #fff !important;
+}
+
+::ng-deep mat-form-field.Cityformfield .mdc-line-ripple { display: none; }
+
+::ng-deep mat-form-field.Cityformfield .mat-mdc-form-field-subscript-wrapper { display: none; }
+
+::ng-deep mat-form-field.Cityformfield .mat-mdc-form-field-infix {
+  padding: 0;
+  min-height: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep mat-form-field.Cityformfield .mat-mdc-text-field-wrapper {
+  padding: 0 14px;
+  height: 45px;
+}
+
+::ng-deep mat-form-field.Cityformfield input.mat-mdc-input-element {
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: inherit;
+}
+
+::ng-deep mat-form-field.Cityformfield input.mat-mdc-input-element::placeholder {
+  font-size: 0.875rem;
+  font-family: inherit;
+  color: #6c757d;
+}
+
+/* =========================================================
+   Select2 Dropdown – Green Theme Override
+   ========================================================= */
+
+/* The rendered selection box */
+::ng-deep .select2-container--default .select2-selection--single {
+  height: 44px;
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+::ng-deep .select2-container--default.select2-container--open .select2-selection--single,
+::ng-deep .select2-container--default.select2-container--focus .select2-selection--single {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+  outline: none;
+}
+
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: #212529;
+  font-size: 0.875rem;
+  line-height: 44px;
+  padding-left: 0;
+}
+
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__placeholder {
+  color: #adb5bd;
+}
+
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 42px;
+  right: 10px;
+}
+
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: #6c757d transparent transparent transparent;
+}
+
+/* CDK overlay (mat-datepicker calendar) must sit above Bootstrap modals (z-index 1055) */
+::ng-deep .cdk-overlay-container {
+  z-index: 999999 !important;
+}
+
+/* Dropdown panel */
+::ng-deep .select2-dropdown {
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  margin-top: 4px;
+  z-index: 99999 !important;
+}
+
+/* Search box inside dropdown */
+::ng-deep .select2-search--dropdown {
+  padding: 10px 10px 6px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+::ng-deep .select2-search--dropdown .select2-search__field {
+  border: 1.5px solid #dee2e6;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 0.82rem;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+::ng-deep .select2-search--dropdown .select2-search__field:focus {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.1);
+}
+
+/* Options list */
+::ng-deep .select2-results__options {
+  max-height: 220px;
+  padding: 4px 0;
+}
+
+::ng-deep .select2-container--default .select2-results__option {
+  font-size: 0.875rem;
+  padding: 9px 14px;
+  color: #343a40;
+  transition: background 0.1s;
+}
+
+/* Hovered option */
+::ng-deep .select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #E8F5E9;
+  color: #1B5E20;
+}
+
+/* Selected option */
+::ng-deep .select2-container--default .select2-results__option[aria-selected=true] {
+  background-color: #2E7D32;
+  color: #fff;
+}
+
+/* Multiple select tags (share modal) */
+::ng-deep .select2-container--default .select2-selection--multiple {
+  border: 1.5px solid #dee2e6;
+  border-radius: 8px;
+  min-height: 44px;
+  padding: 4px 8px;
+}
+
+::ng-deep .select2-container--default.select2-container--focus .select2-selection--multiple {
+  border-color: #2E7D32;
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12);
+}
+
+::ng-deep .select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background-color: #E8F5E9;
+  border: 1px solid #a5d6a7;
+  color: #1B5E20;
+  border-radius: 20px;
+  padding: 2px 10px;
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+::ng-deep .select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  color: #2E7D32;
+  margin-right: 5px;
+}
+
+/* =========================================================
+   Compact modal header (Appraiser modal)
+   ========================================================= */
+.drs-modal-header-sm {
+  padding: 14px 24px !important;
+}
+
+.drs-modal-header-sm .drs-modal-title {
+  font-size: 1rem !important;
+  margin-bottom: 2px !important;
+}
+
+.drs-modal-header-sm .drs-modal-subtitle {
+  font-size: 0.74rem !important;
+}
+
+/* =========================================================
+   Appraiser Tab — AppraiserInformationList overrides
+   ========================================================= */
+
+/* Strip the main.container padding that conflicts with drs-card */
+::ng-deep app-appraiser-information-list main.container {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Hide the duplicate "Appraiser Information List" h6 heading */
+::ng-deep app-appraiser-information-list h6.border-bottom {
+  display: none !important;
+}
+
+/* Make col-lg-9 full width so table fills the card */
+::ng-deep app-appraiser-information-list .col-lg-9 {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+  padding: 0 !important;
+}
+
+/* Filter header — style like drs-search-input */
+::ng-deep app-appraiser-information-list .example-header {
+  padding: 16px 20px 10px;
+  border-bottom: 1px solid #f0f0f0;
+  background: #fff;
+}
+
+::ng-deep app-appraiser-information-list .example-header .mat-mdc-form-field,
+::ng-deep app-appraiser-information-list .example-header mat-form-field {
+  width: 300px !important;
+}
+
+::ng-deep app-appraiser-information-list .example-header .mdc-text-field--filled,
+::ng-deep app-appraiser-information-list .example-header .mat-mdc-text-field-wrapper {
+  background: #f5f7fa !important;
+  border: 1.5px solid #e0e0e0 !important;
+  border-radius: 50px !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 0 16px !important;
+}
+
+::ng-deep app-appraiser-information-list .example-header .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+  background-color: #f5f7fa !important;
+}
+
+::ng-deep app-appraiser-information-list .example-header .mdc-line-ripple,
+::ng-deep app-appraiser-information-list .example-header .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+::ng-deep app-appraiser-information-list .example-header .mat-mdc-form-field-infix {
+  padding: 0 !important;
+  min-height: 38px !important;
+  height: 38px !important;
+  display: flex;
+  align-items: center;
+}
+
+::ng-deep app-appraiser-information-list .example-header input.mat-mdc-input-element {
+  font-size: 0.875rem !important;
+  color: #333 !important;
+}
+
+::ng-deep app-appraiser-information-list .example-header input.mat-mdc-input-element::placeholder {
+  color: #aaa !important;
+  font-size: 0.875rem !important;
+}
+
+/* Hide the filter header — replaced by toolbar search input */
+::ng-deep app-appraiser-information-list .example-header {
+  display: none !important;
+}
+
+/* Remove mat-elevation-z8 shadow from example-container */
+::ng-deep app-appraiser-information-list .example-container {
+  box-shadow: none !important;
+  overflow: visible !important;
+}
+
+/* Table — match drs-table style */
+::ng-deep app-appraiser-information-list .mat-mdc-table {
+  width: 100% !important;
+  background: transparent !important;
+}
+
+::ng-deep app-appraiser-information-list .mat-mdc-header-row {
+  background: #f8f9fa !important;
+  border-bottom: 2px solid #e9ecef !important;
+  min-height: 48px !important;
+}
+
+::ng-deep app-appraiser-information-list .mat-mdc-header-cell {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  color: #495057 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.6px !important;
+  padding: 12px 16px !important;
+  border-bottom: none !important;
+}
+
+::ng-deep app-appraiser-information-list .mat-mdc-cell {
+  font-size: 0.875rem !important;
+  color: #343a40 !important;
+  padding: 14px 16px !important;
+  border-bottom: 1px solid #f3f3f3 !important;
+  vertical-align: middle !important;
+}
+
+::ng-deep app-appraiser-information-list .mat-mdc-row:hover {
+  background: #f0f7f0 !important;
+  transition: background 0.12s !important;
+}
+
+::ng-deep app-appraiser-information-list .mat-sort-header-arrow {
+  color: #2E7D32 !important;
+}
+
+::ng-deep app-appraiser-information-list .mat-mdc-paginator {
+  background: #fafafa !important;
+  border-top: 1px solid #f0f0f0 !important;
+  font-size: 0.8rem !important;
+  color: #666 !important;
+}
+
+/* =========================================================
+   Add Appraiser Modal — AppraiserInformation overrides
+   ========================================================= */
+
+/* ── Override global body main { min-height:100vh } & .mainTop { padding-top:85px } ── */
+::ng-deep #appraiserModal main {
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+::ng-deep #appraiserModal .mainTop {
+  padding-top: 0 !important;
+}
+
+/* ── Strip main.container padding (also overrides Bootstrap pb-5) ── */
+::ng-deep #appraiserModal app-appraiser-information main.container {
+  max-width: 100% !important;
+  width: 100% !important;
+  padding: 20px 28px 8px !important;
+  padding-bottom: 8px !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+}
+
+/* ── Bootstrap pb-5 utility override inside modal ── */
+::ng-deep #appraiserModal .pb-5 {
+  padding-bottom: 0 !important;
+}
+
+/* ── Collapse hidden nested modals & ul that add invisible height ── */
+::ng-deep #appraiserModal app-appraiser-information .modal,
+::ng-deep #appraiserModal app-appraiser-information ul#FileSource {
+  display: none !important;
+  height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+}
+
+/* ── Force modal dialog to auto-size to content ── */
+#appraiserModal .modal-content {
+  height: auto !important;
+  min-height: unset !important;
+}
+
+#appraiserModal .drs-modal-body {
+  padding: 0 !important;
+  overflow: hidden !important;
+  height: auto !important;
+}
+
+/* Hide the duplicate "Appraiser Information" h6 heading */
+::ng-deep #appraiserModal app-appraiser-information h6.border-bottom {
+  display: none !important;
+}
+
+/* Make col-lg-9 full width */
+::ng-deep #appraiserModal app-appraiser-information .col-lg-9 {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+  padding: 0 !important;
+}
+
+/* Labels — match drs-form-label */
+::ng-deep #appraiserModal app-appraiser-information .form-label {
+  display: block !important;
+  font-size: 0.8rem !important;
+  font-weight: 600 !important;
+  color: #495057 !important;
+  margin-bottom: 6px !important;
+  letter-spacing: 0.2px !important;
+}
+
+/* Inputs — match drs-form-control */
+::ng-deep #appraiserModal app-appraiser-information .form-control {
+  display: block !important;
+  width: 100% !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 9px 13px !important;
+  font-size: 0.875rem !important;
+  color: #212529 !important;
+  background: #fff !important;
+  border: 1.5px solid #d1d9e0 !important;
+  border-radius: 9px !important;
+  outline: none !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+  transition: border-color 0.15s, box-shadow 0.15s !important;
+}
+
+::ng-deep #appraiserModal app-appraiser-information .form-control:focus {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+}
+
+::ng-deep #appraiserModal app-appraiser-information .form-control.is-invalid {
+  border-color: #dc3545 !important;
+}
+
+/* Date picker input-group
+   overflow:visible keeps the calendar toggle clickable.
+   Rounded corners are achieved per-child instead of via overflow:hidden. */
+::ng-deep #appraiserModal app-appraiser-information .input-group.border {
+  border: 1.5px solid #d1d9e0 !important;
+  border-radius: 9px !important;
+  overflow: visible !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  max-height: 40px !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  background: #fff !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+}
+
+/* Inner text input — left corners match outer radius */
+::ng-deep #appraiserModal app-appraiser-information .input-group.border .form-control {
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 9px 0 0 9px !important;
+  height: 100% !important;
+  min-height: unset !important;
+  max-height: unset !important;
+  background: #fff !important;
+  flex: 1 !important;
+}
+
+/* Datepicker toggle — right corners match outer radius */
+::ng-deep #appraiserModal app-appraiser-information .mat-datepicker-toggle {
+  display: flex !important;
+  align-items: center !important;
+  flex-shrink: 0 !important;
+  border-radius: 0 9px 9px 0 !important;
+  background: #fff !important;
+  overflow: hidden !important;
+}
+
+::ng-deep #appraiserModal app-appraiser-information .mat-datepicker-toggle .mat-mdc-icon-button,
+::ng-deep #appraiserModal app-appraiser-information .mat-datepicker-toggle button {
+  height: 40px !important;
+  width: 40px !important;
+  padding: 0 8px !important;
+  line-height: 40px !important;
+  border-radius: 0 9px 9px 0 !important;
+}
+
+/* Prevent mat subscript from adding space */
+::ng-deep #appraiserModal app-appraiser-information .mat-mdc-form-field-subscript-wrapper {
+  display: none !important;
+}
+
+/* State select — match drs-form-select */
+::ng-deep #appraiserModal app-appraiser-information .form-select {
+  height: 40px !important;
+  min-height: 40px !important;
+  padding: 9px 13px !important;
+  font-size: 0.875rem !important;
+  border: 1.5px solid #d1d9e0 !important;
+  border-radius: 9px !important;
+  background: #fff !important;
+  outline: none !important;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+  cursor: pointer !important;
+}
+
+::ng-deep #appraiserModal app-appraiser-information .form-select:focus {
+  border-color: #16a34a !important;
+  box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+}
+
+/* Save button — match drs-btn-save */
+::ng-deep #appraiserModal app-appraiser-information button.btn-primary[type="submit"] {
+  display: inline-flex !important;
+  align-items: center !important;
+  padding: 10px 24px !important;
+  background: linear-gradient(135deg, #2E7D32, #1B5E20) !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.875rem !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 10px rgba(46, 125, 50, 0.3) !important;
+  transition: transform 0.18s, box-shadow 0.18s !important;
+  margin-top: 0 !important;
+}
+
+::ng-deep #appraiserModal app-appraiser-information button.btn-primary[type="submit"]:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 5px 15px rgba(46, 125, 50, 0.4) !important;
+}
+
+/* Align button row to end */
+::ng-deep #appraiserModal app-appraiser-information .d-flex.align-items-end {
+  align-items: flex-end !important;
+  justify-content: flex-start !important;
+  padding-top: 22px !important;
+}
+
+/* g-4 gap inside modal */
+::ng-deep #appraiserModal app-appraiser-information .row.g-4 {
+  --bs-gutter-x: 1.5rem;
+  --bs-gutter-y: 1.5rem;
+}
+
+.drs-page {
+  padding: 10px 24px 28px;
+}
+
+.drs-page .drs-card {
+  border-radius: 8px;
+  box-shadow: 0 1px 8px rgba(15, 23, 42, 0.08);
+}
+
+.drs-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.drs-page-title {
+  margin: 0;
+  color: #111827;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.drs-page .drs-card-toolbar {
+  padding: 10px 12px;
+}
+
+.drs-page .drs-search-wrapper {
+  width: 360px;
+}
+
+.drs-settings-btn {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d7dde3;
+  border-radius: 8px;
+  background: #fff;
+  color: #495057;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.drs-settings-btn:hover,
+.drs-settings-btn.show {
+  background: #eef7ef;
+  border-color: #9bc9a0;
+  color: #1B5E20;
+}
+
+.drs-settings-menu {
+  min-width: 170px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.14);
+  padding: 6px;
+}
+
+.drs-settings-menu .dropdown-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 6px;
+  color: #344054;
+  font-size: 0.84rem;
+  padding: 8px 10px;
+}
+
+.drs-settings-menu .dropdown-item:hover {
+  background: #eef7ef;
+  color: #1B5E20;
+}
+
+.drs-modal-toolbar {
+  padding: 12px 16px !important;
+}
+
+.drs-table-wrap {
+  max-height: calc(100vh - 230px);
+  overflow: auto;
+}
+
+::ng-deep .drs-page .drs-table {
+  min-width: 1180px;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-row {
+  min-height: 36px;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-row {
+  min-height: 40px;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-cell {
+  padding: 8px 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.35px;
+  white-space: nowrap;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-cell {
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  line-height: 1.25;
+  min-width: 0;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-Address {
+  flex: 1.8 0 260px;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-JobNumber {
+  flex: 0.7 0 105px;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-CompanyName {
+  flex: 1.3 0 190px;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-PropertyType {
+  flex: 0.9 0 135px;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-AdvisorName,
+::ng-deep .drs-page .drs-table .mat-column-ReviewerName {
+  flex: 0.9 0 130px;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-CostSegregationSpecialistName {
+  flex: 1.1 0 180px;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-Action {
+  flex: 0 0 116px;
+  justify-content: flex-end;
+  text-align: right;
+  position: sticky;
+  right: 0;
+  z-index: 2;
+  background: inherit;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-cell.mat-column-Action {
+  background: #f8f9fa;
+  z-index: 3;
+}
+
+.drs-cell-strong {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-cell:not(.mat-column-Action) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drs-page .drs-action-group {
+  justify-content: flex-end;
+  width: 100%;
+}
+
+.drs-page .drs-icon-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+}
+
+/* =========================================================
+   Detailed Report Summary refresh
+   ========================================================= */
+.drs-page {
+  padding: 98px 22px 30px;
+  background: #f6f8fb;
+  min-height: calc(100vh - 86px);
+}
+
+.drs-page .drs-card {
+  border-radius: 10px;
+  border: 1px solid #dde4ee;
+  box-shadow: 0 14px 34px rgba(16, 24, 40, 0.08);
+  background: #fff;
+}
+
+.drs-page .drs-card-toolbar {
+  padding: 12px 14px;
+  background: #fff;
+  border-bottom: 1px solid #e6ebf2;
+}
+
+.drs-page .drs-toolbar-right {
+  margin-left: auto;
+}
+
+.drs-page .drs-search-wrapper {
+  width: min(420px, 42vw);
+}
+
+.drs-page .drs-search-input {
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid #cfd8e3;
+  background: #f8fafc;
+  font-size: 0.82rem;
+  padding-left: 36px;
+}
+
+.drs-page .drs-search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.drs-page .drs-search-icon {
+  left: 12px;
+  color: #64748b;
+}
+
+.drs-page .drs-btn-add {
+  height: 36px;
+  border-radius: 8px;
+  padding: 0 14px;
+  background: #111827;
+  box-shadow: none;
+  font-size: 0.82rem;
+}
+
+.drs-page .drs-btn-add:hover {
+  background: #2563eb;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+}
+
+.drs-settings-btn {
+  width: 36px;
+  height: 36px;
+  border-color: #cfd8e3;
+  border-radius: 8px;
+  color: #334155;
+}
+
+.drs-settings-btn:hover,
+.drs-settings-btn.show {
+  background: #eef4ff;
+  border-color: #8bb5ff;
+  color: #1d4ed8;
+}
+
+.drs-settings-menu {
+  border-color: #dbe3ee;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
+}
+
+.drs-settings-menu .dropdown-item:hover {
+  background: #eef4ff;
+  color: #1d4ed8;
+}
+
+.drs-table-wrap {
+  max-height: calc(100vh - 218px);
+  background: #fff;
+}
+
+::ng-deep .drs-page .drs-table {
+  min-width: 1220px;
+  background: #fff;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-row {
+  min-height: 34px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #dbe3ee;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-row {
+  min-height: 38px;
+  background: #fff;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-row:nth-child(even) {
+  background: #fbfcfe;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-row:hover {
+  background: #f5f9ff !important;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-cell {
+  padding: 8px 11px;
+  color: #475569;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.35px;
+  text-transform: uppercase;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-cell {
+  padding: 6px 11px;
+  color: #1f2937;
+  font-size: 0.79rem;
+  border-bottom: 1px solid #edf1f6;
+}
+
+::ng-deep .drs-page .drs-table .mat-column-Action {
+  flex: 0 0 118px;
+  justify-content: flex-end;
+  text-align: right;
+  position: sticky;
+  right: 0;
+  z-index: 4;
+  box-shadow: -10px 0 18px rgba(15, 23, 42, 0.06);
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-cell.mat-column-Action {
+  background: #f1f5f9 !important;
+  border-left: 1px solid #e6ebf2;
+  z-index: 5;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-cell.mat-column-Action {
+  border-left: 1px solid #eef2f7;
+  background: #fff !important;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-row:nth-child(even) .mat-mdc-cell.mat-column-Action {
+  background: #fbfcfe !important;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-row:hover .mat-mdc-cell.mat-column-Action {
+  background: #f5f9ff !important;
+}
+
+.drs-page .drs-icon-btn {
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+  background: #f8fafc;
+  border: 1px solid #dbe3ee;
+  box-shadow: none;
+}
+
+.drs-page .drs-btn-edit {
+  color: #2563eb;
+}
+
+.drs-page .drs-btn-share {
+  color: #0f766e;
+}
+
+.drs-page .drs-btn-delete {
+  color: #dc2626;
+}
+
+.drs-page .drs-btn-edit:hover,
+.drs-page .drs-btn-share:hover,
+.drs-page .drs-btn-delete:hover {
+  transform: none;
+  box-shadow: none;
+  color: #fff;
+}
+
+.drs-page .drs-btn-edit:hover {
+  background: #2563eb;
+  border-color: #2563eb;
+}
+
+.drs-page .drs-btn-share:hover {
+  background: #0f766e;
+  border-color: #0f766e;
+}
+
+.drs-page .drs-btn-delete:hover {
+  background: #dc2626;
+  border-color: #dc2626;
+}
+
+::ng-deep .drs-page .mat-mdc-paginator {
+  min-height: 42px;
+  background: #fff;
+  border-top: 1px solid #e6ebf2;
+}
+
+::ng-deep .drs-page .drs-table .mat-mdc-header-cell.mat-column-Action,
+::ng-deep .drs-page .drs-table .mat-mdc-cell.mat-column-Action {
+  background: inherit !important;
+}

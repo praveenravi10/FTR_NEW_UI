@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Angular cache
+.angular/
+**/.angular/
+
+# Build output
+dist/
+**/dist/
+tmp/
+out-tsc/
+
+# Large binary / archive files
+*.rar
+*.zip
+*.7z
+
+# IDE
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.user
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.log
+yarn-error.log

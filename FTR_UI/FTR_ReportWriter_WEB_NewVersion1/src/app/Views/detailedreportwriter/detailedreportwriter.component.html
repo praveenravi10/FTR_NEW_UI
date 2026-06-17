@@ -1,0 +1,2753 @@
+<style>
+  .dropdown.dropdown-scroll .dropdown-list {
+    max-height: 233px;
+    overflow-y: auto;
+    list-style-type: none;
+    padding-left: 10px;
+    margin-bottom: 0px;
+  }
+
+  .dropdown-list li {
+    font-size: 14px;
+    height: 20px;
+  }
+
+  .dropdown-list li>a {
+    color: black;
+  }
+
+  .dropdown-list a:hover {
+    color: black;
+  }
+
+  .dropdown-list li:hover {
+    background-color: lightgray;
+  }
+</style>
+<main class="container mainTop mb-0 pb-0 mt-1">
+  <div class="row">
+    <div class="col-lg-12 p-0" id="errorContent" style="display: none"></div>
+    <!-- <div class="col-lg-12 p-0" id="mainContentPage" *ngIf="objsessionHelper.UserDetail.AccessToDetailedReportWriter"> -->
+    <div class="col-lg-12 p-0" id="mainContentPage">
+      <div class="drw-topline">
+        <div class="drw-context-bar">
+          <button type="button" class="drw-back-btn" (click)="backToProperties()" title="Back to Properties list">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back</span>
+          </button>
+          <div class="drw-context-meta">
+            <div class="drw-context-item">
+              <span class="drw-context-label">Job #</span>
+              <span class="drw-context-value">{{ DetailedReportWriter.get('FTR_JobNumber').value || '—' }}</span>
+            </div>
+            <span class="drw-context-divider"></span>
+            <div class="drw-context-item">
+              <span class="drw-context-label">Address</span>
+              <span class="drw-context-value">{{ DetailedReportWriter.get('FTR_PhysicalAddress').value || '—' }}</span>
+            </div>
+          </div>
+        </div>
+      <ul class="nav nav-pills nav-fill customTab drw-stepper">
+        <li class="nav-item">
+          <button class="nav-link active" id="nav-appraisel-tab" data-bs-toggle="tab" data-bs-target="#nav-appraisel"
+            type="button" role="tab" aria-controls="nav-appraisel" aria-selected="true" (click)="setActiveStep(1)">
+            <span class="step-index">1</span>
+            <span>Report Details</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="nav-property-tab" data-bs-toggle="tab" data-bs-target="#nav-property"
+            type="button" role="tab" aria-controls="nav-property" aria-selected="false" (click)="setActiveStep(2)">
+            <span class="step-index">2</span>
+            <span>Property Details</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="nav-documents-tab" data-bs-toggle="tab" data-bs-target="#nav-documents"
+            type="button" role="tab" aria-controls="nav-documents" aria-selected="false" (click)="setActiveStep(3)">
+            <span class="step-index">3</span>
+            <span>Documents & Photos</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="nav-excel-tab" data-bs-toggle="tab" data-bs-target="#nav-excel" type="button"
+            role="tab" aria-controls="nav-excel" aria-selected="false" (click)="setActiveStep(4)">
+            <span class="step-index">4</span>
+            <span>Excel Utility</span>
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="nav-report-tab" data-bs-toggle="tab" data-bs-target="#nav-report" type="button"
+            role="tab" aria-controls="nav-report" aria-selected="false" (click)="setActiveStep(5)">
+            <span class="step-index">5</span>
+            <span>Generate Report</span>
+          </button>
+        </li>
+      </ul>
+      </div>
+      <form class="tab-content bg-ligh" id="nav-tabContent" name="DetailedReportWriter"
+        [formGroup]="DetailedReportWriter" (ngSubmit)="SaveDetailedReportWriter('Save')">
+        <div class="tab-pane fade show active" id="nav-appraisel" role="tabpanel" aria-labelledby="nav-appraisel-tab"
+          style="margin-left: -1%;">
+          <!-- style="width: 1400px; margin-left: -100px"> -->
+          <div class="row">
+            <div class="col-12 custom-box-shadow">
+              <div class="col-12">
+                <div class="drw-section-banner" id="RI">
+                  <div class="drw-section-banner-title">
+                    <span class="drw-section-banner-icon">
+                      <i class="far fa-file-alt"></i>
+                    </span>
+                    <b>Report Information</b>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row drw-report-grid">
+                  <div class="drw-report-box drw-report-box-money">
+                  <div class="col-md-4 col-sm-12">
+                    <div class="mb-4">
+                      <label for="FTR_JobNumber" class="form-label">Job Number</label>
+                      <input type="text" class="form-control" id="FTR_JobNumber" formControlName="FTR_JobNumber"
+                        [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_JobNumber').touched &&
+                            DetailedReportWriter.get('FTR_JobNumber').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_JobNumber').touched &&
+                            DetailedReportWriter.get('FTR_JobNumber').invalid,
+                          hideContent: true
+                        }">
+                        <div>Job Number is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-12" *ngIf="IsAcquisition">
+                    <div class="mb-4">
+                      <label for="FTR_PurchasePrice" class="form-label">Purchase Price</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-white" id="PurchasePric" style="height: 25px;">$</span>
+                        <input type="text" class="form-control" formControlName="FTR_PurchasePrice"
+                          id="FTR_PurchasePrice" [ngClass]="{
+                      'is-invalid':
+                        DetailedReportWriter.get('FTR_PurchasePrice').touched &&
+                        DetailedReportWriter.get('FTR_PurchasePrice').invalid
+                    }" aria-describedby="PurchasePric" />
+                        <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_PurchasePrice').touched &&
+                        DetailedReportWriter.get('FTR_PurchasePrice').invalid,
+                      hideContent: true
+                    }">
+                          <div>Purchase Price is required</div>
+                        </div>
+                        <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_PurchasePrice').errors
+                          ?.['pattern'],
+                      hideContent: true
+                    }">
+                          <div>Purchase Price should be in number format</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4 col-sm-12" *ngIf="IsAcquisition">
+                    <div class="mb-4">
+                      <label for="FTR_LandBasics" class="form-label">Land Basis</label>
+                      <div class="input-group">
+                        <span class="input-group-text bg-white" id="LandBasi" style="height: 25px;">$</span>
+                        <input type="text" class="form-control" formControlName="FTR_LandBasics" id="FTR_LandBasics"
+                          [ngClass]="{
+                      'is-invalid':
+                        DetailedReportWriter.get('FTR_LandBasics').touched &&
+                        DetailedReportWriter.get('FTR_LandBasics').invalid
+                    }" aria-describedby="LandBasics" />
+                        <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_LandBasics').touched &&
+                        DetailedReportWriter.get('FTR_LandBasics').invalid,
+                      hideContent: true
+                    }">
+                          <div>Land Basics is required</div>
+                        </div>
+                        <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_LandBasics').errors
+                          ?.['pattern'],
+                      hideContent: true
+                    }">
+                          <div>Land Basics should be in number format</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  </div>
+                  <div class="drw-report-box drw-report-box-identity">
+                  <div class="col-md-4 col-sm-12">
+                    <div class="mb-4">
+                      <label for="FTR_DateOfReport" class="form-label">Date of Report</label>
+                      <div class="input-group border drw-date-field">
+                        <input [matDatepicker]="DateOfReport" class="date border-0 form-control border-end-0 pe-0 ps-2"
+                          (focusout)="MandatoryCheck($event, 'focus')" formControlName="FTR_DateOfReport" readonly
+                          id="FTR_DateOfReport" (dateChange)="MandatoryCheck($event, 'change')"
+                          style="background-color: transparent !important" />
+                        <mat-datepicker-toggle [for]="DateOfReport">
+                          <mat-icon matDatepickerToggleIcon>
+                            <i class="far fa-calendar-alt me-0"></i>
+                          </mat-icon>
+                        </mat-datepicker-toggle>
+                        <button type="button" class="drw-date-clear" title="Clear date"
+                          (click)="ClearDate('FTR_DateOfReport')">
+                          <i class="fas fa-times"></i>
+                        </button>
+                        <mat-datepicker #DateOfReport></mat-datepicker>
+                      </div>
+                      <div id="errFTR_DateOfReport" class="invalid-feedback hideContent" style="display: none">
+                        <div>Date of Report is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="clearfix"></div> -->
+                  <div class="col-md-4 col-sm-12">
+                    <div class="mb-4">
+                      <label for="FTR_DateofSiteVisit" class="form-label">Date of Site Visit</label>
+                      <div class="input-group border drw-date-field">
+                        <input [matDatepicker]="DateofSiteVisit"
+                          class="date border-0 form-control border-end-0 pe-0 ps-2"
+                          (focusout)="MandatoryCheck($event, 'focus')" formControlName="FTR_DateofSiteVisit"
+                          id="FTR_DateofSiteVisit" readonly (dateChange)="MandatoryCheck($event, 'change')"
+                          style="background-color: transparent !important" />
+                        <mat-datepicker-toggle [for]="DateofSiteVisit">
+                          <mat-icon matDatepickerToggleIcon>
+                            <i class="far fa-calendar-alt me-0"></i>
+                          </mat-icon>
+                        </mat-datepicker-toggle>
+                        <button type="button" class="drw-date-clear" title="Clear date"
+                          (click)="ClearDate('FTR_DateofSiteVisit')">
+                          <i class="fas fa-times"></i>
+                        </button>
+                        <mat-datepicker #DateofSiteVisit></mat-datepicker>
+                      </div>
+                      <div id="errFTR_DateofSiteVisit" class="invalid-feedback hideContent" style="display: none">
+                        <div>Date of Site Visit is required</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="col-md-4 col-sm-12" *ngIf="IsAcquisition">
+                    <div class="mb-4">
+                      <label for="FTR_PrimaryEffectiveDate" class="form-label">Effective Date
+                      </label>
+                      <div class="input-group border drw-date-field">
+                        <input [matDatepicker]="PrimaryEffectiveDate"
+                          class="date border-0 form-control border-end-0 pe-0 ps-2"
+                          (focusout)="MandatoryCheck($event, 'focus')" formControlName="FTR_PrimaryEffectiveDate"
+                          id="FTR_PrimaryEffectiveDate" readonly (dateChange)="MandatoryCheck($event, 'change')"
+                          style="background-color: transparent !important" />
+                        <mat-datepicker-toggle [for]="PrimaryEffectiveDate">
+                          <mat-icon matDatepickerToggleIcon>
+                            <i class="far fa-calendar-alt me-0"></i>
+                          </mat-icon>
+                        </mat-datepicker-toggle>
+                        <button type="button" class="drw-date-clear" title="Clear date"
+                          (click)="ClearDate('FTR_PrimaryEffectiveDate')">
+                          <i class="fas fa-times"></i>
+                        </button>
+                        <mat-datepicker #PrimaryEffectiveDate></mat-datepicker>
+                      </div>
+                      <div id="errFTR_PrimaryEffectiveDate" class="invalid-feedback hideContent" style="display: none">
+                        <div>Effective Date is required</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  </div>
+                  <div class="clearfix"></div>
+                  <div class="drw-report-box drw-report-box-format">
+                  <div class="col-md-5 col-sm-12">
+                    <div class="mb-4">
+                      <label for="FTR_ReportFormat" class="form-label">Report Format</label>
+                      <select class="form-select select2" formControlName="FTR_ReportFormat" id="FTR_ReportFormat"
+                        (change)="ReportFormatValidation()">
+                        <option value="1">Appraisal Report</option>
+                        <option value="3">Non-Appraisal Report - Desktop</option>
+                        <option value="2">Non-Appraisal Report - With Site Visit</option>
+                      </select>
+                      <div id="errFTR_ReportFormat" class="invalid-feedback hideContent" style="display: none">
+                        <div>Report Format required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-4">
+                      <label for="FTR_ReportType" class="form-label">Report Type</label>
+                      <select class="form-select select2" formControlName="FTR_ReportType" id="FTR_ReportType"
+                        (change)="SetValidation($event)">
+                        <option value="1">Acquisition</option>
+                        <option value="2">New Construction</option>
+                        <option value="3">Tenant Improvement</option>
+                        <option value="4">Acquisition + TI</option>
+                      </select>
+                      <div id="errFTR_ReportType" class="invalid-feedback hideContent" style="display: none">
+                        <div>Report Type required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12" id="showTIYearDD">
+                    <div class="mb-4">
+                      <label for="FTR_TIYear" class="form-label">TI Year</label>
+                      <select ([ngModel])="selectedYear" class="form-select select2" formControlName="FTR_TIYear"
+                        id="FTR_TIYear">
+                        <option *ngFor="let year of years" [value]="year">{{ year }}</option>
+                      </select>
+                      <div id="errFTR_TIYear" class="invalid-feedback hideContent" style="display: none">
+                        <div>TI Year required</div>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                <div class="row mb-1 drw-report-box drw-report-box-effective" *ngIf="!IsAcquisition || APlusTI">
+                  <button type="button" class="drw-effective-add-icon" title="Add Effective Date"
+                    *ngIf="effeDatesCount < 15 && APlusTI" (click)="addEffectiveDate()">
+                    <i class="fas fa-plus"></i>
+                  </button>
+                  <div class="col-md-3 col-sm-12" formArrayName="FTR_EffectiveDate"
+                    *ngFor="let item of DetailedReportWriter.get('FTR_EffectiveDate').controls; let i = index ">
+                    <div class="mb-4" [formGroupName]="i">
+                      <label class="form-label">
+                        TI/NC Effective Date
+                      </label>
+                      <div class="input-group border DeleteIcon">
+                        <input [matDatepicker]="EffectiveDate"
+                          class="date border-0 effectiveDate form-control border-end-0 pe-0 ps-2"
+                          formControlName="FTR_EffectiveDate" placeholder="MM-DD-YYYY"
+                          (focusout)="MandatoryCheck($event, 'focus')" readonly
+                          (dateChange)="MandatoryCheck($event, 'change')"
+                          style="background-color: transparent !important" id="{{ item.controls.effDateId.value }}" />
+                        <mat-datepicker-toggle [for]="EffectiveDate">
+                          <mat-icon matDatepickerToggleIcon>
+                            <i class="far fa-calendar-alt me-0"></i>
+                          </mat-icon>
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #EffectiveDate></mat-datepicker>
+                        <label class="viewPhotoSpan deleteSpan" *ngIf="effeDatesCount > 1"
+                          (click)="delEffDate(item.controls.effDateId.value)">
+                          <i class="far fa-times-circle"></i>
+                        </label>
+                      </div>
+                      <input type="text" class="form-control mt-1"
+                        formControlName="FTR_DepreciableBasis" placeholder="Depreciable Basis"
+                        id="{{ item.controls.depBasisId.value }}" />
+                      <div id="err{{ item.controls.effDateId.value }}" class="invalid-feedback hideContent"
+                        style="display: none">
+                        <!-- <div>Effective Date / Depreciable Basis required</div> -->
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+          </div>
+          <div class="row">
+            <div class="col-12 custom-box-shadow">
+              <div class="col-12">
+                <div class="drw-section-banner" id="CI">
+                  <div class="drw-section-banner-title">
+                    <span class="drw-section-banner-icon">
+                      <i class="far fa-user"></i>
+                    </span>
+                    <b>Client Information</b>
+                  </div>
+                  <div class="drw-proposal-search">
+                    <label for="FTR_ProposalID" class="form-label">Proposal ID</label>
+                    <select class="form-select select2" formControlName="FTR_ProposalID" id="FTR_ProposalID">
+                      <option></option>
+                      <option *ngFor="let prId of ProposalIdList" value="{{ prId }}">
+                        {{ prId }}
+                      </option>
+                    </select>
+                    <span class="drw-proposal-or">OR</span>
+                    <label for="FTR_NewProposalID" class="form-label">New Proposal Id</label>
+                    <input type="text" class="form-control" formControlName="FTR_NewProposalID" id="FTR_NewProposalID"
+                      (change)="ResetProposalId()" />
+                    <div id="errFTR_ProposalID" class="invalid-feedback hideContent" style="display: none;">
+                      <div>Proposal ID is required</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row drw-client-grid">
+                  <div class="drw-client-box drw-client-box-contact1">
+                  <div class="col-md-2 col-sm-12" align="right">
+                    <div class="mb-2">
+                      <label for="FTR_Salution01" class="form-label">Title</label>
+                      <select class="form-select select2" formControlName="FTR_Salution01" id="FTR_Salution01">
+                        <option *ngFor="let sal of Salutations" value="{{ sal.SalutationID }}">
+                          {{ sal.SalutationName }}
+                        </option>
+                      </select>
+                      <div id="errFTR_Salution01" class="invalid-feedback hideContent" style="display: none">
+                        <div>Title required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_FirstName01" class="form-label">First Name 1</label>
+                      <input type="text" class="form-control" formControlName="FTR_FirstName01" id="FTR_FirstName01"
+                        [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_FirstName01')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_FirstName01').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_FirstName01')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_FirstName01').invalid,
+                          hideContent: true
+                        }">
+                        <div>First Name01 is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-5 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_LastName01" class="form-label">Last Name 1</label>
+                      <input type="text" class="form-control" formControlName="FTR_LastName01" id="FTR_LastName01"
+                        [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_LastName01')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_LastName01').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_LastName01')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_LastName01').invalid,
+                          hideContent: true
+                        }">
+                        <div>LastName01 is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="drw-client-box drw-client-box-contact2">
+                  <div class="col-md-2 col-sm-12" align="right">
+                    <div class="mb-2">
+                      <label for="FTR_Salution02" class="form-label">Title</label>
+                      <select class="form-select select2" formControlName="FTR_Salution02" id="FTR_Salution02">
+                        <option *ngFor="let sal of Salutations" value="{{ sal.SalutationID }}">
+                          {{ sal.SalutationName }}
+                        </option>
+                      </select>
+                      <!-- <div id="errFTR_Salution02" class="invalid-feedback hideContent" style="display: none;">
+                  <div>Title required</div>
+                </div> -->
+                    </div>
+                  </div>
+                  <div class="col-md-5 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_FirstName02" class="form-label">First Name 2</label>
+                      <input type="text" class="form-control" formControlName="FTR_FirstName02" id="FTR_FirstName02" />
+                      <!-- [ngClass]="{'is-invalid':DetailedReportWriter.get('FTR_FirstName02').touched 
+                && DetailedReportWriter.get('FTR_FirstName02').invalid}">
+                <div [ngClass]="{'invalid-feedback':(DetailedReportWriter.get('FTR_FirstName02').touched 
+                && DetailedReportWriter.get('FTR_FirstName02').invalid), 'hideContent': true}">
+                  <div>First Name02 is required</div>
+                </div> -->
+                    </div>
+                  </div>
+                  <div class="col-md-5 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_LastName02" class="form-label">Last Name 2</label>
+                      <input type="text" class="form-control" formControlName="FTR_LastName02" id="FTR_LastName02" />
+                      <!-- [ngClass]="{'is-invalid':DetailedReportWriter.get('FTR_LastName02').touched 
+                && DetailedReportWriter.get('FTR_LastName02').invalid}">
+                <div [ngClass]="{'invalid-feedback':(DetailedReportWriter.get('FTR_LastName02').touched 
+                && DetailedReportWriter.get('FTR_LastName02').invalid), 'hideContent': true}">
+                  <div>Last Name02 is required</div>
+                </div> -->
+                    </div>
+                  </div>
+                  </div>
+                  <div class="drw-client-box drw-client-box-company">
+                  <div class="col-md-6 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_Company" class="form-label">Company</label>
+                      <input type="text" class="form-control" formControlName="FTR_Company" id="FTR_Company" />
+                      <!--<input type="text" class="form-control" formControlName="FTR_Company" id="FTR_Company" [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_Company').touched &&
+                            DetailedReportWriter.get('FTR_Company').invalid
+                        }" />
+                       <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_Company').touched &&
+                            DetailedReportWriter.get('FTR_Company').invalid,
+                          hideContent: true
+                        }">
+                        <div>Company is required</div>
+                      </div> -->
+                    </div>
+                  </div>
+                  <div class="col-md-6 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_Address" class="form-label">Address</label>
+                      <input type="text" class="form-control" formControlName="FTR_Address" id="FTR_Address" [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_Address').touched &&
+                            DetailedReportWriter.get('FTR_Address').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_Address').touched &&
+                            DetailedReportWriter.get('FTR_Address').invalid,
+                          hideContent: true
+                        }">
+                        <div>Address is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_City" class="form-label">City</label>
+                      <mat-form-field appearance="fill" class="small-input" style="width: 100%;">
+                        <input type="text" matInput placeholder="Select City" [matAutocomplete]="auto" id="FTR_City"
+                          [formControl]="DetailedReportWriter.get('FTR_City')" formControlName="FTR_City">
+
+                        <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayClientCityName"
+                          (optionSelected)="onClientCitySelect($event.option.value)">
+                          <mat-option *ngFor="let city of filteredClientCities$ | async" [value]="city">
+                            {{ city.CityName }}
+                          </mat-option>
+                        </mat-autocomplete>
+                      </mat-form-field>
+                      <div id="errFTR_City" class="invalid-feedback hideContent" style="display: none">
+                        <div>City is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <div class="mb-1" style="display: block;">
+                        <label class="form-label">State</label>
+                        <div class="form-control readonly-box">
+                          {{ ClientStates[0]?.StateName }}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_State" class="form-label">State</label>
+                      <select class="form-select select2" formControlName="FTR_State" id="FTR_State">
+                        <option></option>
+                        <option *ngFor="let prop of States" value="{{ prop.StateID }}">
+                          {{ prop.StateName }}
+                        </option>
+                      </select>
+                      <div id="errFTR_State" class="invalid-feedback hideContent" style="display: none">
+                        <div>State is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_City" class="form-label">City</label>
+                      <select class="form-select select2" formControlName="FTR_City" id="FTR_City">
+                        <option></option>
+                        <option *ngFor="let city of ClientCities" value="{{ city.CityID }}">
+                          {{ city.CityName }}
+                        </option>
+                      </select>
+                      <div id="errFTR_City" class="invalid-feedback hideContent" style="display: none">
+                        <div>City is required</div>
+                      </div>
+                    </div>
+                  </div> -->
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_Zip" class="form-label">Zip</label>
+                      <input type="text" class="form-control" formControlName="FTR_Zip" id="FTR_Zip" [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_Zip').touched &&
+                            DetailedReportWriter.get('FTR_Zip').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_Zip').touched &&
+                            DetailedReportWriter.get('FTR_Zip').invalid,
+                          hideContent: true
+                        }">
+                        <div>Zip is required</div>
+                      </div>
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_Zip').errors?.['pattern'],
+                          hideContent: true
+                        }">
+                        <div>Zip should be in number format</div>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                  <div class="drw-client-box drw-client-box-poc">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_PointofContact" class="form-label">Point of contact(On site)</label>
+                      <input type="text" class="form-control" formControlName="FTR_PointofContact"
+                        id="FTR_PointofContact" [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_PointofContact')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_PointofContact')
+                              .invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_PointofContact')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_PointofContact')
+                              .invalid,
+                          hideContent: true
+                        }">
+                        <div>Point of Contact is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="col-md-6 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_SalesPerson" class="form-label">Sales Person</label>
+                      <input type="text" class="form-control" formControlName="FTR_SalesPerson" id="FTR_SalesPerson"
+                        [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_SalesPerson')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_SalesPerson').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_SalesPerson')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_SalesPerson').invalid,
+                          hideContent: true
+                        }">
+                        <div>Sales Person is required</div>
+                      </div>
+                    </div>
+                  </div> -->
+                  <div class="col-md-6 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_SalesPerson" class="form-label">Sales Person</label>
+                      <select class="form-select select2" formControlName="FTR_SalesPerson" id="FTR_SalesPerson">
+                        <option></option>
+                        <option *ngFor="let salPerson of SalesPersons" value="{{ salPerson.SalesPerson }}">
+                          {{ salPerson.SalesPerson }}
+                        </option>
+                      </select>
+                      <div id="errFTR_SalesPerson" class="invalid-feedback hideContent" style="display: none">
+                        <div>Sales Person is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <!-- <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_ProposalID" class="form-label">Proposal ID</label>
+                      <input type="text" class="form-control" formControlName="FTR_ProposalID" id="FTR_ProposalID"
+                        [ngClass]="{
+                          'is-invalid':
+                            DetailedReportWriter.get('FTR_ProposalID')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_ProposalID').invalid
+                        }" />
+                      <div [ngClass]="{
+                          'invalid-feedback':
+                            DetailedReportWriter.get('FTR_ProposalID')
+                              .touched &&
+                            DetailedReportWriter.get('FTR_ProposalID').invalid,
+                          hideContent: true
+                        }">
+                        <div>Proposal ID is required</div>
+                      </div>
+                    </div>
+                  </div> -->
+                  <div class="col-md-6 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_PointofContactAccompanied" class="form-label">
+                        Point of Contact Accompanied Appraiser(On site)</label>
+                      <select class="form-select select2" formControlName="FTR_PointofContactAccompanied"
+                        id="FTR_PointofContactAccompanied">
+                        <option></option>
+                        <option value="did">did</option>
+                        <option value="did not">did not</option>
+                      </select>
+                      <div id="errFTR_PointofContactAccompanied" class="invalid-feedback hideContent"
+                        style="display: none">
+                        <div>Point of Contact Accompanied is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <div class="row custom-box-shadow">
+                <div class="col-12">
+                  <div class="drw-section-banner" id="AI">
+                    <div class="drw-section-banner-title">
+                      <span class="drw-section-banner-icon">
+                        <i class="far fa-id-badge"></i>
+                      </span>
+                      <b>Appraiser Information</b>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-12 col-md-12">
+                  <div class="row drw-client-grid">
+                    <div class="drw-client-box drw-appraiser-col">
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_Appraiser" class="form-label">Appraiser Name</label>
+                          <select class="form-select select2" formControlName="FTR_Appraiser" id="FTR_Appraiser">
+                            <option></option>
+                            <option *ngFor="let prop of AllAppraiserNames" value="{{ prop.AppraiserName }}">
+                              {{ prop.AppraiserName }}
+                            </option>
+                          </select>
+                          <div id="errFTR_Appraiser" class="invalid-feedback hideContent" style="display: none">
+                            <div>Required</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_AppraiserName" class="form-label">New Appraiser Name</label>
+                          <input type="text" class="form-control" formControlName="FTR_AppraiserName"
+                            id="FTR_AppraiserName">
+                          <div [ngClass]="{ 'invalid-feedback': DetailedReportWriter.get('FTR_AppraiserName').touched &&
+                                            DetailedReportWriter.get('FTR_AppraiserName').invalid, hideContent: true }">
+                            <div>Appraiser Name is required</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="drw-client-box drw-appraiser-col">
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_AppraiserTitle" class="form-label">Appraiser Title</label>
+                          <input type="text" class="form-control" formControlName="FTR_AppraiserTitle"
+                            id="FTR_AppraiserTitle"
+                            [ngClass]="{ 'is-invalid': DetailedReportWriter.get('FTR_AppraiserTitle').touched && DetailedReportWriter.get('FTR_AppraiserTitle').invalid }" />
+                          <div
+                            [ngClass]="{ 'invalid-feedback': DetailedReportWriter.get('FTR_AppraiserTitle').touched && DetailedReportWriter.get('FTR_AppraiserTitle').invalid, hideContent: true }">
+                            <div>Appraiser Title is required</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_AppraiserLicenseNumber" class="form-label">License Number</label>
+                          <input type="text" class="form-control" formControlName="FTR_AppraiserLicenseNumber"
+                            id="FTR_AppraiserLicenseNumber" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_AppraiserLicenseNumber')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_AppraiserLicenseNumber')
+                            .invalid }" />
+                          <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_AppraiserLicenseNumber')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_AppraiserLicenseNumber')
+                            .invalid,
+                        hideContent: true }">
+                            <div>Appraiser License Number is required</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="drw-client-box drw-appraiser-col">
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_AppraiserState" class="form-label">State</label>
+                          <select class="form-select select2" formControlName="FTR_AppraiserState"
+                            id="FTR_AppraiserState">
+                            <option></option>
+                            <option *ngFor="let prop of AppraiserStates" value="{{ prop.AppraiserStateName }}">
+                              {{ prop.AppraiserStateName }}
+                            </option>
+                          </select>
+                          <div id="errFTR_AppraiserState" class="invalid-feedback hideContent" style="display: none">
+                            <div>Required</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_AppraiserVistedthesite" class="form-label">Appraiser Visited the site</label>
+                          <select class="select2 form-select" formControlName="FTR_AppraiserVistedthesite"
+                            id="FTR_AppraiserVistedthesite">
+                            <option></option>
+                            <option value="1">has</option>
+                            <option value="2">has not</option>
+                          </select>
+                          <div id="errFTR_AppraiserVistedthesite" class="invalid-feedback hideContent"
+                            style="display: none">
+                            <div>Required</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="drw-client-box drw-appraiser-col">
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_CostSegregationSpecialist" class="form-label">Cost Segregation
+                            Specialist</label>
+                          <select class="form-select select2" formControlName="FTR_CostSegregationSpecialist"
+                            id="FTR_CostSegregationSpecialist">
+                            <option></option>
+                            <option *ngFor="let css of CostSegregationSpecialistNames"
+                              value="{{ css.CostSegregationSpecialistName }}">
+                              {{ css.CostSegregationSpecialistName }}
+                            </option>
+                          </select>
+                          <div class="drw-appraiser-or"><b>(OR)</b></div>
+                          <div id="errFTR_CostSegregationSpecialist" class="invalid-feedback hideContent"
+                            style="display: none;">
+                            <div>Cost Segregation Specialist is required</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-md-12 col-sm-12">
+                        <div class="mb-2">
+                          <label for="FTR_OtherCostSegregationSpecialist" class="form-label">Other Cost Segregation
+                            Specialist</label>
+                          <input type="text" class="form-control" formControlName="FTR_OtherCostSegregationSpecialist"
+                            id="FTR_OtherCostSegregationSpecialist" (change)="ResetCostSegregationSpecialist()" />
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- <div class="col-md-3 col-sm-6 mt-5">
+                      <div class="form-check">
+                        <input class="form-check-input me-3" type="radio" value="Signature01" name="SignatureType"
+                          id="SignatureType1" />
+                        <label class="form-check-label" for="SignatureType1">Signature 01</label>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mt-5">
+                      <div class="form-check">
+                        <input class="form-check-input me-3" type="radio" value="Signature02" name="SignatureType"
+                          id="SignatureType2" />
+                        <label class="form-check-label" for="SignatureType2">Signature 02</label>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6 mt-5">
+                      <div class="form-check">
+                        <input class="form-check-input me-3" type="radio" value="AppraiserSignature"
+                          name="SignatureType" id="SignatureType3" />
+                        <label class="form-check-label" for="SignatureType3">Appraiser Signature</label>
+                      </div>
+                    </div>
+                    <div class="col-md-3 col-sm-6">
+                      <div id="errFTR_SignatureType" class="invalid-feedback hideContent" style="display: none">
+                        <div>Please select signature type</div>
+                      </div>
+                    </div> -->
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+        </div>
+        </div>
+        <div class="tab-pane fade" id="nav-property" role="tabpanel" aria-labelledby="nav-property-tab">
+          <div class="row">
+            <div class="col-12 custom-box-shadow">
+              <div class="col-12">
+                <div class="drw-section-banner" id="PI">
+                  <div class="drw-section-banner-title">
+                    <span class="drw-section-banner-icon">
+                      <i class="far fa-building"></i>
+                    </span>
+                    <b>Property Information</b>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row drw-client-grid">
+                  <!-- Column 1: Identification -->
+                  <div class="drw-client-box drw-prop-box-identity">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_PropertyName" class="form-label">Property Name</label>
+                        <input type="text" class="form-control" formControlName="FTR_PropertyName" id="FTR_PropertyName"
+                          [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_PropertyName').touched &&
+                          DetailedReportWriter.get('FTR_PropertyName').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_PropertyName').touched &&
+                          DetailedReportWriter.get('FTR_PropertyName').invalid,
+                        hideContent: true
+                      }">
+                          <div>Property Name is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_AccountNumber" class="form-label">Account Number(PID)</label>
+                        <input type="text" class="form-control" formControlName="FTR_AccountNumber"
+                          id="FTR_AccountNumber" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_AccountNumber').touched &&
+                          DetailedReportWriter.get('FTR_AccountNumber').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_AccountNumber').touched &&
+                          DetailedReportWriter.get('FTR_AccountNumber').invalid,
+                        hideContent: true
+                      }">
+                          <div>Account Number(PID) is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_IRSIndustryType" class="form-label">IRS Divider Pages</label>
+                        <select class="form-select select2" formControlName="FTR_IRSIndustryType"
+                          id="FTR_IRSIndustryType">
+                          <option></option>
+                          <option *ngFor="let irs of IRSIndustryTypes" value="{{ irs.IRSIndustryTypeID }}">
+                            {{ irs.IRSIndustryTypeName }}
+                          </option>
+                        </select>
+                        <div id="errFTR_IRSIndustryType" class="invalid-feedback hideContent" style="display: none">
+                          <div>IRS Industry Type is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_PropertyType" class="form-label">Property Type</label>
+                        <select class="form-select select2" formControlName="FTR_PropertyType" id="FTR_PropertyType">
+                          <option></option>
+                          <option *ngFor="let prop of PropertyTypes" value="{{ prop.PropertyTypeID }}">
+                            {{ prop.PropertyTypeName }}
+                          </option>
+                        </select>
+                        <div class="drw-appraiser-or"><b>(OR)</b></div>
+                        <div id="errFTR_PropertyType" class="invalid-feedback hideContent" style="display: none;">
+                          <div>Property Type is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_OtherPropertyType" class="form-label">Other Property Type</label>
+                        <input type="text" class="form-control" formControlName="FTR_OtherPropertyType"
+                          id="FTR_OtherPropertyType" (change)="ResetPropType()" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Column 2: Descriptions -->
+                  <div class="drw-client-box drw-prop-box-descriptions">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_BuildingDescription" class="form-label">Building Description
+                          <i class="fas fa-info-circle" data-bs-toggle="tooltip" data-bs-placement="right"
+                            title="three two-story office buildings"></i>
+                        </label>
+                        <input type="text" class="form-control" formControlName="FTR_BuildingDescription"
+                          id="FTR_BuildingDescription" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_BuildingDescription')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_BuildingDescription')
+                            .invalid
+                      }" />
+                        <div [ngClass]="{ 'invalid-feedback': DetailedReportWriter.get('FTR_BuildingDescription').touched
+                      && DetailedReportWriter.get('FTR_BuildingDescription').invalid, hideContent: true }">
+                          <div>Building Description is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_ParkingDescription" class="form-label">Parking Description
+                          <i class="fas fa-info-circle" data-bs-toggle="tooltip" data-bs-placement="right"
+                            title="there are approximately two hundred fifty-eight parking spaces available"></i>
+                        </label>
+                        <input type="text" class="form-control" formControlName="FTR_ParkingDescription"
+                          id="FTR_ParkingDescription" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_ParkingDescription')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_ParkingDescription').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_ParkingDescription')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_ParkingDescription')
+                            .invalid,
+                        hideContent: true
+                      }">
+                          <div>Parking Description is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_SiteLocation" class="form-label">Site Location
+                          <i class="fas fa-info-circle" data-bs-toggle="tooltip" data-bs-placement="right"
+                            title="south side of alameda boulevard, west of san felipe avenue"></i>
+                        </label>
+                        <input type="text" class="form-control" formControlName="FTR_SiteLocation" id="FTR_SiteLocation"
+                          [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_SiteLocation').touched &&
+                          DetailedReportWriter.get('FTR_SiteLocation').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_SiteLocation').touched &&
+                          DetailedReportWriter.get('FTR_SiteLocation').invalid,
+                        hideContent: true
+                      }">
+                          <div>Site Location is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_SiteDescription" class="form-label">Site Description
+                          <i class="fas fa-info-circle" data-bs-toggle="tooltip" data-bs-placement="right"
+                            title="a rectangular-shaped tract or an irregular-shaped tract"></i>
+                        </label>
+                        <input type="text" class="form-control" formControlName="FTR_SiteDescription"
+                          id="FTR_SiteDescription" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_SiteDescription').touched &&
+                          DetailedReportWriter.get('FTR_SiteDescription').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_SiteDescription').touched &&
+                          DetailedReportWriter.get('FTR_SiteDescription').invalid,
+                        hideContent: true
+                      }">
+                          <div>Site Description is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_Source" class="form-label">Source</label>
+                        <input type="text" class="form-control" formControlName="FTR_Source" id="FTR_Source" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_Source').touched &&
+                          DetailedReportWriter.get('FTR_Source').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_Source').touched &&
+                          DetailedReportWriter.get('FTR_Source').invalid,
+                        hideContent: true
+                      }">
+                          <div>Source is required</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Column 3: Address -->
+                  <div class="drw-client-box drw-prop-box-address">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_PhysicalAddress" class="form-label">Physical Address</label>
+                        <input type="text" class="form-control" formControlName="FTR_PhysicalAddress"
+                          id="FTR_PhysicalAddress" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_PhysicalAddress').touched &&
+                          DetailedReportWriter.get('FTR_PhysicalAddress').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_PhysicalAddress').touched &&
+                          DetailedReportWriter.get('FTR_PhysicalAddress').invalid,
+                        hideContent: true
+                      }">
+                          <div>Physical Address is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_CityPropInfo" class="form-label">City</label>
+                        <mat-form-field appearance="fill" class="small-input" style="width: 100%;">
+                          <input type="text" matInput placeholder="Select City" [matAutocomplete]="autoPropCity"
+                            id="FTR_CityPropInfo" [formControl]="DetailedReportWriter.get('FTR_CityPropInfo')"
+                            formControlName="FTR_CityPropInfo">
+
+                          <mat-autocomplete #autoPropCity="matAutocomplete" [displayWith]="displayCityName"
+                            (optionSelected)="onCitySelect($event.option.value)">
+                            <mat-option *ngFor="let city of filteredCities$ | async" [value]="city">
+                              {{ city.CityName }}
+                            </mat-option>
+                          </mat-autocomplete>
+                        </mat-form-field>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2" style="display: block;">
+                        <label class="form-label">State</label>
+                        <div class="form-control readonly-box">
+                          {{ States[0]?.StateName }}
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_ZipPropInfo" class="form-label">Zip</label>
+                        <input type="text" class="form-control" formControlName="FTR_ZipPropInfo" id="FTR_ZipPropInfo"
+                          [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_ZipPropInfo').touched &&
+                          DetailedReportWriter.get('FTR_ZipPropInfo').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_ZipPropInfo').touched &&
+                          DetailedReportWriter.get('FTR_ZipPropInfo').invalid,
+                        hideContent: true
+                      }">
+                          <div>Zip is required</div>
+                        </div>
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_ZipPropInfo').errors
+                            ?.['pattern'],
+                        hideContent: true
+                      }">
+                          <div>Zip should be in number format</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_CountryorParish" class="form-label">County/Parish</label>
+                        <input type="text" class="form-control" formControlName="FTR_CountryorParish"
+                          id="FTR_CountryorParish" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_CountryorParish').touched &&
+                          DetailedReportWriter.get('FTR_CountryorParish').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_CountryorParish').touched &&
+                          DetailedReportWriter.get('FTR_CountryorParish').invalid,
+                        hideContent: true
+                      }">
+                          <div>Country/Parish is required</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Column 4: Dimensions -->
+                  <div class="drw-client-box drw-prop-box-dimensions">
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_NoOfUnits" class="form-label">No.of Units</label>
+                        <input type="text" class="form-control" formControlName="FTR_NoOfUnits" id="FTR_NoOfUnits"
+                          [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_NoOfUnits').touched &&
+                          DetailedReportWriter.get('FTR_NoOfUnits').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_NoOfUnits').errors?.['pattern'],
+                        hideContent: true
+                      }">
+                          <div>No.of Units should be in number format</div>
+                        </div>
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_NoOfUnits').touched &&
+                          DetailedReportWriter.get('FTR_NoOfUnits').invalid,
+                        hideContent: true
+                      }">
+                          <div>No Of Units is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_Tracks" class="form-label">Tract(s)</label>
+                        <input type="text" class="form-control" formControlName="FTR_Tracks" id="FTR_Tracks" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_Tracks').touched &&
+                          DetailedReportWriter.get('FTR_Tracks').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_Tracks').errors?.['pattern'],
+                        hideContent: true
+                      }">
+                          <div>Tracks should be in number format and greater than zero</div>
+                        </div>
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_Tracks').touched &&
+                          DetailedReportWriter.get('FTR_Tracks').invalid,
+                        hideContent: true
+                      }">
+                          <div>Tract(s) required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_YearBuilt" class="form-label">Year Built</label>
+                        <jp-multi-datepicker tabindex="-1" mode="YEAR" label="Choose a year">
+                        </jp-multi-datepicker>
+                        <div id="errFTR_YearBuilt" class="invalid-feedback hideContent" style="display: none">
+                          <div>Year Built is required</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <div class="drw-field-pair">
+                          <div>
+                            <label for="FTR_LandAreaSqft" class="form-label">Land Area(Sqft)</label>
+                            <input type="text" class="form-control" formControlName="FTR_LandAreaSqft"
+                              id="FTR_LandAreaSqft" (keyup)="toAcre()" [ngClass]="{
+                            'is-invalid':
+                              DetailedReportWriter.get('FTR_LandAreaSqft').touched &&
+                              DetailedReportWriter.get('FTR_LandAreaSqft').invalid
+                          }" />
+                            <div [ngClass]="{
+                            'invalid-feedback':
+                              DetailedReportWriter.get('FTR_LandAreaSqft').errors
+                                ?.['pattern'],
+                            hideContent: true
+                          }">
+                              <div>Land Area Sqft should be in number format and greater than zero</div>
+                            </div>
+                            <div [ngClass]="{
+                            'invalid-feedback':
+                              DetailedReportWriter.get('FTR_LandAreaSqft').touched &&
+                              DetailedReportWriter.get('FTR_LandAreaSqft').invalid,
+                            hideContent: true
+                          }">
+                              <div>Land Area(Sqft) is required</div>
+                            </div>
+                          </div>
+                          <div>
+                            <label for="FTR_LandAreaAcres" class="form-label">Land Area(Acres)</label>
+                            <input type="text" class="form-control" formControlName="FTR_LandAreaAcres"
+                              id="FTR_LandAreaAcres" [ngClass]="{
+                            'is-invalid':
+                              DetailedReportWriter.get('FTR_LandAreaAcres').touched &&
+                              DetailedReportWriter.get('FTR_LandAreaAcres').invalid
+                          }" disabled />
+                            <div [ngClass]="{
+                            'invalid-feedback':
+                              DetailedReportWriter.get('FTR_LandAreaAcres').errors
+                                ?.['pattern'],
+                            hideContent: true
+                          }">
+                              <div>Land Area(Acres) should be in number format and greater than zero</div>
+                            </div>
+                            <div [ngClass]="{
+                            'invalid-feedback':
+                              DetailedReportWriter.get('FTR_LandAreaAcres').touched &&
+                              DetailedReportWriter.get('FTR_LandAreaAcres').invalid,
+                            hideContent: true
+                          }">
+                              <div>Land Area(Acres) is required</div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                      <div class="mb-2">
+                        <label for="FTR_BuildingAreaSqft" class="form-label">Building Area(Sqft)</label>
+                        <input type="text" class="form-control" formControlName="FTR_BuildingAreaSqft"
+                          id="FTR_BuildingAreaSqft" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_BuildingAreaSqft')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_BuildingAreaSqft').invalid
+                      }" />
+                        <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_BuildingAreaSqft')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_BuildingAreaSqft').invalid,
+                        hideContent: true
+                      }">
+                          <div>Building Area(Sqft) is required</div>
+                        </div>
+                        <div [ngClass]="{
+                        'invalid-feedback': DetailedReportWriter.get(
+                          'FTR_BuildingAreaSqft'
+                        ).errors?.['pattern'],
+                        hideContent: true
+                      }">
+                          <div>Building Area(Sqft) should be in number format and greater than zero</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flood Information -->
+          <div class="row">
+            <div class="col-12 custom-box-shadow">
+              <div class="col-12">
+                <div class="drw-section-banner" id="FI">
+                  <div class="drw-section-banner-title">
+                    <span class="drw-section-banner-icon">
+                      <i class="fas fa-water"></i>
+                    </span>
+                    <b>Flood Information</b>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row drw-flat-row">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_FloodMapPanel" class="form-label">Flood Map Panel</label>
+                      <input type="text" class="form-control" id="FTR_FloodMapPanel" formControlName="FTR_FloodMapPanel"
+                        [ngClass]="{
+                      'is-invalid':
+                        DetailedReportWriter.get('FTR_FloodMapPanel').touched &&
+                        DetailedReportWriter.get('FTR_FloodMapPanel').invalid
+                    }" />
+                      <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_FloodMapPanel').touched &&
+                        DetailedReportWriter.get('FTR_FloodMapPanel').invalid,
+                      hideContent: true
+                    }">
+                        <div>Flood Map Panel is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_FloodMapdate" class="form-label">Flood Map Date
+                        <i class="fa-solid fa-eraser" style="margin-left: 5px; cursor: pointer;" title="Clear Date"
+                          (click)="ClearDate('FTR_FloodMapdate')"></i>
+                      </label>
+                      <div class="input-group border">
+                        <input [matDatepicker]="FloodMapdate" class="date border-0 form-control border-end-0 pe-0 ps-2"
+                          formControlName="FTR_FloodMapdate" id="FTR_FloodMapdate"
+                          (focusout)="MandatoryCheck($event, 'focus')" readonly
+                          (dateChange)="MandatoryCheck($event, 'change')"
+                          style="background-color: transparent !important" />
+                        <mat-datepicker-toggle [for]="FloodMapdate">
+                          <mat-icon matDatepickerToggleIcon>
+                            <i class="far fa-calendar-alt me-0"></i>
+                          </mat-icon>
+                        </mat-datepicker-toggle>
+                        <mat-datepicker #FloodMapdate></mat-datepicker>
+                      </div>
+                      <div id="errFTR_FloodMapdate" class="invalid-feedback hideContent" style="display: none">
+                        <div>Flood Map Date is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_FloodZoneDescription" class="form-label">Flood Zone Description</label>
+                      <select class="form-select select2" id="FTR_FloodZoneDescription"
+                        formControlName="FTR_FloodZoneDescription">
+                        <option></option>
+                        <option *ngFor="let flZn of FloodZoneDescriptions" value="{{ flZn.FloodZoneDescriptionID }}">
+                          {{ flZn.FloodZoneDescriptionName }}
+                        </option>
+                      </select>
+                      <div id="errFTR_FloodZoneDescription" class="invalid-feedback hideContent" style="display: none">
+                        <div>Flood Zone Description is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_FloodMapZone" class="form-label">Flood Map Zone</label>
+                      <select class="form-select select2" id="FTR_FloodMapZone" formControlName="FTR_FloodMapZone">
+                        <option></option>
+                        <option *ngFor="let flZn of FloodZones" value="{{ flZn.FloodZoneID }}">
+                          {{ flZn.FloodZoneName }}
+                        </option>
+                      </select>
+                      <div id="errFTR_FloodMapZone" class="invalid-feedback hideContent" style="display: none">
+                        <div>Flood Map Zone is required</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ownership History & Details -->
+          <div class="row">
+            <div class="col-12 custom-box-shadow">
+              <div class="col-12">
+                <div class="drw-section-banner" id="OHD">
+                  <div class="drw-section-banner-title">
+                    <span class="drw-section-banner-icon">
+                      <i class="far fa-clipboard"></i>
+                    </span>
+                    <b>Ownership History &amp; Details</b>
+                  </div>
+                </div>
+              </div>
+              <div class="col-lg-12 col-md-12">
+                <div class="row drw-flat-row">
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_PriorOwner" class="form-label">Prior Owner</label>
+                      <input type="text" class="form-control" id="FTR_PriorOwner" formControlName="FTR_PriorOwner"
+                        [ngClass]="{
+                      'is-invalid':
+                        DetailedReportWriter.get('FTR_PriorOwner').touched &&
+                        DetailedReportWriter.get('FTR_PriorOwner').invalid
+                    }" />
+                      <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_PriorOwner').touched &&
+                        DetailedReportWriter.get('FTR_PriorOwner').invalid,
+                      hideContent: true
+                    }">
+                        <div>Prior Owner is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_OwnerofRecord" class="form-label">Owner of Record</label>
+                      <input type="text" class="form-control" id="FTR_OwnerofRecord"
+                        formControlName="FTR_OwnerofRecord" [ngClass]="{
+                      'is-invalid':
+                        DetailedReportWriter.get('FTR_OwnerofRecord').touched &&
+                        DetailedReportWriter.get('FTR_OwnerofRecord').invalid
+                    }" />
+                      <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get('FTR_OwnerofRecord').touched &&
+                        DetailedReportWriter.get('FTR_OwnerofRecord').invalid,
+                      hideContent: true
+                    }">
+                        <div>Owner of Record is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_Estate" class="form-label">Estate</label>
+                      <select class="form-select select2" formControlName="FTR_Estate" id="FTR_Estate">
+                        <option></option>
+                        <option *ngFor="let est of Estates" value="{{ est.EstateID }}">
+                          {{ est.EstateName }}
+                        </option>
+                      </select>
+                      <div id="errFTR_Estate" class="invalid-feedback hideContent" style="display: none">
+                        <div>Estate is required</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-3 col-sm-12">
+                    <div class="mb-2">
+                      <label for="FTR_WhoprovidedCurrentOwnerInformation" class="form-label">Who provided Current Owner
+                        Information
+                        <i class="fas fa-info-circle" data-bs-toggle="tooltip" data-bs-placement="right"
+                          title="client or name of tax authority"></i>
+                      </label>
+                      <input type="text" class="form-control"
+                        formControlName="FTR_WhoprovidedCurrentOwnerInformation"
+                        id="FTR_WhoprovidedCurrentOwnerInformation" [ngClass]="{
+                      'is-invalid':
+                        DetailedReportWriter.get(
+                          'FTR_WhoprovidedCurrentOwnerInformation'
+                        ).touched &&
+                        DetailedReportWriter.get(
+                          'FTR_WhoprovidedCurrentOwnerInformation'
+                        ).invalid
+                    }" aria-describedby="LandBasics" />
+                      <div [ngClass]="{
+                      'invalid-feedback':
+                        DetailedReportWriter.get(
+                          'FTR_WhoprovidedCurrentOwnerInformation'
+                        ).touched &&
+                        DetailedReportWriter.get(
+                          'FTR_WhoprovidedCurrentOwnerInformation'
+                        ).invalid,
+                      hideContent: true
+                    }">
+                        <div>Required</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-pane fade" id="nav-documents" role="tabpanel" aria-labelledby="nav-documents-tab">
+          <div class="row custom-box-shadow">
+            <div class="col-12">
+              <div class="drw-section-banner" id="UD">
+                <div class="drw-section-banner-title">
+                  <span class="drw-section-banner-icon">
+                    <i class="far fa-folder-open"></i>
+                  </span>
+                  <b>Upload Document(s)</b>
+                </div>
+                <div class="drw-doc-upload-action">
+                  <button type="button" class="btn drw-doc-upload-btn" (click)="toggleDocTypePicker($event); $event.stopPropagation()"
+                    data-bs-toggle="tooltip" data-bs-placement="left" data-bs-trigger="hover"
+                    title="Upload supporting documents: Invoice &amp; Engagement Letter, Appraiser License, Credentials, Area Map, Flood Map, GIS Map or Tax Record">
+                    <i class="fas fa-cloud-arrow-up"></i> Upload Document
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="drw-doc-table-wrap" *ngIf="uploadedDocuments.length > 0">
+                <table class="drw-doc-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Uploaded date</th>
+                      <th class="drw-doc-actions-col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let doc of uploadedDocuments">
+                      <td class="drw-doc-name">
+                        <img class="drw-doc-thumb" [src]="getThumb(doc.id)" alt="" (click)="viewDocument(doc)"
+                          title="View" />
+                        <span>{{ doc.name }}</span>
+                      </td>
+                      <td><span class="drw-doc-type-pill">{{ doc.type }}</span></td>
+                      <td class="drw-doc-date">{{ doc.uploadDate || '—' }}</td>
+                      <td class="drw-doc-actions-col">
+                        <button type="button" class="drw-doc-action drw-doc-view" (click)="viewDocument(doc)"
+                          title="Preview this document"><i class="far fa-eye"></i></button>
+                        <button type="button" class="drw-doc-action drw-doc-del" (click)="deleteDocument(doc)"
+                          title="Delete this document"><i class="far fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="drw-doc-empty" *ngIf="uploadedDocuments.length === 0">
+                <i class="far fa-folder-open"></i>
+                <span>No documents uploaded yet. Click <b>Upload Document</b> to add an Invoice &amp; Engagement
+                  Letter, Appraiser License, Credentials, Area / Flood / GIS Map or Tax Record.</span>
+              </div>
+            </div>
+            <div class="col-12 drw-doc-scaffold" aria-hidden="true">
+              <div class="row">
+                <div class="col-md-2 col-sm-12">
+                  <div class="mb-1 customFile">
+                    <label class="form-label w-100" style="width: 130% !important;">
+                      Invoice & Engagement Letter</label>
+                    <input class="form-control border-0" type="file" id="invoice" placeholder="List Name"
+                      (change)="UploadFile($event, 'invoice')" accept="{{ documentsOnlyUpload }}"
+                      formControlName="FTR_InvoiceEngagementLetter" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="invoice" id="invoicePhoto">
+                          <img id="invoiceUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="invoiceLbl" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('invoice')" id="invoiceDelete">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="errFTR_InvoiceEngagementLetter" class="invalid-feedback hideContent" style="display: none">
+                      <div>Please upload Invoice & Engagement Letter</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-2 col-sm-12">
+                  <div class="mb-4 customFile">
+                    <label class="form-label w-100">Appraiser License</label>
+                    <input class="form-control border-0" type="file" id="AppraiserLicenseCopy" placeholder="List Name"
+                      (change)="UploadFile($event, 'AppraiserLicenseCopy')" formControlName="FTR_AppraiserLicenseCopy"
+                      accept="{{ documentsOnlyUpload }}" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="AppraiserLicenseCopy" id="AppraiserLicenseCopyPhoto">
+                          <img id="AppraiserLicenseCopyUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="AppraiserLicenseCopyLbl" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('AppraiserLicenseCopy')"
+                      id="AppraiserLicenseCopyDelete" style="left: 120px !important;">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="errFTR_AppraiserLicenseCopy" class="invalid-feedback hideContent" style="display: none">
+                      <div>Please upload license copy</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-2 col-sm-12">
+                  <div class="mb-4 customFile">
+                    <label class="form-label w-100">Appraiser Credentials</label>
+                    <input class="form-control border-0" type="file" id="AppraiserCredentials"
+                      (change)="UploadFile($event, 'AppraiserCredentials')" formControlName="FTR_AppraiserCredentials"
+                      accept="{{ documentsOnlyUpload }}" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="AppraiserCredentials" id="AppraiserCredentialsPhoto">
+                          <img id="AppraiserCredentialsUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="AppraiserCredentialsLbl" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('AppraiserCredentials')"
+                      id="AppraiserCredentialsDelete" style="left: 120px !important;">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="errFTR_AppraiserCredentials" class="invalid-feedback hideContent" style="display: none">
+                      <div>Please upload appraiser credentials</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-2 col-sm-12">
+                  <div class="mb-1 customFile">
+                    <label class="form-label w-100">Area Map</label>
+                    <input class="form-control border-0" type="file" id="areaMap" placeholder="List Name"
+                      (change)="UploadFile($event, 'areaMap')" accept="{{ documentsOnlyUpload }}"
+                      formControlName="FTR_AreaMap" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="areaMap" id="areaMapPhoto">
+                          <img id="areaMapUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="areaMapLbl" [innerHtml]="docUploadInfo">&#125;</small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('areaMap')" id="areaMapDelete">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="errFTR_AreaMap" class="invalid-feedback hideContent" style="display: none">
+                      <div>Please upload area map</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="col-md-2 col-sm-12">
+                  <div class="mb-1 customFile">
+                    <label class="form-label w-100">Flood Map</label>
+                    <input class="form-control border-0" type="file" id="floodMap" placeholder="List Name"
+                      (change)="UploadFile($event, 'floodMap')" accept="{{ documentsOnlyUpload }}"
+                      formControlName="FTR_FloodMap" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="floodMap" id="floodMapPhoto">
+                          <img id="floodMapUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="floodMapLbl" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('floodMap')" id="floodMapDelete">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="errFTR_FloodMap" class="invalid-feedback hideContent" style="display: none">
+                      <div>Please upload flood map</div>
+                    </div>
+                  </div>
+                </div> 
+                <div class="col-md-2 col-sm-12">
+                  <div class="mb-1 customFile">
+                    <label class="form-label w-100">GIS Map</label>
+                    <input class="form-control border-0" type="file" id="GISMap" placeholder="List Name"
+                      (change)="UploadFile($event, 'GISMap')" accept="{{ documentsOnlyUpload }}"
+                      formControlName="FTR_GISMap" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="GISMap" id="GISMapPhoto">
+                          <img id="GISMapUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="GISMapLbl" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('GISMap')" id="GISMapDelete">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="errFTR_GISMap" class="invalid-feedback hideContent" style="display: none">
+                      <div>Please upload GIS map</div>
+                    </div>
+                  </div>
+                </div>-->
+              </div>
+            </div>
+            <!-- <div class="col-md-2 col-sm-12">
+              <div class="mb-1 customFile">
+                <label class="form-label w-100">Tax Record</label>
+                <input class="form-control border-0" type="file" id="taxRecord" placeholder="List Name"
+                  (change)="UploadFile($event, 'taxRecord')" accept="{{ documentsOnlyUpload }}"
+                  formControlName="FTR_TaxRecord" />
+                <label class="d-inline-block">
+                  <span>
+                    <label for="taxRecord" id="taxRecordPhoto">
+                      <img id="taxRecordUploadFile" [src]="fileImage" />
+                    </label>
+                    <small id="taxRecordLbl" [innerHtml]="docUploadInfo"></small>
+                  </span>
+                </label>
+                <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('taxRecord')" id="taxRecordDelete">
+                  <i class="far fa-times-circle"></i>
+                </label>
+                <div id="errFTR_TaxRecord" class="invalid-feedback hideContent" style="display: none">
+                  <div>Please upload tax record</div>
+                </div>
+              </div>
+            </div> -->
+            <div class="col-12 drw-doc-scaffold" aria-hidden="true">
+              <div class="row">
+                <div class="col-md-2 col-sm-12" formArrayName="FTR_MultiFloodMap"
+                  *ngFor="let item of $any(DetailedReportWriter.get('FTR_MultiFloodMap')).controls; let i = index ">
+                  <div class="mb-1 customFile" [formGroupName]="i">
+                    <label class="form-label w-100">Flood Map {{i+1}}</label>
+                    <label
+                      style="display: block; cursor: pointer; width: auto; text-align: center; display: inline; position: absolute; bottom: 67px; left: 85px;"
+                      (click)="removeFloodMapFunc(item.controls.FloodMapId.value)" *ngIf="floodMapCount > 1">
+                      <!-- <i class="far fa-times-circle"></i> -->
+                      <i class="fa-regular fa-trash-can"></i>
+                    </label>
+                    <input class="form-control border-0" type="file" id="{{ item.controls.FloodMapId.value }}"
+                      placeholder="List Name" (change)="UploadFile($event, item.controls.FloodMapId.value)"
+                      accept="{{ documentsOnlyUpload }}" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="{{ item.controls.FloodMapId.value }}"
+                          id="{{ item.controls.FloodMapPhotoId.value }}">
+                          <img id="{{ item.controls.FloodMapImageId.value }}"
+                            src="{{ item.controls.FloodMapSrc.value }}" />
+                        </label>
+                        <small id="{{ item.controls.FloodMapLblId.value }}" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic(item.controls.FloodMapId.value)"
+                      id="{{ item.controls.FloodMapRemove.value }}">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="err{{ item.controls.FloodMapId.value }}" class="invalid-feedback hideContent"
+                      style="display: none">
+                      <div>Please upload Flood Map</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-2 col-sm-12" *ngIf="floodMapCount <= 19">
+                  <button type="button" class="btn btn-AddDate" (click)="addFloodMap()">+ Flood Map</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 drw-doc-scaffold" aria-hidden="true">
+              <div class="row">
+                <div class="col-md-2 col-sm-12" formArrayName="FTR_MultiGISMap"
+                  *ngFor="let item of $any(DetailedReportWriter.get('FTR_MultiGISMap')).controls; let i = index ">
+                  <div class="mb-1 customFile" [formGroupName]="i">
+                    <label class="form-label w-100">GIS Map {{i+1}}</label>
+                    <label
+                      style="display: block; cursor: pointer; width: auto; text-align: center; display: inline; position: absolute; bottom: 67px; left: 85px;"
+                      (click)="removeGISMapFunc(item.controls.GISMapId.value)" *ngIf="gisMapCount > 1">
+                      <!-- <i class="far fa-times-circle"></i> -->
+                      <i class="fa-regular fa-trash-can"></i>
+                    </label>
+                    <input class="form-control border-0" type="file" id="{{ item.controls.GISMapId.value }}"
+                      placeholder="List Name" (change)="UploadFile($event, item.controls.GISMapId.value)"
+                      accept="{{ documentsOnlyUpload }}" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="{{ item.controls.GISMapId.value }}" id="{{ item.controls.GISMapPhotoId.value }}">
+                          <img id="{{ item.controls.GISMapImageId.value }}" src="{{ item.controls.GISMapSrc.value }}" />
+                        </label>
+                        <small id="{{ item.controls.GISMapLblId.value }}" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic(item.controls.GISMapId.value)"
+                      id="{{ item.controls.GISMapRemove.value }}">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="err{{ item.controls.GISMapId.value }}" class="invalid-feedback hideContent"
+                      style="display: none">
+                      <div>Please upload GIS map</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-2 col-sm-12" *ngIf="gisMapCount <= 19">
+                  <button type="button" class="btn btn-AddDate" (click)="addGISMap()">+ GIS Map</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 drw-doc-scaffold" aria-hidden="true">
+              <div class="row">
+                <div class="col-md-2 col-sm-12" formArrayName="FTR_MultiTaxRecord"
+                  *ngFor="let item of $any(DetailedReportWriter.get('FTR_MultiTaxRecord')).controls; let i = index ">
+                  <div class="mb-1 customFile" [formGroupName]="i">
+                    <label class="form-label w-100">Tax Record {{i+1}}</label>
+                    <label style="display: block; cursor: pointer; width: auto; text-align: center; 
+                         position: absolute; bottom: 67px; left: 85px;"
+                      (click)="removeTaxRecordFunc(item.controls.TaxRecordId.value)" *ngIf="taxRecordCount > 1">
+                      <!-- <i class="far fa-times-circle"></i> -->
+                      <i class="fa-regular fa-trash-can"></i>
+                    </label>
+                    <input class="form-control border-0" type="file" id="{{ item.controls.TaxRecordId.value }}"
+                      placeholder="List Name" (change)="UploadFile($event, item.controls.TaxRecordId.value)"
+                      accept="{{ documentsOnlyUpload }}" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="{{ item.controls.TaxRecordId.value }}"
+                          id="{{ item.controls.TaxRecordPhotoId.value }}">
+                          <img id="{{ item.controls.TaxRecordImageId.value }}"
+                            src="{{ item.controls.TaxRecordSrc.value }}" />
+                        </label>
+                        <small id="{{ item.controls.TaxRecordLblId.value }}" [innerHtml]="docUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic(item.controls.TaxRecordId.value)"
+                      id="{{ item.controls.TaxRecordRemove.value }}">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                    <div id="err{{ item.controls.TaxRecordId.value }}" class="invalid-feedback hideContent"
+                      style="display: none">
+                      <div>Please upload tax record</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-md-2 col-sm-12" *ngIf="taxRecordCount <= 19">
+                  <button type="button" class="btn btn-AddDate" (click)="addTaxRecord()">+ Tax Record</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row custom-box-shadow">
+            <div class="col-12">
+              <div class="drw-section-banner" id="UP">
+                <div class="drw-section-banner-title">
+                  <span class="drw-section-banner-icon">
+                    <i class="far fa-images"></i>
+                  </span>
+                  <b>Upload Photos</b>
+                </div>
+                <div class="drw-doc-upload-action">
+                  <button type="button" class="btn drw-doc-upload-btn" (click)="togglePhotoTypePicker($event); $event.stopPropagation()">
+                    <i class="fas fa-cloud-arrow-up"></i> Upload Photo
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="col-12">
+              <div class="drw-doc-table-wrap" *ngIf="uploadedPhotos.length > 0">
+                <table class="drw-doc-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Description</th>
+                      <th class="drw-doc-actions-col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let photo of uploadedPhotos">
+                      <td class="drw-doc-name">
+                        <img class="drw-doc-thumb" [src]="getThumb(photo.id)" alt="" (click)="viewDocument(photo)"
+                          title="View" />
+                        <span>{{ photo.name }}</span>
+                      </td>
+                      <td><span class="drw-doc-type-pill">{{ photo.type }}</span></td>
+                      <td class="drw-doc-desc-cell">
+                        <input *ngIf="photo.descId" #descInput type="text" class="drw-doc-desc-input"
+                          placeholder="Add a description" [value]="getPhotoDesc(photo.descId)"
+                          (input)="setPhotoDesc(photo.descId, descInput.value)" />
+                        <span *ngIf="!photo.descId" class="drw-doc-date">&mdash;</span>
+                      </td>
+                      <td class="drw-doc-actions-col">
+                        <button type="button" class="drw-doc-action drw-doc-view" (click)="viewDocument(photo)"
+                          title="View"><i class="far fa-eye"></i></button>
+                        <button type="button" class="drw-doc-action drw-doc-del" (click)="deletePhoto(photo)"
+                          title="Delete"><i class="far fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="drw-doc-empty" *ngIf="uploadedPhotos.length === 0">
+                <i class="far fa-images"></i>
+                <span>No photos uploaded yet. Click <b>Upload Photo</b> to add a cover page photo or other
+                  photos.</span>
+              </div>
+            </div>
+            <div class="col-12 drw-doc-scaffold" aria-hidden="true">
+              <div class="row">
+                <div class="col-md-2 col-sm-2">
+                  <div class="mb-4 customFile">
+                    <label class="form-label w-100">Upload cover page photo</label>
+                    <input class="form-control border-0" type="file" id="coverPagePhoto" placeholder="List Name"
+                      formControlName="FTR_CoverPagePhoto" (change)="UploadFile($event, 'coverPagePhoto')"
+                      accept="{{ imageOnlyUpload }}" />
+                    <label class="d-inline-block">
+                      <span>
+                        <label for="coverPagePhoto" id="coverPagePhotoPhoto">
+                          <img id="coverPagePhotoUploadFile" [src]="fileImage" />
+                        </label>
+                        <small id="coverPagePhotoLbl" [innerHtml]="imgUploadInfo"></small>
+                      </span>
+                    </label>
+                    <label class="viewPhotoSpan deleteSpan" (click)="DeletePic('coverPagePhoto')"
+                      id="coverPagePhotoDelete">
+                      <i class="far fa-times-circle"></i>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="col-md-2 col-sm-12" formArrayName="FTR_OtherPhotos" *ngFor="
+                let item of $any(DetailedReportWriter.get('FTR_OtherPhotos')).controls;
+                let i = index
+              ">
+                  <div [formGroupName]="i">
+                    <div class="customFile">
+                      <label class="form-label w-100">Other Photo {{i+1}}</label>
+                      <label id="{{ item.controls.removePhoto.value }}"
+                        style="display: block; cursor: pointer; width: auto; text-align: center; display: inline; position: absolute; left: 55%;"
+                        (click)="removePhotoFunc(item.controls.id.value)">
+                        <i class="fa-regular fa-trash-can"></i>
+                      </label>
+                      <input class="form-control border-0" type="file" id="{{ item.controls.id.value }}"
+                        placeholder="List Name" (change)="UploadFile($event, item.controls.id.value)"
+                        accept="{{ imageOnlyUpload }}" />
+                      <label class="d-inline-block">
+                        <span>
+                          <label for="{{ item.controls.id.value }}" id="{{ item.controls.photoId.value }}">
+                            <img id="{{ item.controls.imgId.value }}" [src]="fileImage" />
+                          </label>
+                          <small id="{{ item.controls.photoLbl.value }}" [innerHtml]="imgUploadInfo"></small>
+                          <input type="text" class="form-control mb-2" id="{{ item.controls.photoDesc.value }}"
+                            style="display: block; position: relative;" placeholder="Description" />
+                        </span>
+                      </label>
+                      <label class="viewPhotoSpan otherdeleteSpan" (click)="DeletePic(item.controls.id.value)"
+                        id="{{ item.controls.photoDelete.value }}">
+                        <i class="far fa-times-circle"></i>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-pane fade" id="nav-excel" role="tabpanel" aria-labelledby="nav-excel-tab">
+          <div class="clearfix"></div>
+          <div class="row">
+            <div class="col-12 custom-box-shadow drw-excel-info-card">
+              <div class="drw-excel-banner-cell">
+                <div class="drw-section-banner" id="EU">
+                  <div class="drw-section-banner-title">
+                    <span class="drw-section-banner-icon">
+                      <i class="far fa-file-excel"></i>
+                    </span>
+                    <b>Internal Information</b>
+                  </div>
+                </div>
+              </div>
+              <div class="drw-excel-info-grid">
+                <div class="drw-excel-info-col">
+                  <div class="mb-5">
+                    <label for="FTR_AssetClassLife" class="form-label">Asset Class Life (27.5 / 31.5 / 39)</label>
+                    <input type="text" class="form-control" id="FTR_AssetClassLife" formControlName="FTR_AssetClassLife"
+                      [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_AssetClassLife')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_AssetClassLife').invalid
+                      }" />
+                    <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_AssetClassLife')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_AssetClassLife')
+                            .invalid,
+                        hideContent: true
+                      }">
+                      <div>Asset Class Life is required</div>
+                    </div>
+                    <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_AssetClassLife').errors
+                            ?.['pattern'],
+                        hideContent: true
+                      }">
+                      <div>Asset Class Life should be in number format and greater than zero</div>
+                    </div>
+                  </div>
+                </div>
+                <!-- <div class="col-md-4 col-sm-12">
+                  <div class="mb-4">
+                    <label for="FTR_Exchange" class="form-label">1031 Exchange?</label>
+                    <select class="form-select select2" id="FTR_Exchange" formControlName="FTR_Exchange">
+                      <option></option>
+                      <option value="Yes">Yes</option>
+                      <option value="No">No</option>
+                    </select>
+                    <div id="errFTR_Exchange" class="invalid-feedback hideContent" style="display: none">
+                      <div>Exchange is required</div>
+                    </div>
+                  </div>
+                </div> -->
+                <div class="drw-excel-info-col">
+                  <div class="mb-4">
+                    <label for="FTR_Region" class="form-label">Region</label>
+                    <select class="form-select select2" id="FTR_Region" formControlName="FTR_Region">
+                      <option></option>
+                      <option value="East">East</option>
+                      <option value="Central">Central</option>
+                      <option value="West">West</option>
+                      <option value="Other">Other</option>
+                    </select>
+                    <div id="errFTR_Region" class="invalid-feedback hideContent" style="display: none">
+                      <div>Region is required</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="drw-excel-info-col">
+                  <div class="mb-4">
+                    <label for="FTR_LocalMultiplier" class="form-label">Local Multiplier</label>
+                    <input type="text" class="form-control" id="FTR_LocalMultiplier"
+                      formControlName="FTR_LocalMultiplier" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_LocalMultiplier')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_LocalMultiplier')
+                            .invalid
+                      }" />
+                    <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_LocalMultiplier')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_LocalMultiplier')
+                            .invalid,
+                        hideContent: true
+                      }">
+                      <div>Local Multiplier is required</div>
+                    </div>
+                    <div [ngClass]="{
+                        'invalid-feedback': DetailedReportWriter.get(
+                          'FTR_LocalMultiplier'
+                        ).errors?.['pattern'],
+                        hideContent: true
+                      }">
+                      <div>Local Multiplier should be in number format and greater than zero</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="drw-excel-info-col">
+                  <div class="mb-4">
+                    <label for="FTR_RCNFactor" class="form-label">RCN Factor</label>
+                    <input type="text" class="form-control" id="FTR_RCNFactor" formControlName="FTR_RCNFactor"
+                      [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_RCNFactor').touched &&
+                          DetailedReportWriter.get('FTR_RCNFactor').invalid
+                      }" />
+                    <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_RCNFactor').touched &&
+                          DetailedReportWriter.get('FTR_RCNFactor').invalid,
+                        hideContent: true
+                      }">
+                      <div>RCN Factor is required</div>
+                    </div>
+                    <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_RCNFactor').errors
+                            ?.['pattern'],
+                        hideContent: true
+                      }">
+                      <div>RCN Factor should be in number format and greater than zero</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="drw-excel-info-col">
+                  <div class="mb-4">
+                    <label for="FTR_TotalnumberofFloors" class="form-label">Total number of Floors</label>
+                    <input type="text" class="form-control" id="FTR_TotalnumberofFloors"
+                      formControlName="FTR_TotalnumberofFloors" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_TotalnumberofFloors')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_TotalnumberofFloors')
+                            .invalid
+                      }" />
+                    <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_TotalnumberofFloors')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_TotalnumberofFloors')
+                            .invalid,
+                        hideContent: true
+                      }">
+                      <div>Total number of Floors is required</div>
+                    </div>
+                    <div [ngClass]="{
+                        'invalid-feedback': DetailedReportWriter.get(
+                          'FTR_TotalnumberofFloors'
+                        ).errors?.['pattern'],
+                        hideContent: true
+                      }">
+                      <div>Total no.of floors should be in number format and greater than zero</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="drw-excel-info-col">
+                  <div class="mb-4">
+                    <label for="FTR_BuildingFootprint" class="form-label">Building Footprint</label>
+                    <input type="text" class="form-control" id="FTR_BuildingFootprint"
+                      formControlName="FTR_BuildingFootprint" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_BuildingFootprint')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_BuildingFootprint')
+                            .invalid
+                      }" />
+                    <!-- <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_BuildingFootprint')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_BuildingFootprint')
+                            .invalid,
+                        hideContent: true
+                      }">
+                      <div>Building Footprint is required</div>
+                    </div> -->
+                    <div [ngClass]="{
+                        'invalid-feedback': DetailedReportWriter.get(
+                          'FTR_BuildingFootprint'
+                        ).errors?.['pattern'],
+                        hideContent: true
+                      }">
+                      <div>Building Footprint should be in number format and greater than zero</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="drw-excel-info-col">
+                  <div class="mb-4">
+                    <label for="FTR_UndevelopedLand" class="form-label">Undeveloped Land</label>
+                    <input type="text" class="form-control" id="FTR_UndevelopedLand"
+                      formControlName="FTR_UndevelopedLand" [ngClass]="{
+                        'is-invalid':
+                          DetailedReportWriter.get('FTR_UndevelopedLand')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_UndevelopedLand')
+                            .invalid
+                      }" />
+                    <!-- <div [ngClass]="{
+                        'invalid-feedback':
+                          DetailedReportWriter.get('FTR_UndevelopedLand')
+                            .touched &&
+                          DetailedReportWriter.get('FTR_UndevelopedLand')
+                            .invalid,
+                        hideContent: true
+                      }">
+                      <div>Undeveloped Land is required</div>
+                    </div> -->
+                    <div [ngClass]="{
+                        'invalid-feedback': DetailedReportWriter.get(
+                          'FTR_UndevelopedLand'
+                        ).errors?.['pattern'],
+                        hideContent: true
+                      }">
+                      <div>Undeveloped Land should be in number format</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="col-12 custom-box-shadow drw-excel-upload-section">
+              <div class="drw-section-banner" id="EXUP">
+                <div class="drw-section-banner-title">
+                  <span class="drw-section-banner-icon">
+                    <i class="far fa-file-excel"></i>
+                  </span>
+                  <b>Excel Files</b>
+                </div>
+                <div class="drw-excel-upload-actions">
+                  <div class="drw-doc-upload-action">
+                    <button type="button" class="btn drw-doc-upload-btn" (click)="toggleExcelTemplatePicker($event); $event.stopPropagation()"
+                      data-bs-toggle="tooltip" data-bs-placement="left" data-bs-trigger="hover"
+                      title="Download a blank Excel template to fill in your cost segregation data. Choose Acquisition, Tenant Improvement, or Both.">
+                      <i class="fas fa-download"></i> Download Template
+                    </button>
+                  </div>
+                  <div class="drw-doc-upload-action">
+                    <button type="button" class="btn drw-doc-upload-btn" (click)="toggleExcelUploadPicker($event); $event.stopPropagation()"
+                      data-bs-toggle="tooltip" data-bs-placement="left" data-bs-trigger="hover"
+                      title="Upload your completed Excel utility file. The data will be used to populate the report fields.">
+                      <i class="fas fa-cloud-arrow-up"></i> Upload Excel
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="drw-doc-table-wrap drw-excel-table-wrap" *ngIf="uploadedExcelFiles.length > 0">
+                <table class="drw-doc-table drw-excel-table">
+                  <thead>
+                    <tr>
+                      <th class="drw-excel-select-col">
+                        <input type="checkbox" class="drw-excel-check" [checked]="allExcelSelected"
+                          (change)="toggleAllExcelSelection($any($event.target).checked)" title="Select all" />
+                      </th>
+                      <th>Excel File Name</th>
+                      <th>Template Type</th>
+                      <th>Uploaded date</th>
+                      <th>Job #</th>
+                      <th>Prepared for</th>
+                      <th>In-Service Date</th>
+                      <th>Year Built</th>
+                      <th>Version</th>
+                      <th class="drw-doc-actions-col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let excel of uploadedExcelFiles" [class.drw-excel-row-selected]="excel.selected">
+                      <td class="drw-excel-select-col">
+                        <input type="checkbox" class="drw-excel-check" [checked]="excel.selected"
+                          (change)="excel.selected = $any($event.target).checked" title="Select file" />
+                      </td>
+                      <td class="drw-doc-name">
+                        <img class="drw-doc-thumb" [src]="getThumb(excel.id)" alt="" (click)="viewExcelFile(excel)"
+                          title="View" />
+                        <span>{{ excel.name }}</span>
+                      </td>
+                      <td><span class="drw-doc-type-pill">{{ excel.type }}</span></td>
+                      <td class="drw-doc-date">{{ excel.uploadDate || '—' }}</td>
+                      <td>{{ excel.jobNo }}</td>
+                      <td>{{ excel.preparedFor }}</td>
+                      <td>{{ excel.inServiceDate }}</td>
+                      <td>{{ excel.yearBuilt }}</td>
+                      <td class="drw-doc-date">{{ excel.version }}</td>
+                      <td class="drw-doc-actions-col">
+                        <button type="button" class="drw-doc-action drw-doc-view" (click)="viewExcelFile(excel)"
+                          title="Open this Excel file in Office 365 / SharePoint to view or edit online"><i class="far fa-eye"></i></button>
+                        <button type="button" class="drw-doc-action drw-doc-del" (click)="deleteExcelFile(excel)"
+                          title="Delete this Excel file from the application and SharePoint"><i class="far fa-trash-can"></i></button>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="drw-doc-empty" *ngIf="uploadedExcelFiles.length === 0">
+                <i class="far fa-file-excel"></i>
+                <span>No Excel utility uploaded yet. Use <b>Upload Excel</b> to add a file.</span>
+              </div>
+
+              <div class="drw-excel-export-inline" *ngIf="hasSelectedExcelFiles">
+                <div class="drw-excel-switch" role="radiogroup" aria-label="Excel export format">
+                  <button type="button" class="drw-excel-switch-opt"
+                    [class.active]="excelExportFormat === 'unhide'" (click)="setExcelExportFormat('unhide')">
+                    <span class="drw-excel-switch-title">All Rows &amp; All Columns</span>
+                  </button>
+                  <button type="button" class="drw-excel-switch-opt"
+                    [class.active]="excelExportFormat === 'review'" (click)="setExcelExportFormat('review')">
+                    <span class="drw-excel-switch-title">Review Format</span>
+                    <span class="drw-excel-switch-hint">Hide rows</span>
+                  </button>
+                  <button type="button" class="drw-excel-switch-opt"
+                    [class.active]="excelExportFormat === 'client'" (click)="setExcelExportFormat('client')">
+                    <span class="drw-excel-switch-title">Client Format</span>
+                    <span class="drw-excel-switch-hint">Hide rows &amp; columns</span>
+                  </button>
+                  <button type="button" class="drw-excel-switch-opt"
+                    [class.active]="excelExportFormat === 'clientcopy'" (click)="setExcelExportFormat('clientcopy')">
+                    <span class="drw-excel-switch-title">Client Copy</span>
+                    <span class="drw-excel-switch-hint">Hide rows, columns &amp; remove formulas</span>
+                  </button>
+                </div>
+                <button type="button" class="btn drw-banner-btn drw-banner-btn-save drw-excel-download-btn"
+                  (click)="GenerateExcelUtility()"
+                  data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                  title="Generate and download the selected Excel file(s) in the chosen format (All Rows, Review, Client, or Client Copy)">
+                  <i class="fas fa-download"></i> Download
+                </button>
+              </div>
+
+              <div class="drw-excel-upload-scaffold" aria-hidden="true" formArrayName="FTR_MultipleExcel">
+                <div *ngFor="let item of $any(DetailedReportWriter.get('FTR_MultipleExcel')).controls; let i = index"
+                  [formGroupName]="i">
+                  <input class="form-control border-0" type="file" id="{{ item.controls.ExcelId.value }}"
+                    placeholder="List Name" (change)="UploadFile($event, item.controls.ExcelId.value)"
+                    accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />
+                  <label for="{{ item.controls.ExcelId.value }}" id="{{ item.controls.ExcelPhotoId.value }}">
+                    <img id="{{ item.controls.ExcelImageId.value }}" [src]="fileImage" />
+                  </label>
+                  <small id="{{ item.controls.ExcelLblId.value }}" [innerHtml]="excelUploadInfo"></small>
+                  <label class="viewPhotoSpan deleteSpan" (click)="DeletePic(item.controls.ExcelId.value)"
+                    id="{{ item.controls.ExcelDelete.value }}">
+                    <i class="far fa-trash-can"></i>
+                  </label>
+                  <span id="{{ item.controls.ExcelId.value }}JobNo"></span>
+                  <span id="{{ item.controls.ExcelId.value }}PreparedFor"></span>
+                  <span id="{{ item.controls.ExcelId.value }}InServiceDate"></span>
+                  <span id="{{ item.controls.ExcelId.value }}YearBuilt"></span>
+                  <div id="errFTR_MultipleExcel" class="invalid-feedback hideContent" style="display: none">
+                    <div>Please upload excel</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="tab-pane fade" id="nav-report" role="tabpanel" aria-labelledby="nav-report-tab">
+          <div class="row">
+            <div class="col-12">
+              <div class="drw-section-banner" id="REP">
+                <div class="drw-section-banner-title">
+                  <span class="drw-section-banner-icon">
+                    <i class="far fa-file-pdf"></i>
+                  </span>
+                  <b>Generate Report</b>
+                </div>
+                <div class="drw-section-banner-actions">
+                  <!-- WORD EMBED FEATURE — commented out, re-enable by uncommenting and setting _wordEmbedEnabled = true in TS
+                  <button type="button" class="btn drw-banner-btn drw-banner-btn-sharepoint"
+                    (click)="OpenWordReportInSharePoint()" *ngIf="downloadEdReport"
+                    title="Open Word report template in SharePoint Word Online">
+                    <i class="fab fa-microsoft"></i> Open in SharePoint
+                  </button>
+                  -->
+                  <button type="button" class="btn drw-banner-btn drw-banner-btn-save"
+                    (click)="SaveDetailedReportWriter('Preview')"
+                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Save the report data and generate a preview of the HTML report">
+                    <i class="fas fa-save"></i> Save
+                  </button>
+                  <button type="button" class="btn drw-banner-btn drw-banner-btn-download"
+                    (click)="DownloadEditedReport()" *ngIf="downloadEdReport"
+                    data-bs-toggle="tooltip" data-bs-placement="top" data-bs-trigger="hover"
+                    title="Download the generated report as a PDF file">
+                    <i class="fas fa-download"></i> Download
+                  </button>
+                </div>
+
+                <!-- SharePoint status bar hidden — feature to be implemented later -->
+              </div>
+            </div>
+          </div>
+          <div class="row mt-12">
+            <div class="col-md-12 col-sm-12" style="padding-left: 20%;">
+              <!-- Word embed info banner — commented out (re-enable with _wordEmbedEnabled = true)
+              <div *ngIf="_wordEmbedEnabled && _wordEmbedUrl" class="drw-word-embed-info">
+                <i class="fas fa-circle-info"></i>
+                <span>
+                  <b>Word report preview</b> (read-only).
+                  To edit: click <b>Open in SharePoint</b> → in the error dialog click <b>"Open in Desktop App"</b> to edit in Microsoft Word — save there and it syncs back automatically.
+                </span>
+              </div>
+              -->
+              <div class="mb-12 drw-report-doc-frame">
+                <iframe id="htmlDocContent" style="width: 100%; height: 1000px; border: 0; background: #fff;"></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+      <footer class="drw-footer-actions">
+        <div class="drw-progress-area">
+          <div class="drw-progress-copy">
+            <span class="drw-progress-label">Work completed</span>
+            <strong>{{ getWorkCompletedPercent() }}%</strong>
+            <span>{{ getSavedStepCount() }} of {{ totalSteps }} tabs saved</span>
+          </div>
+          <div class="drw-progress-track">
+            <div class="drw-progress-fill" [style.width.%]="getWorkCompletedPercent()"></div>
+          </div>
+        </div>
+        <div class="drw-footer-buttons">
+          <span class="drw-unsaved-indicator" *ngIf="DetailedReportWriter.dirty">
+            <i class="fas fa-circle"></i> Unsaved changes
+          </span>
+          <button type="button" class="btn drw-btn-secondary" (click)="goToPreviousStep()" [disabled]="activeStep === 1">
+            Back
+          </button>
+          <button type="button" class="btn drw-btn-primary" (click)="saveCurrentStep()"
+            [disabled]="activeStep === 3 && !tab3HasChanges">
+            Save
+          </button>
+          <button type="button" class="btn drw-btn-primary" *ngIf="activeStep === 3"
+            (click)="goToNextStep()" [disabled]="activeStep === totalSteps">
+            Continue
+          </button>
+          <button type="button" class="btn drw-btn-primary" *ngIf="activeStep !== 3"
+            (click)="saveAndContinue()" [disabled]="activeStep === totalSteps">
+            Save &amp; Continue
+          </button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <div class="col-lg-12 p-0">
+    <div class="mb-4 d-flex flex-column align-items-end goto">
+      <span style="
+          position: fixed;
+          top: 350px;
+          right: 0px;
+          transform: rotate(270deg);
+          cursor: pointer;
+        ">Go To</span>
+      <div class="goto-content">
+        <a (click)="GoToFunc(1, 'RI')">Report Information </a>
+        <a (click)="GoToFunc(1, 'CI')">Client Information </a>
+        <a (click)="GoToFunc(1, 'AI')">Appraiser Information </a>
+        <!-- <a (click)="GoToFunc(1, 'REVI')">Reviewer Information </a> 
+        <a (click)="GoToFunc(1, 'PER')">Person who visited site </a>-->
+        <a (click)="GoToFunc(2, 'PI')">Property Information </a>
+        <a (click)="GoToFunc(2, 'FI')">Flood Information </a>
+        <a (click)="GoToFunc(2, 'OHD')">Ownership History & Details </a>
+        <a (click)="GoToFunc(2, 'UD')">Upload Document(s) </a>
+        <a (click)="GoToFunc(3, 'EU')">Excel Utility </a>
+        <!-- <a (click)="GoToFunc(4, 'PP')">Photo Page </a> -->
+        <a (click)="GoToFunc(5, 'REP')">Report Generation </a>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="col-lg-12 p-0">
+    <div class="mb-4 d-flex flex-column align-items-end goto">
+      <div id="reqEmptyFields" class="requiredFields-content"></div>
+    </div>
+  </div> -->
+</main>
+
+<!-- Photo Modal -->
+<div class="modal fade" id="photoModal" aria-labelledby="photoModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body text-center">
+        <img id="PhotoViewer" class="img-responsive w-100" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Image Editor Modal -->
+<div class="modal fade" id="ImageEditorModal" aria-labelledby="ImageEditorLabel" aria-hidden="true"
+  style="display: none;">
+  <div class="modal-dialog modal-dialog-centered img-ed-dialog">
+    <div class="modal-content img-ed-content">
+
+      <!-- Header -->
+      <div class="img-ed-header">
+        <div class="img-ed-header-left">
+          <div class="img-ed-header-icon"><i class="fas fa-image"></i></div>
+          <div>
+            <h6 class="img-ed-title">Image Editor</h6>
+            <span class="img-ed-subtitle">Rotate or crop your image before uploading</span>
+          </div>
+        </div>
+        <button type="button" class="img-ed-close" id="closeAddress"
+          (click)="CloseRotateImageBox()">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="img-ed-body">
+
+        <!-- Toolbar sidebar -->
+        <div class="img-ed-toolbar">
+          <span class="img-ed-tool-label">TOOLS</span>
+
+          <button type="button" class="img-ed-tool-btn" (click)="rotateImage()" title="Rotate 90°">
+            <i class="fas fa-rotate-right"></i>
+            <span>Rotate</span>
+          </button>
+
+          <button type="button" class="img-ed-tool-btn" [class.img-ed-tool-active]="isCropMode"
+            (click)="toggleCropMode()" title="Crop image">
+            <i class="fas fa-crop-alt"></i>
+            <span>Crop</span>
+          </button>
+
+          <div class="img-ed-tool-divider" *ngIf="isCropMode"></div>
+
+          <button type="button" class="img-ed-tool-btn img-ed-apply-btn" *ngIf="isCropMode && cropRect.w > 3"
+            (click)="applyCrop()" title="Apply crop">
+            <i class="fas fa-check"></i>
+            <span>Apply</span>
+          </button>
+
+          <button type="button" class="img-ed-tool-btn img-ed-cancel-crop-btn" *ngIf="isCropMode"
+            (click)="toggleCropMode()" title="Cancel crop">
+            <i class="fas fa-times"></i>
+            <span>Cancel</span>
+          </button>
+        </div>
+
+        <!-- Canvas area -->
+        <div class="img-ed-canvas-area">
+          <div class="img-ed-canvas-wrap" [class.img-ed-crop-cursor]="isCropMode">
+            <canvas #canvas class="img-ed-canvas"
+              (mousedown)="onCanvasMouseDown($event)"
+              (mousemove)="onCanvasMouseMove($event)"
+              (mouseup)="onCanvasMouseUp()">
+            </canvas>
+            <div class="img-ed-crop-hint" *ngIf="isCropMode && cropRect.w === 0">
+              <i class="fas fa-crop-alt me-2"></i>Drag on the image to select crop area
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="img-ed-footer">
+        <button type="button" class="img-ed-btn-cancel" (click)="CloseRotateImageBox()">
+          Cancel
+        </button>
+        <button type="button" class="img-ed-btn-done" (click)="changeImage()">
+          <i class="fas fa-check me-2"></i>Apply & Upload
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PDF Modal -->
+<!-- <div class="modal fade" id="pdfViewerModel" aria-labelledby="pdfViewerLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-md">
+    <div class="modal-content bg-transparent border-0">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close bg-white" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <ngx-extended-pdf-viewer id="pdfViewer" useBrowserLocale="true" [src]="pdfSource"
+        style="width: 1000px; height: 70vh; margin-left: -250px">
+      </ngx-extended-pdf-viewer>
+    </div>
+  </div>
+</div> -->
+
+<!-- Success -->
+<div class="modal fade" id="ErrorViewer" aria-labelledby="errorViewerLabel" aria-hidden="true" style="display: none">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-5 mb-4 text-center" id="ErrorInfo"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div class="drw-toast"
+     [class.drw-toast-show]="toastVisible"
+     [class.drw-toast-success]="toastType === 'success'"
+     [class.drw-toast-error]="toastType === 'error'"
+     [class.drw-toast-warning]="toastType === 'warning'"
+     role="status" aria-live="polite">
+  <span class="drw-toast-icon">
+    <i class="fas fa-check-circle"    *ngIf="toastType === 'success'"></i>
+    <i class="fas fa-circle-xmark"    *ngIf="toastType === 'error'"></i>
+    <i class="fas fa-triangle-exclamation" *ngIf="toastType === 'warning'"></i>
+  </span>
+  <span class="drw-toast-message">{{ toastMessage }}</span>
+  <button type="button" class="drw-toast-close" (click)="hideToast()" aria-label="Close">
+    <i class="fas fa-times"></i>
+  </button>
+</div>
+<!-- 
+<div class="fixed-action-btn" id="fixed1">
+  <a class="btn btn-floating text-white btn-lg" style="background-color: #f44336;">
+    <i class="fas fa-pencil-alt"></i>
+  </a>
+
+  <ul class="list-unstyled">
+    <li>
+      <a class="btn text-white btn-floating btn-lg" style="background-color: #f44336;">
+        <i class="fas fa-star"></i>
+      </a>
+    </li>
+    <li>
+      <a class="btn text-white btn-floating btn-lg" style="background-color: #fdd835;">
+        <i class="fas fa-user"></i>
+      </a>
+    </li>
+    <li>
+      <a class="btn text-white btn-floating btn-lg" style="background-color: #4caf50;">
+        <i class="fas fa-envelope"></i>
+      </a>
+    </li>
+    <li>
+      <a class="btn text-white btn-floating btn-lg" style="background-color: #2196f3;">
+        <i class="fas fa-shopping-cart"></i>
+      </a>
+    </li>
+  </ul>
+</div> -->
+<div id="DRRPreLoaderOverlay" style="display: none;">
+  <div class="drw-loader-card">
+    <div class="drw-loader-ring">
+      <i class="fas fa-file-invoice-dollar drw-loader-core-icon"></i>
+    </div>
+    <div class="drw-loader-icons">
+      <span class="drw-loader-chip"><i class="fas fa-building"></i></span>
+      <span class="drw-loader-chip"><i class="fas fa-ruler-combined"></i></span>
+      <span class="drw-loader-chip"><i class="fas fa-calculator"></i></span>
+      <span class="drw-loader-chip"><i class="fas fa-chart-line"></i></span>
+      <span class="drw-loader-chip"><i class="far fa-file-pdf"></i></span>
+    </div>
+    <div class="drw-loader-text">Preparing your appraisal report…</div>
+    <div class="drw-loader-sub">This may take a few moments</div>
+  </div>
+</div>
+
+
+
+<div class="modal fade" id="pdfPreviewModal" tabindex="-1" aria-labelledby="pdfPreviewModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title mb-0" id="pdfPreviewModalLabel">PDF Preview</h5>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-sm btn-outline-primary" (click)="rotatepdf()">Rotate</button>
+          <button class="btn btn-sm btn-success" (click)="saveRotatedPdf()">Save</button>
+        </div>
+        <div>
+          <button type="button" class="custom-close" data-bs-dismiss="modal" aria-label="Close"
+            (click)="openPreviewModal()">
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div *ngIf="rotatedUrl" class="preview-container">
+          <iframe [src]="rotatedUrl | safeUrl" class="pdf-preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── Global picker overlays (outside all scroll/stacking contexts) ── -->
+<div class="drw-doc-type-menu" *ngIf="docTypePickerOpen"
+  [style.top.px]="pickerTop" [style.right.px]="pickerRight">
+  <div class="drw-doc-type-menu-header">Select document type</div>
+  <button type="button" class="drw-doc-type-item" *ngFor="let opt of docTypeOptions"
+    (click)="onSelectDocType(opt)">
+    <i class="{{ opt.icon }}"></i><span>{{ opt.label }}</span>
+  </button>
+</div>
+
+<div class="drw-doc-type-menu" *ngIf="photoTypePickerOpen"
+  [style.top.px]="pickerTop" [style.right.px]="pickerRight">
+  <div class="drw-doc-type-menu-header">Select photo type</div>
+  <button type="button" class="drw-doc-type-item" *ngFor="let opt of photoTypeOptions"
+    (click)="onSelectDocType(opt)">
+    <i class="{{ opt.icon }}"></i><span>{{ opt.label }}</span>
+  </button>
+</div>
+
+<div class="drw-doc-type-menu" *ngIf="excelTemplatePickerOpen"
+  [style.top.px]="pickerTop" [style.right.px]="pickerRight">
+  <div class="drw-doc-type-menu-header">Select template</div>
+  <button type="button" class="drw-doc-type-item" *ngFor="let opt of excelTemplateOptions"
+    (click)="onDownloadTemplate(opt)">
+    <i class="{{ opt.icon }}"></i><span>{{ opt.label }}</span>
+  </button>
+</div>
+
+<div class="drw-doc-type-menu" *ngIf="excelUploadPickerOpen"
+  [style.top.px]="pickerTop" [style.right.px]="pickerRight">
+  <div class="drw-doc-type-menu-header">Select template type</div>
+  <button type="button" class="drw-doc-type-item" *ngFor="let opt of excelUploadTypeOptions"
+    (click)="chooseExcelUploadType(opt)">
+    <i class="{{ opt.icon }}"></i><span>{{ opt.label }}</span>
+  </button>
+</div>
+
+<!-- ── Delete Confirmation Modal ─────────────────────────────────────── -->
+<div class="drw-confirm-overlay" *ngIf="confirmDeleteVisible" (click)="onCancelDelete()">
+  <div class="drw-confirm-dialog" (click)="$event.stopPropagation()">
+
+    <!-- Header -->
+    <div class="drw-confirm-header">
+      <span class="drw-confirm-header-title">Delete File</span>
+    </div>
+
+    <!-- Body: animated icon left + text right -->
+    <div class="drw-confirm-body">
+      <div class="drw-confirm-icon-wrap">
+        <i class="fas fa-trash-can drw-confirm-trash"></i>
+      </div>
+      <div class="drw-confirm-text">
+        <p class="drw-confirm-row1">Are you sure you want to delete</p>
+        <p class="drw-confirm-row2">{{ confirmDeleteFileName }}</p>
+        <p class="drw-confirm-row3">This action cannot be undone.</p>
+      </div>
+    </div>
+
+    <!-- Buttons — bottom right -->
+    <div class="drw-confirm-actions">
+      <button type="button" class="drw-confirm-btn drw-confirm-cancel" (click)="onCancelDelete()">
+        Cancel
+      </button>
+      <button type="button" class="drw-confirm-btn drw-confirm-delete" (click)="onConfirmDelete()">
+        <i class="fas fa-trash-can"></i> Yes, Delete
+      </button>
+    </div>
+
+  </div>
+</div>

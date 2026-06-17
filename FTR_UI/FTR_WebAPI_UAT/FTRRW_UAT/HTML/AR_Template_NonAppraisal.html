@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AR_Template_NonAppraisal</title>
+
+    <style>
+    
+    
+        @page {
+            size: A4 portrait;
+            margin: 1cm;
+        }
+
+        .page {
+            padding: 10px;
+            margin: 0;
+
+        }
+
+        section {
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 99vh;
+            justify-content: space-evenly;
+        }
+
+        header {
+            font-size: 16px;
+            text-align: center;
+            font-weight: bolder;
+        }
+
+        header h2 {
+            text-decoration: underline;
+        }
+
+        .bold-text {
+            font-weight: bolder;
+            font-size: 15px;
+        }
+		
+		/* page1 */
+
+        .page1 {
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-sheet {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            height: 90vh;
+            padding: 0;
+            border: 2px solid #00695C;
+            box-sizing: border-box;
+            position: relative;
+
+        }
+
+        .header-page-1 {
+            display: flex;
+            justify-content: center;
+            background-color: #00695C;
+            color: white;
+            width: 80%;
+            text-align: center;
+            font-size: 34px;
+            font-weight: bolder;
+            padding: 15px;
+            position: absolute;
+            margin-top: -25px;
+            z-index: 999;
+        }
+
+        .container {
+            text-align: center;
+            padding-top: 100px;
+            z-index: 0;
+        }
+
+        .image-placeholder {
+            width: 350px;
+            height: 280px;
+            border: 2px solid #00695C;
+            margin: 0 auto;
+        }
+
+        .property-location {
+            color: #0e5f56;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .client-info {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .report-date {
+            margin-top: 50px;
+            font-size: 16px;
+        }
+
+        /* page3-table */
+
+        table,
+        th,
+        td {
+
+            padding: 6px;
+            border: none;
+            border-collapse: collapse;
+        }
+
+
+        /* ol-design */
+        ol {
+            counter-reset: list;
+        }
+
+        ol>li {
+            list-style: none;
+            position: relative;
+        }
+
+        ol>li:before {
+            content: "(" counter(list) ")";
+            counter-increment: list;
+            left: -40px;
+            padding-right: 10px;
+            position: absolute;
+            text-align: right;
+            width: 40px;
+        }
+
+        .ul-design {
+
+            list-style-type: upper-roman;
+        }
+
+        .ul-design>li {
+            <!-- padding: 10px 0px; -->
+            list-style-type: upper-roman;
+        }
+
+        .ul-design>li::marker {
+            content: counter(list-item, upper-roman) ".";
+        }
+
+        .page12 ol {
+            counter-reset: list 8;
+        }
+
+        .page13 ol {
+            counter-reset: list 15;
+        }
+
+        /* left-right-divide */
+
+        .property-container {
+            width: 100%;
+        }
+
+        .property-item {
+            padding: 7px 0px;
+            width: 100%;
+            overflow-wrap: break-word;
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        .property-key {
+            font-weight: bold;
+            width: 30%;
+            text-align: left;
+        }
+
+        .property-value {
+            width: 70%;
+			word-break: normal;
+			overflow-wrap: break-word;
+			text-align: justify;
+        }
+
+		.editable-span {
+			border:2px solid #27b24d;
+			background:#f5f5f5;
+			padding:4px;
+			position:relative;
+		}
+
+
+        /* footer */
+
+        .grid-container {
+            display: flex;
+        }
+
+        .item2 {
+            font-weight: bolder;
+            width: 20%;
+        }
+
+        .item5 {
+            text-align: center;
+            width: 80%;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+		
+		body {
+			word-break: normal;
+			overflow-wrap: break-word;
+			hyphens: none;
+			text-align: justify;
+		}
+
+		p, li, span, div {
+			word-break: normal;
+			overflow-wrap: break-word;
+			hyphens: none;
+		}
+
+		p {
+			text-align: justify;
+		}
+
+		li {
+			text-align: justify;
+		}
+		
+		.CertOfAppr {
+			padding-left: 7%;
+			margin: 5px;
+		}
+    </style>
+
+</head>
+
+<body class="page">
+	<section class="page1" style="padding-left: 3%;padding-right: 3%; page-break-after: always;">
+        <div class="a4-sheet">
+            <div class="header-page-1">
+                Cost Segregation Study
+            </div>
+            <div class="container">
+                <div class="image-placeholder">
+				<img src="<CoverPagePhoto>" alt="" style="width: 350px; height: 280px;">
+				</div>
+                <div class="property-location" style="padding-left: 21%;padding-right: 20%;" contenteditable="true">
+                    <b><u>Property Location</u><br>
+                    <span><PhysicalAddress></span></b>
+                </div>
+                <div class="client-info" contenteditable="true">
+                    For:<br>
+                    <ClientName1><br>
+                    <ClientCompany>
+                </div>
+                <div style="margin: 50px 0px;">
+                    <img src="<OconnorLogo>" alt="">
+                </div>
+                <div class="report-date" contenteditable="true">
+                    <ReportDate>
+                </div>
+            </div>
+        </div>
+    </section>
+	<hr>
+    <section class="page2" style="page-break-after: always;">
+        <div class="content" style="padding-left: 5%;padding-right: 5%;">
+            <header>
+                <h4 contenteditable="false">Cost Segregation Report<br>
+                <JobNumber>
+				</h4>
+
+            </header>
+            <p>
+                <ReportDate>	<br><br><br><br>	
+                <ClientName1><br>
+		
+                <ClientCompany><br>
+		
+                <ClientAddress><br>
+		
+                <ClientCityStateZip><br>
+            </p>
+            <div class="property-container">
+                <div class="property-item">
+                    <span  style="font-weight: bold;width: 12%;">Reference:</span>
+                    <div style="width: 88%;" contenteditable="true">
+		    	<b><PropertyName></b>: <PropertyTypeName> building containing a total of
+                        &plusmn;<BuildingArea> square feet
+                        (gross area) located on <Tract> of land totaling &plusmn;<LandAreaAcres> acres or
+                        &plusmn;<LandAreaSqFt> square feet.
+                        The subject property is located on the <SiteLocation>, <PropertyCity>,
+                        <CountyOrParish>,
+                        <PropertyState> <PropertyZip>. The subject has a physical address of
+                        <PhysicalAddress>, <PropertyCity>, <PropertyState> <PropertyZip>.
+                    </div>
+                </div>
+            </div>
+            <p contenteditable="true">Dear <ClientLastName>:</p>
+            <p contenteditable="true">At your request, we have completed an evaluation for the purpose of determining the
+                “Retrospective” Value of the short-life depreciation components for the above referenced property.
+                <SiteVisitDesc></p>
+            <p>O’Connor & Associates is a professional real estate appraisal and consulting firm, providing service
+                to a variety of corporate, institutional, governmental and private clientele. In the past 12 months
+                our firm has completed numerous valuation assignments involving similar properties. </p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page3" style="page-break-after: always;">
+        <div class="content" style="padding-left: 5%;padding-right: 5%;">
+            <p contenteditable="true">Based on these considerations, the “Retrospective” Investment Value of the short-life depreciation
+                components, as
+                of the retrospective date of <EffectiveDate> <TIEffectiveDate>, was concluded as follows:</p>
+            <ExcelBreakdownTable>
+            <p class="bold-text" contenteditable="true">Note: See “Summary Spreadsheet” in Addenda Section of report for more detailed analysis
+                of property short
+                life
+                assets.</p>
+            <p contenteditable="true">Attached is the description of the subject property and the valuation process. Should you have any
+                questions,
+                please contact our office.</p>
+            <p contenteditable="true">Respectfully submitted,</p>
+			<br><br><br>
+            <hr style="width: 20%; margin-left: 0;" />
+            <p contenteditable="true">
+                <FTRAppraiser> <br>
+                <FTRAppraiserLicenseNumber><br>
+                <FTRAppraiserTitle> </p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page6" style="page-break-after: always;">
+        <div class="content">
+            <header>
+                <h4 style="text-decoration: underline;">SUMMARIZATION OF IMPORTANT DATA AND CONCLUSIONS</h4>
+            </header>
+            <div class="property-container">
+                <div class="property-item">
+                    <span class="property-key">Client and Intended User:</span>
+                    <span class="property-value" contenteditable="true"><ClientName1ClientCompany>
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Location:</span>
+                    <span class="property-value" id="LocationInfo" contenteditable="true">The subject property is located on the
+                        <SiteLocation> in <PropertyCity>,
+                        <CountyOrParish>,
+                        <PropertyState> - <PropertyZip>. The subject
+                        property has a physical address of <PhysicalAddress>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Purpose of Evaluation: </span>
+                    <span class="property-value" id="PurposeOfEvaluationInfo" contenteditable="true">To determine the value of short-life depreciation components
+                        subject to assumptions and limiting conditions listed herein.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Site Description:</span>
+                    <span class="property-value" id="SiteDescriptionInfo" contenteditable="true"> The subject site is
+                        <SiteDescription> tract of land containing
+                        ±<LandAreaAcres> acres (±
+                        <LandAreaSqFt> square feet) as provided by
+                        <Source>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Improvement Description:</span>
+                    <span class="property-value" id="ImprovementDescriptionInfo" contenteditable="true">The site is improved with
+                        <BuildingDescription>, with a gross building area
+                        of ±
+                        <BuildingArea> square feet built in <YearBuilt>.
+                        <ParkingDescription>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Extent of the Process of
+                        Collecting, Confirming,
+                        and Reporting Data: :</span>
+                    <span class="property-value" contenteditable="true"> Information used in this analysis includes courthouse records,
+                        county appraisal district records, land surveys, plans and
+                        specifications, IRS Cost Segregation Audit Technique Guide,
+                        U.S. Master Tax Guide, U.S. Master Depreciation Guide and
+                        the Marshall & Swift Valuation Service. The data is reported
+                        in a Restricted Appraisal Report. The scope of our analysis
+                        includes the valuation of the short-life depreciation
+                        components via a segregated cost analysis. A complete file
+                        memorandum is retained in our office.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Intended Use of The Report:</span>
+                    <span class="property-value" contenteditable="true">This report was prepared for the internal use of the client.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Utilities: </span>
+                    <span class="property-value" contenteditable="true">All available.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Flood Plain: </span>
+                    <span class="property-value" id="FloodPlainInfo" contenteditable="true">Based on the Community-Panel Flood Rate Map
+                        <FloodMapPanel>, published for <CountyOrParish> and
+                                dated <FloodMapDate>, the subject site appears to be located
+                                    within
+                                    Zone
+                                    <FloodMapZoneName>,
+                                        <FloodZoneDescription>. This determination is made by
+                                            graphic plotting only and accuracy is not guaranteed. A surveyor is recommended to determine exact flood plain
+                        status. A copy of a portion of the flood map is included within
+                        this report.
+                    </span>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page8" style="page-break-after: always;">
+        <div class="content" style="padding-left: 5%;padding-right: 5%;">
+            <div class="property-container">
+                <div class="property-item">
+                    <span class="property-key">Ownership History:</span>
+                    <span class="property-value" id="OwnershipHistoryInfo" contenteditable="true"> According to the
+                        <WhoprovidedCurrentOwnerInformation>, the subject
+                        property is currently under
+                        the ownership of <OwnerOfRecord> and was acquired
+                        on <EffectiveDate> <TIEffectiveDate>, for a reported purchase price
+                        of
+                        <PurchasePrice>. Prior owner was
+                        <PriorOwner>. No other transactions involving the
+                        subject property
+                        have been reported in the last three years.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Legal Description</span>
+                    <span class="property-value" contenteditable="true">Legal Description: The legal description of the subject
+                        property was obtained from the
+                        <Source> and is included in the addenda of this
+                        report.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Tax Data:</span>
+                    <span class="property-value" contenteditable="true">Based on information obtained via
+                        <CountyOrParish> records, the subject property has
+                        the following
+                        account number(s) for the subject site:
+                        <AccountNumber>. It is unknown if the property
+                        taxes are current.
+                    </span>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page10" style="page-break-after: always;">
+        <div class="content" style="padding-left: 3%;padding-right: 3%;">
+
+            <header>
+                <h4 style="text-decoration: underline; font-weight: bold; text-decoration-thickness: 2px;">COST SEGREGATION METHODOLOGY</h4>
+            </header><br /><br />
+
+            <p>The cost segregation procedure and methodology are
+                presented below.</p>
+            <ol>
+                <li><p class="CertOfAppr">Counsel with clients to provide an in-depth explanation of all features, benefits, and technical
+                    aspects of a cost segregation study.</p></li>
+                <li><p class="CertOfAppr">Research public records to obtain all general and specific information relating to the subject
+                    property.</p></li>
+                <li><p class="CertOfAppr">Analyze information provided from a visit to the subject property to determine specific information
+                    in regards to size, design, structural components, equipment, construction materials, and mechanical
+                    systems of the building, including all directly accessible and observable areas; therefore, ensuring
+                    all qualifying property has been identified.</p></li>
+                <li><p class="CertOfAppr">Consult with an accounting professional to determine the accelerated depreciation eligibility of
+                    various building components and special-use property under the provisions of the Internal Revenue
+                    Code, and precedents set forth in numerous tax-related judicial decisions.</p></li>
+                <li><p class="CertOfAppr">Research replacement cost new of qualifying items via construction draws and/or invoices, knowledge
+                    of contractors, <span style="text-align: center;">O’Connor & Associates’</span> internal database of
+                    cost data, and various cost-related services. Additionally, the actual cost data is used when
+                    available.</p></li>
+                <li><p class="CertOfAppr">Segregate a quantity take-off and properly allocate qualifying items into 5-year, 7-year, and
+                    15-year property classifications.</p></li>
+                <li><p class="CertOfAppr">Calculate costs of qualifying short-life components based upon replacement cost estimates, and
+                    accurately reflect losses in value due to a diminishing economic life from physical depreciation.</p>
+                </li>
+                <li><p class="CertOfAppr">Perform a qualitative review and prepare a comprehensive analysis of short-life items to ensure
+                    accuracy in determining the effective age of all related assets that qualify for accelerated
+                    depreciation.</p></li>
+                <li><p class="CertOfAppr">Prepare a written report which includes project background information, methodology, and segregated
+                    short-life property value conclusions.</p></li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page11" style="page-break-after: always;">
+        <div class="content" style="padding-left: 5%;padding-right: 5%;">
+			<header>
+				<h4 style="text-decoration: underline; font-weight: bold; text-decoration-thickness: 2px;">ASSUMPTIONS AND LIMITING CONDITIONS</h4>
+            </header><br />
+            <p>This report is subject to the following assumptions and
+                limiting conditions:</p>
+            <ol>
+                <li><p class="CertOfAppr">No survey of the subject property was undertaken, and the appraiser(s) assumes no responsibility
+                    associated with such matters.</p></li>
+                <li><p class="CertOfAppr">No responsibility is assumed by the author(s) for matters legal in character, nor is any opinion
+                    on the title rendered, which is assumed to be good and marketable.</p></li>
+                <li><p class="CertOfAppr">The information contained herein has been gathered from sources deemed to be reliable, but
+                    the author(s) assume no responsibility for its accuracy. Correctness of estimates, opinions,
+                    dimensions, sketches and other exhibits which have been furnished and have been used in
+                    this report are not guaranteed.</p></li>
+                <li><p class="CertOfAppr">The opinions rendered herein are based on preliminary analyses of the subject. </li>
+                <li><p class="CertOfAppr">We urge and caution the user of this report to obtain legal counsel of his/her own choice to
+                    review the legal and factual matters, and to verify and analyze the underlying facts and merits
+                    of any investment decision in a reasonably prudent manner.</p>
+                </li>
+                <li><p class="CertOfAppr">Possession of this report or any copy thereof does not carry with it the right of publication
+                    nor may the same be used for any purpose by anyone but the client without the previous
+                    written consent of the author(s), and in any event, only in its entirety.</p></li>
+                <li><p class="CertOfAppr">The author(s), by reason of this report, are not required to give testimony in court with
+                    reference to the property unless notice and proper arrangements have been previously made
+                    therefore.</p></li>
+                <li><p class="CertOfAppr">Neither all nor any part of the contents of this report shall be conveyed to the public through
+                    advertising, public relations, news, sales or other media without prior written consent and
+                    approval of the author.</p>
+                </li>
+                <li><p class="CertOfAppr">No subsoil data or analysis based on engineering core borings or other tests were furnished
+                    to us. We have assumed that there are no subsoil defects present that would impair
+                    development of the land to its maximum permitted use, or would render it more or less
+                    valuable. No responsibility is assumed for engineering which might be required to discover
+                    such factors.</p>
+                </li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page12" style="page-break-after: always;">
+        <div class="content" style="padding-left: 5%;padding-right: 5%;">
+            <ol start="10">
+                <li><p class="CertOfAppr">The construction and physical condition of the improvements described herein are based on
+                    visual inspection. No liability is assumed by the author(s) for the soundness of structural
+                    members since no engineering tests were conducted. No liability is assumed for the
+                    condition or adequacy of mechanical equipment, plumbing or electrical components. No
+                    responsibility is assumed for engineering which might be required to discover such factors.
+                    We urge the user of this report to retain an expert in this field.</p></li>
+                <li><p class="CertOfAppr">Unless otherwise stated in this report, the existence of hazardous substances, including
+                    without limitation asbestos, polychlorinated byphenyls, petroleum leakage, or agricultural
+                    chemicals, which may or may not be present in or on the property, or other environmental
+                    conditions were not called to the attention of the author(s) nor did the author(s) become aware
+                    of such during the author(s) inspection. The author(s) have no knowledge of the existence
+                    of such materials on or in the property unless otherwise stated. The author(s), however, are
+                    not qualified to test such substances or conditions. If the presence of such substances as
+                    asbestos, urea formaldehyde, foam insulation or other hazardous substance or environmental
+                    conditions may affect the value of the property, the value estimate range is predicated on the
+                    assumption that there is no such condition on or in the property or in such proximity thereto
+                    as to cause a loss in value. No responsibility is assumed for any such conditions, nor for any
+                    expertise or engineering knowledge required to detect or discover them. We urge the user
+                    of this report to retain an expert in the field of environmental impacts on real estate if so
+                    desired. </p></li>
+                <li><p class="CertOfAppr">The client or user of this report agrees to notify the author(s) of any error, omission or
+                    inaccurate date contained in the report within 15 days of receipt, and return the report and all
+                    copies thereof to the author(s) for correction prior to any use.</p></li>
+                <li><p class="CertOfAppr">The acceptance of this report, and its subsequent use by the client or any other party in any
+                    manner whatsoever for any purpose, is acknowledgment by the user that the report has been
+                    read and understood, and specifically agrees that the data and analyses, to their knowledge,
+                    are correct and acceptable.</p></li>
+
+                <li><p class="CertOfAppr">The Americans with Disabilities Act (ADA) became effective January 26, 1992. We have
+                    not made a specific compliance survey and analysis of this property to determine whether or
+                    not it is in conformity with the various detailed requirements of the ADA. It is possible that
+                    a compliance survey of the property together with a detailed analysis of the requirements of
+                    the ADA could reveal that the property is not in compliance with one or more requirements
+                    of the act. If so, this fact could have a negative impact upon the value of the property.
+                    However, since we have no direct evidence relating to the issue of compliance, we did not
+                    consider possible noncompliance with requirements of ADA in estimating the value of the
+                    property.</p></li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+	<hr>
+    <section class="page14" style="page-break-after: always;">
+        <div class="content" style="padding-left: 5%;padding-right: 5%;">          
+            <header>
+                <h4 style="text-decoration: underline; font-weight: bold; text-decoration-thickness: 2px;">ENVIRONMENTAL ASSUMPTIONS</h4>
+            </header>
+            <p>This report is subject to the following environmental assumptions: </p>
+            <ol>
+                <li><p class="CertOfAppr">There is a safe, lead-free, adequate supply of drinking water.</p></li>
+                <li><p class="CertOfAppr">The subject property is free of soil contamination.</p></li>
+                <li><p class="CertOfAppr">There is no uncontained friable asbestos or other hazardous asbestos material on the property.</p></li>
+                <li><p class="CertOfAppr">There are no uncontained PCB’s on or near the property.</p></li>
+                <li><p class="CertOfAppr">The radon level is at or below EPA recommended levels.</p></li>
+                <li><p class="CertOfAppr">Any functioning underground storage tanks (UST’s) are not leaking and are properly registered; any
+                    abandoned UST’s are free from contamination and were properly drained, filled, and sealed.</p></li>
+                <li><p class="CertOfAppr">There are no hazardous waste sites on or near the subject property that negatively affect the value
+                    and/or safety of the property.</p></li>
+                <li><p class="CertOfAppr">There is no significant Urea formaldehyde (UFFI) insulation or other Urea formaldehyde material on
+                    the property.</p></li>
+                <li><p class="CertOfAppr">There is no flaking or peeling of lead-based paint on the property.</p></li>
+                <li><p class="CertOfAppr">The property is free of air pollution.</p></li>
+                <li><p class="CertOfAppr">There are no wetlands/flood plains on the property (other than as stated in the report).</p></li>
+                <li><p class="CertOfAppr">There are no other miscellaneous hazardous substances and/or detrimental environmental conditions on
+                    or in the area of the site (excess noise, radiation, light pollution, magnetic radiation, acid mine
+                    drainage, agricultural pollution, waste heat, miscellaneous chemical, infectious medical wastes,
+                    pesticides, herbicides, and the like).</p></li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<main class="container mainTop mb-0 pb-5 mt-1" id="errorContent" style="display: none;"></main>
+
+<main class="container mainTop mb-0 pb-5 mt-1" *ngIf="objsessionHelper.UserDetail.UserType == 'MASTER'">
+  <div class="appr-card">
+
+    <!-- Card Header -->
+    <div class="appr-card-header">
+      <h5 class="appr-heading">Appraiser Information</h5>
+      <div class="appr-card-actions">
+        <div class="appr-search-wrapper">
+          <i class="fas fa-search appr-search-icon"></i>
+          <input type="text" class="appr-search-input"
+            (keyup)="applyFilter($event.target.value)"
+            placeholder="Search appraisers...">
+        </div>
+        <button class="appr-btn-add"
+          data-bs-toggle="modal" data-bs-target="#addAppraiserModal">
+          <i class="fas fa-plus me-2"></i>Add Appraiser
+        </button>
+      </div>
+    </div>
+
+    <!-- Material Table -->
+    <div class="appr-table-wrapper">
+      <div class="example-container">
+        <mat-table [dataSource]="dataSource" matSort class="appr-mat-table">
+
+          <ng-container matColumnDef="ID">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Sl No</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.ID}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="AppraiserName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Appraiser Name</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.AppraiserName}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="LicenseNumber">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>License Number</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.LicenseNumber}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="DateofExpiry">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Expiry Date</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.DateofExpiry}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="StateName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>State</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.StateName}}</mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+
+        <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── Add Appraiser Modal ───────────────────────────────────── -->
+<div class="modal fade" id="addAppraiserModal" tabindex="-1" aria-labelledby="addAppraiserModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content appr-modal-content">
+
+      <!-- Modal Header -->
+      <div class="appr-modal-header">
+        <div>
+          <h5 class="appr-modal-title" id="addAppraiserModalLabel">Add Appraiser</h5>
+          <p class="appr-modal-subtitle">Enter appraiser details to add a new record</p>
+        </div>
+        <button type="button" class="appr-modal-close" id="addAppraiserModalClose"
+          data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="modal-body appr-modal-body">
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <label class="appr-modal-label">Appraiser Name</label>
+            <input type="text" class="appr-modal-input"
+              [(ngModel)]="modal.AppraiserName"
+              placeholder="Enter appraiser name">
+          </div>
+
+          <div class="col-md-4">
+            <label class="appr-modal-label">License Number</label>
+            <input type="text" class="appr-modal-input"
+              [(ngModel)]="modal.LicenseNumber"
+              placeholder="Enter license number">
+          </div>
+
+          <div class="col-md-4">
+            <label class="appr-modal-label">Expiry Date</label>
+            <input type="text" class="appr-modal-input"
+              [(ngModel)]="modal.ExpiryDate"
+              placeholder="MM-DD-YYYY">
+          </div>
+
+          <div class="col-md-8">
+            <label class="appr-modal-label">Appraiser Title</label>
+            <input type="text" class="appr-modal-input"
+              [(ngModel)]="modal.AppraiserTitle"
+              placeholder="Enter appraiser title">
+          </div>
+
+          <div class="col-md-4">
+            <label class="appr-modal-label">State</label>
+            <select class="appr-modal-select" [(ngModel)]="modal.State">
+              <option value="">Select</option>
+              <option *ngFor="let s of States" [value]="s.StateName">{{ s.StateName }}</option>
+            </select>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="appr-modal-footer">
+        <button type="button" class="appr-modal-btn-cancel" data-bs-dismiss="modal">
+          Cancel
+        </button>
+        <button type="button" class="appr-modal-btn-save"
+          (click)="saveNewAppraiser()"
+          [disabled]="!modal.AppraiserName.trim() || isSaving">
+          <i class="fas fa-save me-2"></i>
+          <span *ngIf="!isSaving">Save Appraiser</span>
+          <span *ngIf="isSaving"><i class="fas fa-spinner fa-spin me-1"></i>Saving…</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

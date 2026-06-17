@@ -1,0 +1,160 @@
+<!-- ── Toast Notification ────────────────────────────────────── -->
+<div class="oms-toast-container" *ngIf="toast.visible">
+  <div class="oms-toast" [ngClass]="'oms-toast-' + toast.type">
+    <div class="oms-toast-icon">
+      <i class="fas fa-check-circle" *ngIf="toast.type === 'success'"></i>
+      <i class="fas fa-times-circle" *ngIf="toast.type === 'error'"></i>
+      <i class="fas fa-info-circle"  *ngIf="toast.type === 'info'"></i>
+    </div>
+    <div class="oms-toast-body">
+      <p class="oms-toast-title">{{ toast.title }}</p>
+      <p class="oms-toast-msg">{{ toast.message }}</p>
+    </div>
+    <button class="oms-toast-close" type="button" (click)="dismissToast()">
+      <i class="fas fa-times"></i>
+    </button>
+    <div class="oms-toast-progress"></div>
+  </div>
+</div>
+
+<!-- ── Loading overlay ─────────────────────────────────────── -->
+<div class="ftr-loader-overlay" *ngIf="isLoadingData">
+  <div class="ftr-loader-inner">
+    <div class="ftr-loader-ring"></div>
+    <p class="ftr-loader-label">Loading OMS data…</p>
+  </div>
+</div>
+
+<!-- ── Page wrapper ───────────────────────────────────────── -->
+<main class="container mainTop mb-0 pb-5 mt-1">
+<div class="oms-card">
+
+  <!-- Card Header -->
+  <div class="oms-card-header">
+    <h5 class="oms-heading">OMS Data Information</h5>
+    <div class="oms-card-actions">
+      <div class="oms-search-wrapper">
+        <i class="fas fa-search oms-search-icon"></i>
+        <input type="text" class="oms-search-input"
+          [(ngModel)]="searchTerm"
+          (ngModelChange)="onSearchChange()"
+          placeholder="Search OMS data…">
+      </div>
+      <div class="oms-header-upload">
+        <label class="oms-file-label" for="omsFileInput">
+          <i class="fas fa-file-excel me-2"></i>
+          <span class="oms-file-name">{{ fileName || 'Choose Excel File (.xlsx / .xls)' }}</span>
+        </label>
+        <input type="file" id="omsFileInput" accept=".xlsx,.xls" class="oms-file-input"
+          (change)="onFileChange($event)">
+        <button class="oms-btn-upload" (click)="uploadFile()"
+          [disabled]="!selectedFile || isUploading">
+          <span *ngIf="!isUploading"><i class="fas fa-upload me-2"></i>Upload</span>
+          <span *ngIf="isUploading"><i class="fas fa-spinner fa-spin me-2"></i>Uploading…</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Table -->
+  <div class="table-responsive">
+    <table class="oms-table">
+      <thead>
+        <tr>
+          <th style="width:40px">#</th>
+          <th>Proposal / Job</th>
+          <th>Property</th>
+          <th>Company / Client</th>
+          <th>Appraiser</th>
+          <th>Order Status</th>
+          <th>Payment Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <ng-container *ngIf="!isLoadingData">
+          <tr *ngFor="let rec of pagedRecords; let i = index">
+            <td class="oms-td-index">{{ pageStart + i }}</td>
+            <td>
+              <div class="oms-cell-primary">{{ rec.ProposalId || '—' }}</div>
+              <div class="oms-cell-secondary">
+                <i class="fas fa-briefcase me-1"></i>{{ rec.JobNumber || '—' }}
+              </div>
+            </td>
+            <td>
+              <div class="oms-cell-primary">{{ rec.PropertyName || '—' }}</div>
+              <div class="oms-cell-secondary">{{ fullAddress(rec) || '—' }}</div>
+            </td>
+            <td>
+              <div class="oms-cell-primary">{{ rec.CompanyName || '—' }}</div>
+              <div class="oms-cell-secondary" *ngIf="clientName(rec)">
+                <i class="fas fa-user me-1"></i>{{ clientName(rec) }}
+              </div>
+            </td>
+            <td>
+              <div class="oms-cell-primary">{{ rec.PrimaryAppraiser || '—' }}</div>
+              <div class="oms-cell-secondary" *ngIf="rec.CostSegregationSpecialist">
+                <i class="fas fa-user-cog me-1"></i>{{ rec.CostSegregationSpecialist }}
+              </div>
+            </td>
+            <td>
+              <span class="oms-badge" [ngClass]="orderBadgeClass(rec.OrderStatus)">
+                {{ rec.OrderStatus || 'N/A' }}
+              </span>
+            </td>
+            <td>
+              <span class="oms-badge" [ngClass]="payBadgeClass(rec.PaymentStatus)">
+                {{ rec.PaymentStatus || 'N/A' }}
+              </span>
+            </td>
+          </tr>
+
+          <!-- Empty state -->
+          <tr *ngIf="filteredRecords.length === 0">
+            <td colspan="7" class="oms-empty-row">
+              <div class="oms-empty-inner">
+                <i class="fas fa-inbox oms-empty-icon"></i>
+                <p class="oms-empty-title">No OMS Data Found</p>
+                <p class="oms-empty-sub">Upload an Excel file to get started.</p>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="oms-pagination" *ngIf="!isLoadingData && filteredRecords.length > 0">
+    <div class="oms-page-info">
+      Showing <strong>{{ pageStart }}</strong> – <strong>{{ pageEnd }}</strong>
+      of <strong>{{ filteredRecords.length }}</strong> records
+    </div>
+    <div class="oms-page-controls">
+      <select class="oms-page-size-select" (change)="onPageSizeChange($event)">
+        <option value="10">10 / page</option>
+        <option value="15" selected>15 / page</option>
+        <option value="25">25 / page</option>
+        <option value="50">50 / page</option>
+      </select>
+      <div class="oms-page-nav">
+        <button class="oms-page-btn" [disabled]="currentPage === 1" (click)="goToPage(1)" title="First page">
+          <i class="fas fa-angle-double-left"></i>
+        </button>
+        <button class="oms-page-btn" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)" title="Previous page">
+          <i class="fas fa-angle-left"></i>
+        </button>
+        <button class="oms-page-btn" *ngFor="let p of visiblePageNumbers"
+          [class.oms-page-active]="p === currentPage"
+          (click)="goToPage(p)">{{ p }}</button>
+        <button class="oms-page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(currentPage + 1)" title="Next page">
+          <i class="fas fa-angle-right"></i>
+        </button>
+        <button class="oms-page-btn" [disabled]="currentPage === totalPages" (click)="goToPage(totalPages)" title="Last page">
+          <i class="fas fa-angle-double-right"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>
+</main>

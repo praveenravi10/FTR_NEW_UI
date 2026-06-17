@@ -1,0 +1,56 @@
+<div id="wrapper">
+  <!-- Header top -->
+  <div class="header-top">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12 col-md-12 col-sm-12 col-12 d-flex align-items-center">
+          <div class="col-lg-6 col-md-6 col-sm-6 col-6 logo-section">
+            <img src="../../../../assets/images/logo.png">
+          </div>
+          <div class="col-lg-6 col-md-6 col-sm-6 col-6 text-right">
+            <div id="topright" class="fr clearfix" *ngIf="!IsShow_btnLogout">
+              <div id="phonenum" class="fr">
+                Property Tax Inquiries Call
+                <span><a href="tel:713.290.9700">713.290.9700</a></span>
+              </div>
+            </div>
+            <!-- <label>Welcome {{UserName}}<span class="zmdi zmdi-account-o"></span></label>
+            <button class="btn btn-lg btn-outline-success" routerLink="/Welcome"
+              (click)="Logout_Click()" *ngIf="IsShow_btnLogout">Logout</button> -->
+              <div class="dropdown" *ngIf="IsShow_btnLogout">
+                <button type="button" class="btn btn-user dropdown-toggle" data-toggle="dropdown">
+                  Welcome {{UserName}}
+                </button>
+                <div class="dropdown-menu">
+                  <a class="dropdown-item" routerLink="/Welcome" (click)="Logout_Click()">Logout</a>
+                </div>
+              </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Header top -->
+  <!-- Header bottom -->
+  <div class="header-bottom">
+    <div class="container">
+      <nav class="navbar navbar-expand-lg navbar-light">
+        <!-- <a class="navbar-brand" href="#">Navbar</a> -->
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+        </div>
+        
+      </nav>
+    </div>
+  </div>
+  <!-- Header bottom -->
+</div>
+
+<!-- <div id="PreLoaderOverlay" [style.display]="PageLoader?'block':'none'">
+  <img class="center" src="../../../assets/images/Progressbar.gif">
+</div> -->

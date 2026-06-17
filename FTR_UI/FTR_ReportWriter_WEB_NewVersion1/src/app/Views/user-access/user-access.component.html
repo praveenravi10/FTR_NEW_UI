@@ -1,0 +1,97 @@
+<main class="container mainTop mb-0 pb-5 mt-1">
+  <div class="row" id="mainContentPage" *ngIf="objsessionHelper.UserDetail.UserType != 'MASTER'">
+    <div class="col-lg-12 p-0" id="errorContent" *ngIf="errorContent"></div>
+  </div>
+  <div class="row" id="mainContentPage" *ngIf="objsessionHelper.UserDetail.UserType == 'MASTER'">
+    <div class="col-12">
+      <h6 class="border-bottom pb-2 mb-4"><b>User Access</b></h6>
+    </div>
+    <div class="col-lg-9 p-0 offset-lg-">
+      <div class="table-responsive customeDataTable userAccessTable">
+        <div class="example-header">
+          <mat-form-field>
+            <input matInput (keyup)="applyFilter($event.target.value)" placeholder="Filter">
+          </mat-form-field>
+        </div>
+
+        <div class="example-container mat-elevation-z8">
+
+          <mat-table [dataSource]="dataSource" matSort>
+
+            <!-- ID Column -->
+            <ng-container matColumnDef="SlNo">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> Sl No </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.SlNo}} </mat-cell>
+            </ng-container>
+
+            <!-- UserName Column -->
+            <ng-container matColumnDef="UserName">
+              <mat-header-cell *matHeaderCellDef mat-sort-header> User Name </mat-header-cell>
+              <mat-cell *matCellDef="let row"> {{row.UserName}} </mat-cell>
+            </ng-container>
+
+            <!-- AccessToPreliminaryReportWriter Column -->
+            <ng-container matColumnDef="AccessToPreliminaryReportWriter">
+              <mat-header-cell *matHeaderCellDef> Access to preliminary report writer </mat-header-cell>
+              <mat-cell *matCellDef="let row">
+                <input class="form-check-input" type="checkbox" id="{{'prilim' + row.UserID}}"
+                  (click)="UpdateAccess('PRILIM', row.UserID, $event);" [checked]="row.AccessToPreliminaryReportWriter">
+              </mat-cell>
+            </ng-container>
+
+            <!-- AccessToDetailedReportWriter Column -->
+            <ng-container matColumnDef="AccessToDetailedReportWriter">
+              <mat-header-cell *matHeaderCellDef> Access to detailed report writer </mat-header-cell>
+              <mat-cell *matCellDef="let row" [style.color]="row.AccessToDetailedReportWriter">
+                <input class="form-check-input" type="checkbox" id="{{'detail' + row.UserID}}"
+                  (click)="UpdateAccess('DETAIL', row.UserID, $event);" [checked]="row.AccessToDetailedReportWriter">
+              </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;">
+            </mat-row>
+          </mat-table>
+
+          <mat-paginator [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+        </div>
+        <!-- <table class="table table-bordered " id="myTable">
+          <thead>
+            <tr>
+              <th class="text-center" width="20%">Serial no</th>
+              <th class="text-center" width="30%">User name</th>
+              <th class="text-center">Preliminary report writer</th>
+              <th class="text-center">Detail report writer</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let usr of UsersList; let i = index">
+              <td class="text-center">{{ i + 1 }}</td>
+              <td class="text-center">{{usr.FirstName+" "+usr.LastName}}</td>
+              <td class="text-center">
+                <div class="form-check d-inline-block mb-0">
+                  <input class="form-check-input" type="checkbox" id="{{'prilim' + usr.UserID}}"
+                    (click)="UpdateAccess('PRILIM', usr.UserID, $event);"
+                    [checked]="usr.AccessToPreliminaryReportWriter">
+                </div>
+              </td>
+              <td class="text-center">
+                <div class="form-check d-inline-block mb-0">
+                  <input class="form-check-input" type="checkbox" id="{{'detail' + usr.UserID}}"
+                    (click)="UpdateAccess('DETAIL', usr.UserID, $event);" [checked]="usr.AccessToDetailedReportWriter">
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table> -->
+      </div>
+    </div>
+    <!-- <div class="col-lg-3 d-flex flex-column align-items-center justify-content-end">
+      <div class="d-flex mb-3 mt-4">
+        <i class="far fa-edit fs-4 me-5 text-secondary"></i>
+        <i class="far fa-trash-alt fs-4 text-secondary"></i>
+      </div>
+      <button class="btn btn-primary btn-lg w-50 save">Save</button>
+    </div> -->
+  </div>
+</main>

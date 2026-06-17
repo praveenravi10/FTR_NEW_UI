@@ -1,0 +1,32 @@
+.bg-header-color{
+    background-color:  #28464b;
+}
+
+.form-inline{
+    margin-right: 25px;
+}
+
+#PreLoaderOverlay, #ProgressBarLoader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    filter: alpha(opacity=70);
+    -moz-opacity: 0.7;
+    -khtml-opacity: 0.7;
+    opacity: 0.7;
+    z-index: 1055;
+    text-align: center;
+}
+
+img.center {
+    margin: 20% auto;
+}
+
+.btn.btn-user.dropdown-toggle{
+    background-color: #4db748;
+    border: 2px solid white;
+    border-radius: 20px;
+}

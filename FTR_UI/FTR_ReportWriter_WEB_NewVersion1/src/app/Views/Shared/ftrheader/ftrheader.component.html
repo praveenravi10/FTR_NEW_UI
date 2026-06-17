@@ -1,0 +1,185 @@
+<nav class="navbar fixed-top navbar-expand-lg navbar-white navbar-light bg-white custom-shadow mainNavBar"
+  aria-label="Fifth navbar example">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+      <img [src]="logo1" class="logo" />
+    </a>
+    <button class="navbar-toggler collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample05"
+      aria-controls="navbarsExample05" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="navbar-collapse collapse" id="navbarsExample05">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- <li class="nav-item" *ngIf="AccesstoPrilmRR">
+          <a class="nav-link" href="#">Preliminary Report Summary</a>
+        </li>
+        <li class="nav-item" *ngIf="AccesstoDtlRR">
+          <a class="nav-link" [routerLink]="['./Detailedreportsummary']">Detailed Report Summary</a>
+        </li> -->
+      </ul>
+      <div class="d-flex align-items-center ms-auto rightMenu drw-user-area dropdown">
+        <button type="button" class="drw-user-avatar" id="drwUserMenuBtn" data-bs-toggle="dropdown"
+          aria-expanded="false" [title]="UserName">
+          {{ userInitials }}
+        </button>
+        <div class="dropdown-menu dropdown-menu-end drw-user-menu" aria-labelledby="drwUserMenuBtn">
+          <div class="drw-user-card">
+            <div class="drw-user-card-avatar">{{ userInitials }}</div>
+            <div class="drw-user-card-info">
+              <span class="drw-user-card-name">{{ UserName }}</span>
+              <span class="drw-user-card-role">{{ designation || 'User' }}</span>
+            </div>
+          </div>
+          <div class="drw-user-menu-section" *ngIf="IsMaster || isSummaryPage">
+            <span class="drw-user-menu-label"><i class="fas fa-cog"></i> Settings</span>
+            <a class="drw-user-menu-item" *ngIf="IsMaster" [routerLink]="['./CreateUser']"><i class="fas fa-user-plus me-2"></i>Create User</a>
+            <a class="drw-user-menu-item" *ngIf="IsMaster" [routerLink]="['./AppraiserInformationList']"><i class="fas fa-users me-2"></i>Appraiser</a>
+            <a class="drw-user-menu-item" *ngIf="IsMaster" [routerLink]="['./OmsData']"><i class="fas fa-database me-2"></i>OMS Data</a>
+          </div>
+          <a class="drw-user-menu-item drw-user-logout" data-bs-toggle="modal" data-bs-target="#logoutModal">
+            <i class="fas fa-sign-out-alt"></i> Logout
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Create User -->
+<!-- <div class="modal fade" id="createUserModal" aria-labelledby="createUserModalLabel" aria-hidden="true"
+  style="display: none;" *ngIf="IsMaster">
+  <div class="modal-dialog  modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-5 mb-4">
+        <div class="row">
+          <div class="col-12">
+            <h6 class="border-bottom pb-2 mb-4"><b>Create User</b></h6>
+          </div>
+          <div class="col-6">
+            <div class="mb-4">
+              <label for="exampleFormControlInput1" class="form-label">First Name</label>
+              <input type="text" class="form-control" id="exampleFormControlInput1">
+            </div>
+          </div>
+          <div class="col-6">
+            <div class="mb-4">
+              <label for="exampleFormControlInput1" class="form-label">Last Name</label>
+              <input type="text" class="form-control" id="exampleFormControlInput1">
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="mb-4">
+              <label for="exampleFormControlInput1" class="form-label">Email</label>
+              <input type="text" class="form-control" id="exampleFormControlInput1">
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="mb-4">
+              <label for="exampleFormControlInput1" class="form-label">Designation</label>
+              <input type="text" class="form-control" id="exampleFormControlInput1">
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="mb-4 customFile">
+              <label class="form-label w-100">Signature</label>
+              <input class="form-control border-0" type="file" id="profilePic" placeholder="List Nmae">
+              <label for="profilePic" class="d-flex">
+                <span>
+                  <img src="../../../assets/images/file.png" />
+                  <small>Click to upload your documents here</small>
+                </span>
+              </label>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="mb-4 customFile">
+              <label class="form-check-label" for="">Access to:</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="flexCheckDefault">
+                <label class="form-check-label" for="flexCheckDefault">
+                  Preliminary Report Writer
+                </label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" value="" id="flexCheckChecked">
+                <label class="form-check-label" for="flexCheckChecked">
+                  Detailed Report Writer
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="col-12">
+            <label class="form-check-label" for="">Is Active</label>
+            <div class="form-check form-switch mt-1 mb-0">
+              <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked>
+            </div>
+          </div>
+          <div class="col-12">
+            <div class="mb-4 float-end">
+              <button class="btn btn-primary btn-md save">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+<!-- Logout Modal -->
+<div class="modal fade" id="logoutModal" aria-labelledby="logoutModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered lgt-modal-dialog">
+    <div class="modal-content lgt-modal-content">
+
+      <!-- Close button -->
+      <button type="button" class="lgt-close-btn" data-bs-dismiss="modal" aria-label="Close">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <!-- Icon -->
+      <div class="lgt-icon-wrap">
+        <div class="lgt-icon-ring">
+          <i class="fas fa-sign-out-alt lgt-icon"></i>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <h5 class="lgt-title">Sign out of your account?</h5>
+      <p class="lgt-subtitle">You'll need to sign back in to access your reports and data.</p>
+
+      <!-- Actions -->
+      <div class="lgt-actions">
+        <button type="button" class="lgt-btn-cancel" data-bs-dismiss="modal">
+          Cancel
+        </button>
+        <button type="button" class="lgt-btn-logout" data-bs-dismiss="modal" (click)="Logout()">
+          <i class="fas fa-sign-out-alt me-2"></i>Yes, Sign Out
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" aria-labelledby="successModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog  modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header border-bottom-0">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-5 mb-4 text-center">
+        <img [src]="tickMarkImage" class="img-responsive mt-5 pt-4 mb-5" width="12%"
+          id="modelImage" />
+        <h5 class="mb-5 pb-5" id="modelText">Data Saved Successfully</h5>
+      </div>
+    </div>
+  </div>
+</div> 
+
+<!-- <div id="PreLoaderOverlay" style="position: fixed; z-index: 999; top: 300px; left: 48%; display : none;">
+  <img class="center" [src]="Progressbar">
+</div> -->

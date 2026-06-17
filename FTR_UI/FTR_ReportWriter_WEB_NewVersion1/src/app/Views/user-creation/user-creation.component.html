@@ -1,0 +1,112 @@
+<form class="col-lg-12" name="userCreationForm" [formGroup]="userCreationForm"
+  (ngSubmit)="userCreationForm.valid && openDialog()">
+  <div class="row">
+    <div class="col-sm-1 col-md-1 col-lg-1"></div>
+    <div class="col-sm-10 col-md-10 col-lg-10">
+      <div class="part-info">
+        <div class="row">
+          <label class="form-header">Sign Up</label>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>Name:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <input type="text" class="form-control" formControlName="Name"
+              [ngClass]="{'is-invalid':userCreationForm.get('Name').touched && userCreationForm.get('Name').invalid}">
+            <div class="invalid-feedback">
+              <div>Name Field is required.</div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>EmailID:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <input type="text" class="form-control" formControlName="EmailID"
+              [ngClass]="{'is-invalid':userCreationForm.get('EmailID').touched && userCreationForm.get('EmailID').invalid}">
+            <div class="invalid-feedback">
+              <div>EmailID Field is required.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>DOB:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <mat-form-field class="demo-full-width">
+              <input matInput formControlName="DOB" [matDatepicker]="picker" placeholder="Choose a date">
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+            <mat-error>
+              <span *ngIf="!userCreationForm.get('DOB').valid && userCreationForm.get('DOB').touched">Please select any
+                Date !!!</span>
+            </mat-error>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>Address:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <input type="text" class="form-control" formControlName="Address"
+              [ngClass]="{'is-invalid':userCreationForm.get('Address').touched && userCreationForm.get('Address').invalid}">
+            <div class="invalid-feedback">
+              <div>Address Field is required.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>State:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <input type="text" class="form-control" formControlName="State"
+              [ngClass]="{'is-invalid':userCreationForm.get('State').touched && userCreationForm.get('State').invalid}">
+            <div class="invalid-feedback">
+              <div>State Field is required.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>City:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <input type="text" class="form-control" formControlName="City"
+              [ngClass]="{'is-invalid':userCreationForm.get('City').touched && userCreationForm.get('City').invalid}">
+            <div class="invalid-feedback">
+              <div>City Field is required.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <label>Zip:</label>
+          </div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <input type="text" class="form-control" formControlName="Zip" (keypress)="isNumber($event,5)"
+              [ngClass]="{'is-invalid':userCreationForm.get('Zip').touched && userCreationForm.get('Zip').invalid}">
+            <div class="invalid-feedback">
+              <div>Zip Field is required.</div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-md-6 col-lg-6"></div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <button class="btn btn-outline-info" style="width:100%;" [disabled]="!userCreationForm.valid">Sign Up
+            </button>
+          </div>
+        </div>
+        <div class="row login">
+          <div class="col-sm-6 col-md-6 col-lg-6"></div>
+          <div class="col-sm-6 col-md-6 col-lg-6">
+            <a routerLink="/Login">Click to login</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

@@ -1,0 +1,403 @@
+<main class="container mainTop mb-0 pb-5 mt-1" id="errorContent" style="display: none;"></main>
+
+<!-- ==================== Property List ==================== -->
+<div class="drs-page mainTop">
+
+  <div class="drs-card">
+
+
+      <!-- Card toolbar — search left, Add New right -->
+      <div class="drs-card-toolbar">
+        <div class="drs-toolbar-left">
+          <h2 class="drs-page-title">Properties</h2>
+          <span *ngIf="_detailedReport.length === 0" class="drs-empty-badge">
+            <i class="fas fa-inbox me-1"></i>No records found
+          </span>
+        </div>
+        <div class="drs-toolbar-right">
+          <div class="drs-search-wrapper">
+            <i class="fas fa-search drs-search-icon"></i>
+            <input type="text" class="drs-search-input"
+              (keyup)="applyFilter($event.target.value)"
+              placeholder="Search reports">
+          </div>
+          <button class="drs-btn-add" data-bs-toggle="modal" data-bs-target="#detailedModal"
+            (click)="ResetValues()">
+            <i class="fas fa-plus"></i>
+            <span>Add New</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-responsive drs-table-wrap">
+        <mat-table [dataSource]="dataSource" matSort class="preliminaryTable drs-table"
+          (matSortChange)="applyChanges();" (matContentChanged)="applyChanges();">
+
+          <ng-container matColumnDef="Address">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Property</mat-header-cell>
+            <mat-cell *matCellDef="let row" class="drs-cell-strong" [title]="row.Address">{{row.Address}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="JobNumber">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Job No</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.JobNumber}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="CompanyName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Company</mat-header-cell>
+            <mat-cell *matCellDef="let row" [title]="row.CompanyName">{{row.CompanyName}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="PropertyType">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Type</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.PropertyType}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="AdvisorName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Advisor</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.AdvisorName}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="CostSegregationSpecialistName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Specialist</mat-header-cell>
+            <mat-cell *matCellDef="let row" [title]="row.CostSegregationSpecialistName">{{row.CostSegregationSpecialistName}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="ReviewerName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Reviewer</mat-header-cell>
+            <mat-cell *matCellDef="let row">{{row.ReviewerName}}</mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="Action">
+            <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="drs-action-group">
+                <button class="drs-icon-btn drs-btn-edit" title="Edit report" (click)="PostData(row.AddressId);">
+                  <i class="fas fa-edit"></i>
+                </button>
+                <button class="drs-icon-btn drs-btn-share" title="Share report"
+                  *ngIf="row.ReportOwner == UserID"
+                  (click)="OpenSharingWindow(row.AddressId)">
+                  <i class="fas fa-share"></i>
+                </button>
+                <button class="drs-icon-btn drs-btn-delete" title="Delete report"
+                  *ngIf="row.ReportOwner == UserID"
+                  (click)="confirmDelete(row.AddressId)">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="ReportDetails">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Report Details</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="drs-cell-content">
+                <span class="drs-cell-row"><span class="drs-lbl">Address:</span> {{row.Address}}</span>
+                <span class="drs-cell-row"><span class="drs-lbl">Job No:</span> {{row.JobNumber}}</span>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="ClientDetails">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Client Details</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="drs-cell-content">
+                <span class="drs-cell-row"><span class="drs-lbl">Company Name:</span> {{row.CompanyName}}</span>
+                <span class="drs-cell-row"><span class="drs-lbl">Property Type :</span> {{row.PropertyType}}</span>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <ng-container matColumnDef="PreparerDetails">
+            <mat-header-cell *matHeaderCellDef mat-sort-header>Preparer Details</mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <div class="drs-cell-content">
+                <span class="drs-cell-row"><span class="drs-lbl">Advisor name:</span> {{row.AdvisorName}}</span>
+                <span class="drs-cell-row"><span class="drs-lbl">Cost Segregation Specialist name:</span> {{row.CostSegregationSpecialistName}}</span>
+              </div>
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns; sticky: true;"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+      </div>
+
+      <mat-paginator [pageSizeOptions]="[10, 25, 50, 100]" [pageSize]="25" (page)="applyChanges();"></mat-paginator>
+    </div>
+  </div>
+
+
+  <!-- ==================== Appraiser Tab ==================== -->
+  <div class="tab-pane fade" id="tab-appraiser" role="tabpanel">
+
+    <div class="drs-card mx-4 mt-3 mb-5">
+
+      <!-- Card toolbar — search left, Add Appraiser right -->
+      <div class="drs-card-toolbar">
+        <div class="drs-search-wrapper">
+          <i class="fas fa-search drs-search-icon"></i>
+          <input type="text" class="drs-search-input"
+            (keyup)="filterAppraisers($event.target.value)"
+            placeholder="Search appraisers…">
+        </div>
+        <div class="drs-toolbar-right">
+          <button class="drs-btn-add"
+            data-bs-toggle="modal" data-bs-target="#appraiserModal">
+            <i class="fas fa-plus"></i>
+            <span>Add Appraiser</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Appraiser List -->
+
+    </div>
+  </div>
+
+
+
+
+<!-- ==================== Create Address Modal ==================== -->
+<!-- ==================== Appraiser Management Modal ==================== -->
+<div class="modal fade" id="appraiserListModal" aria-labelledby="appraiserListModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content drs-modal">
+      <div class="drs-modal-header drs-modal-header-sm">
+        <div>
+          <h5 class="drs-modal-title">Appraiser</h5>
+          <p class="drs-modal-subtitle">Manage appraiser records</p>
+        </div>
+        <button type="button" class="drs-modal-close" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <div class="drs-card-toolbar drs-modal-toolbar">
+        <div class="drs-search-wrapper">
+          <i class="fas fa-search drs-search-icon"></i>
+          <input type="text" class="drs-search-input"
+            (keyup)="filterAppraisers($event.target.value)"
+            placeholder="Search appraisers">
+        </div>
+        <button class="drs-btn-add" data-bs-toggle="modal" data-bs-target="#appraiserModal">
+          <i class="fas fa-plus"></i>
+          <span>Add Appraiser</span>
+        </button>
+      </div>
+      <div class="drs-modal-body p-0">
+        <app-appraiser-information-list *ngIf="isMaster"></app-appraiser-information-list>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="detailedModal" aria-labelledby="detailedModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content drs-modal">
+
+      <div class="drs-modal-header drs-modal-header-sm">
+        <div>
+          <h5 class="drs-modal-title">Create Address</h5>
+          <p class="drs-modal-subtitle">Enter the property details to create a new report</p>
+        </div>
+        <button type="button" class="drs-modal-close" data-bs-dismiss="modal" aria-label="Close" id="closeAddress">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <form name="AddressForm" [formGroup]="AddressForm" (ngSubmit)="SaveAddressDetails(AddressForm)">
+        <div class="drs-modal-body">
+          <div class="row g-4">
+
+            <div class="col-4">
+              <label for="PropertyAddress" class="drs-form-label">
+                Property Address <span class="drs-required">*</span>
+              </label>
+              <input type="text" class="drs-form-control" id="PropertyAddress" formControlName="PropertyAddress"
+                [ngClass]="{'is-invalid': AddressForm.get('PropertyAddress').touched && AddressForm.get('PropertyAddress').invalid}">
+              <div *ngIf="AddressForm.get('PropertyAddress').touched && AddressForm.get('PropertyAddress').invalid"
+                class="drs-invalid">
+                <div *ngIf="AddressForm.get('PropertyAddress').errors.required">Property Address is required.</div>
+                <div *ngIf="AddressForm.get('PropertyAddress').hasError('minlength')">Must have at least 5 characters</div>
+              </div>
+            </div>
+
+            <div class="col-4">
+              <label for="City" class="drs-form-label">City</label>
+              <mat-form-field appearance="fill" class="Cityformfield" style="width: 100%;">
+                <input type="text" matInput placeholder="Select City" [matAutocomplete]="autoaddnew"
+                  id="City" formControlName="City">
+                <mat-autocomplete #autoaddnew="matAutocomplete" [displayWith]="displayNewCity"
+                  (optionSelected)="onNewCitySelect($event.option.value)">
+                  <mat-option *ngFor="let city of AddnewCities$ | async" [value]="city">
+                    {{ city?.CityName }}
+                  </mat-option>
+                </mat-autocomplete>
+              </mat-form-field>
+              <div id="errCity" class="invalid-feedback hideContent" style="display: none">
+                <div>City is required</div>
+              </div>
+            </div>
+
+            <div class="col-4">
+              <label class="drs-form-label">State</label>
+              <div class="drs-form-control readonly-box">{{ States[0]?.StateName }}</div>
+              <div id="errState" class="invalid-feedback hideContent" style="display: none;">
+                <div>State required</div>
+              </div>
+            </div>
+
+            <div class="col-4">
+              <label for="Zip" class="drs-form-label">Zip</label>
+              <input type="text" class="drs-form-control" id="Zip" formControlName="Zip"
+                [ngClass]="{'is-invalid': AddressForm.get('Zip').touched && AddressForm.get('Zip').invalid}">
+              <div [ngClass]="{'invalid-feedback': (AddressForm.get('Zip').touched && AddressForm.get('Zip').invalid), 'hideContent': true}">
+                <div>Zip is required</div>
+              </div>
+              <div [ngClass]="{'invalid-feedback': (AddressForm.get('Zip').errors?.['pattern']), 'hideContent': true}">
+                <div>Zip should be in number format</div>
+              </div>
+            </div>
+
+            <div class="col-4">
+              <label for="propType" class="drs-form-label">Property Type</label>
+              <select class="drs-form-select select2 status" id="PropertyType" formControlName="PropertyType">
+                <option value="0">Select</option>
+                <option *ngFor="let prop of PropertyTypes" value={{prop.PropertyTypeID}}>
+                  {{prop.PropertyTypeName}}
+                </option>
+              </select>
+              <div id="errPropertyType" class="invalid-feedback hideContent" style="display: none;">
+                <div>Property Type is required</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="drs-modal-footer">
+          <button type="button" class="drs-btn-cancel" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="drs-btn-save">
+            <i class="fas fa-save me-2"></i>Save Address
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== Add Appraiser Modal ==================== -->
+<div class="modal fade" id="appraiserModal" aria-labelledby="appraiserModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content drs-modal">
+
+      <div class="drs-modal-header drs-modal-header-sm">
+        <div>
+          <h5 class="drs-modal-title">Add Appraiser</h5>
+          <p class="drs-modal-subtitle">Enter appraiser details to add a new record</p>
+        </div>
+        <button type="button" class="drs-modal-close" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="drs-modal-body p-0">
+        <app-appraiser-information *ngIf="isMaster"></app-appraiser-information>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== Share Modal ==================== -->
+<div class="modal fade" id="shareModal" aria-labelledby="shareModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 700px !important;">
+    <div class="modal-content drs-modal">
+
+      <div class="drs-modal-header">
+        <div>
+          <h5 class="drs-modal-title">Share Property</h5>
+          <p class="drs-modal-subtitle">Select users to share this property with</p>
+        </div>
+        <button type="button" class="drs-modal-close" data-bs-dismiss="modal" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+
+      <div class="drs-modal-body">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="mb-4">
+              <label class="drs-form-label">Add Users</label>
+
+              <!-- Angular-managed chips -->
+              <div class="share-chips-wrap" *ngIf="selectedShareUsers.length > 0">
+                <span class="share-chip" *ngFor="let u of selectedShareUsers">
+                  <i class="fas fa-user-circle"></i>
+                  {{ u.EmailId }}
+                  <button class="share-chip-remove" type="button" (click)="removeShareUser(u)">
+                    <i class="fas fa-times"></i>
+                  </button>
+                </span>
+              </div>
+
+              <!-- Single-select dropdown to add a user -->
+              <select id="emailAddr">
+                <option value="">Select a user to add…</option>
+                <option *ngFor="let u of availableShareUsers" [value]="u.UserID">{{ u.EmailId }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-lg-12">
+            <div class="mb-2">
+              <label class="drs-form-label">Currently shared with:</label>
+              <div class="drs-shared-users">
+                <span class="drs-user-chip" *ngFor="let a of SharedToUsers">
+                  <i class="fas fa-user me-1"></i>{{ a.EmailId }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drs-modal-footer">
+        <button type="button" class="drs-btn-cancel" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="drs-btn-save" (click)="SaveSharedUsers();">
+          <i class="fas fa-share me-2"></i>Share
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ==================== Success Modal ==================== -->
+<div class="modal fade" id="successModal" aria-labelledby="successModalLabel" aria-hidden="true" style="display: none;">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content drs-modal">
+      <div class="modal-header border-0 pb-0">
+        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body px-5 mb-4 text-center">
+        <img [src]="tickMarkImage" class="img-responsive mt-5 pt-4 mb-4" width="12%" />
+        <h5 class="drs-success-text mb-5 pb-3">Data Saved Successfully</h5>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Loader -->
+<div id="DRWPreLoaderOverlay" class="ftr-loader-overlay"
+  [style.display]="PageLoaderr ? 'flex' : 'none'">
+  <div class="ftr-loader-inner">
+    <div class="ftr-loader-ring"></div>
+    <p class="ftr-loader-label">Loading…</p>
+  </div>
+</div>

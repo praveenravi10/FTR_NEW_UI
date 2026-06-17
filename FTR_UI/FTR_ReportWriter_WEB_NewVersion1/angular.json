@@ -1,0 +1,132 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "FTR": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "prefix": "app",
+      "schematics": {},
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "dist/FTR",
+            "index": "src/index.html",
+            "main": "src/main.ts",
+            "polyfills": ["zone.js"],
+            "tsConfig": "tsconfig.app.json",
+            "assets": [
+              "src/favicon.ico",
+              "src/assets",
+              "src/assets/webconfig.json",
+              {
+                "glob": "**/*",
+                "input": "node_modules/ngx-extended-pdf-viewer/assets/",
+                "output": "/assets/"
+              },
+              { "glob": "**/*", "input": "node_modules/@tinymce", "output": "/@tinymce/" }
+            ],
+            "styles": [
+              { "input": "src/assets/css/bootstrap.min.css" },
+              { "input": "src/assets/css/fontawesome.min.css" },
+              { "input": "src/assets/css/datatables.min.css" },
+              { "input": "src/assets/css/bootstrap-datepicker.css" },
+              { "input": "node_modules/select2/dist/css/select2.min.css" },
+              { "input": "./node_modules/jexcel/dist/jexcel.css" },
+              { "input": "src/assets/css/jsuites.css" },
+              "src/styles.css"
+            ],
+            "scripts": [
+              "src/assets/js/jquery.min.js",
+              "src/assets/js/bootstrap.bundle.min.js",
+              "src/assets/js/popper.min.js",
+              "src/assets/js/jquery.steps.js",
+              "src/assets/vendor/date-picker/js/datepicker.js",
+              "src/assets/vendor/date-picker/js/datepicker.en.js",
+              "src/assets/js/main.js",
+              "src/assets/custom-script/jquery-input-mask-phone-number.js",
+              "src/assets/custom-script/customscript.js",
+              "src/assets/custom-script/jquery.mask.min.js",
+              "node_modules/select2/dist/js/select2.min.js",
+              "node_modules/jexcel/dist/jexcel.js",
+              "node_modules/jsuites/dist/jsuites.js",
+              "src/assets/js/xlsx_0.13.5_jszip.js",
+              "src/assets/js/v3_xlsx.js"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.prod.ts"
+                }
+              ],
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "5mb",
+                  "maximumError": "10mb"
+                }
+              ]
+            },
+            "development": {
+              "buildOptimizer": false,
+              "optimization": false,
+              "vendorChunk": true,
+              "extractLicenses": false,
+              "sourceMap": true,
+              "namedChunks": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "configurations": {
+            "production": {
+              "buildTarget": "FTR:build:production"
+            },
+            "development": {
+              "buildTarget": "FTR:build:development"
+            }
+          },
+          "defaultConfiguration": "development"
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "buildTarget": "FTR:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "src/test.ts",
+            "polyfills": ["zone.js", "zone.js/testing"],
+            "tsConfig": "tsconfig.spec.json",
+            "karmaConfig": "src/karma.conf.js",
+            "styles": ["src/styles.css"],
+            "scripts": [],
+            "assets": [
+              "src/favicon.ico",
+              "src/favicon.png",
+              "src/assets",
+              "src/assets/webconfig.json"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

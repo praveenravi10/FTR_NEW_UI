@@ -1,0 +1,13 @@
+diff --git a/node_modules/jexcel/dist/jexcel.js b/node_modules/jexcel/dist/jexcel.js
+index daa06ed..17828a4 100644
+--- a/node_modules/jexcel/dist/jexcel.js
++++ b/node_modules/jexcel/dist/jexcel.js
+@@ -10,7 +10,7 @@
+ console.log('Jexcel has been renamed to Jspreadsheet. Please use: npm install jspreadsheet-ce')
+ if (! jSuites && typeof(require) === 'function') {
+     var jSuites = require('jsuites');
+-    require('jsuites/dist/jsuites.css');
++    // require('jsuites/dist/jsuites.css'); // CSS already loaded via Angular styles array
+ }
+ 
+ ;(function (global, factory) {

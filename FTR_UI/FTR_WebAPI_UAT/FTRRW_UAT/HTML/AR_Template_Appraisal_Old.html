@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cost Segregation Study</title>	
+	<style>
+        @page {
+            size: A4 portrait;
+            margin: 1cm;
+        }
+
+        .page {
+            padding: 10px;
+            margin: 0;
+
+        }
+
+        section {
+            font-size: 16px;
+            display: flex;
+            flex-direction: column;
+            min-height: 99vh;
+            justify-content: space-evenly;
+        }
+
+        header {
+            font-size: 16px;
+            text-align: center;
+            font-weight: bolder;
+        }
+
+        header h2 {
+            text-decoration: underline;
+        }
+
+        .bold-text {
+            font-weight: bolder;
+            font-size: 13px;
+        }
+
+
+
+        /* page1 */
+
+        .page1 {
+            display: flex;
+            justify-content: center;
+        }
+
+        .a4-sheet {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            height: 90vh;
+            padding: 0;
+            border: 1px solid #00695C;
+            box-sizing: border-box;
+            position: relative;
+
+        }
+
+        .header-page-1 {
+            display: flex;
+            justify-content: center;
+            background-color: #00695C;
+            color: white;
+            width: 80%;
+            text-align: center;
+            font-size: 34px;
+            font-weight: bolder;
+            padding: 15px;
+            position: absolute;
+            margin-top: -25px;
+            z-index: 999;
+        }
+
+        .container {
+            text-align: center;
+            padding-top: 100px;
+            z-index: 0;
+        }
+
+        .image-placeholder {
+            width: 200px;
+            height: 200px;
+            border: 2px solid #00695C;
+            margin: 0 auto;
+        }
+
+        .property-location {
+            color: #00695C;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .client-info {
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .report-date {
+            margin-top: 50px;
+            font-size: 16px;
+        }
+
+        /* page3-table */
+
+        table,
+        th,
+        td {
+      
+            padding: 6px;
+            border: none;
+            border-collapse: collapse;
+        }
+
+
+        /* ol-design */
+        ol {
+            counter-reset: list;
+        }
+
+        ol>li {
+            padding: 10px 0px;
+            list-style: none;
+            position: relative;
+        }
+
+        ol>li:before {
+            content: "(" counter(list) ")";
+            counter-increment: list;
+            left: -40px;
+            padding-right: 10px;
+            position: absolute;
+            text-align: right;
+            width: 40px;
+        }
+
+        .ul-design {
+
+            list-style-type: upper-roman;
+        }
+
+        .ul-design>li {
+            padding: 10px 0px;
+            list-style-type: upper-roman;
+        }
+
+        .ul-design>li::marker {
+            content: counter(list-item, upper-roman) ".";
+        }
+
+        .page12 ol {
+            counter-reset: list 8;
+            /* Reset the counter to start at 9 */
+        }
+
+        .page13 ol {
+            counter-reset: list 15;
+            /* Reset the counter to start at 9 */
+        }
+
+
+
+
+        /* page-5 */
+
+        .a4-sheet-pg4 {
+            width: 100%;
+            height: 98vh;
+            padding: 0;
+            border: 1px solid #00695C;
+            box-sizing: border-box;
+            position: relative;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .header-page-bg-color {
+            background-color: #00695C;
+            color: white;
+            text-align: center;
+            font-size: 50px;
+            padding: 35px;
+
+        }
+
+        .hrwhite {
+            width: 70%;
+        }
+
+        .content-texts {
+            padding: 50px;
+            color: #00695C;
+            text-align: center;
+        }
+
+        /* left-right-divide */
+
+        .property-container {
+            width: 100%;
+        }
+
+        .property-item {
+            padding: 15px 0px;
+            width: 100%;
+            overflow-wrap: break-word;
+            margin-bottom: 10px;
+            display: flex;
+        }
+
+        .property-key {
+            font-weight: bold;
+            width: 30%;
+        }
+
+        .property-value {
+            width: 70%;
+        }
+
+		.editable-span {
+			border:2px solid #27b24d;
+			background:#f5f5f5;
+			padding:4px;
+			position:relative;
+		}
+
+        /* footer */
+
+        .grid-container {
+            display: flex;
+        }
+
+        .item2 {
+            font-weight: bolder;
+            width: 20%;
+        }
+
+        .item5 {
+            text-align: center;
+            width: 80%;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: auto;
+            padding-top: 10px;
+        }
+    </style>
+</head>
+<body class="page">
+    <section class="page1">
+        <div class="a4-sheet">
+            <div class="header-page-1">
+                Cost Segregation Study
+            </div>
+            <div class="container">
+                <div class="image-placeholder">
+				<img src="<CoverPagePhoto>" alt="" style="width: 200px; height: 200px;">
+				</div>
+                <div class="property-location">
+                    Property Location<br>
+                    <span><PhysicalAddress></span>
+                </div>
+                <div class="client-info">
+                    For:<br>
+                    <ClientName1><br>
+                    <ClientCompany>
+                </div>
+                <div style="margin: 50px 0px;">
+                    <img src="./assets/images/oconnor logo.png" alt="">
+                </div>
+                <div class="report-date">
+                    <ReportDate>
+                </div>
+            </div>
+        </div>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page2">
+        <div class="content">
+            <header>
+                <h1>Restricted Appraisal Report </h1>
+                <h1>
+                    <span>
+                        <JobNumber>
+                    </span>
+                </h1>
+            </header>
+            <p>
+                <ReportDate>
+            </p>
+            <p>
+                <ClientName1>
+            </p>
+            <p>
+                <ClientCompany>
+            </p>
+            <p>
+                <ClientAddress>
+            </p>
+            <p>
+                <ClientCityStateZip>
+            </p>
+            <div class="property-container">
+                <div class="property-item">
+                    <span class="property-key">Reference:</span>
+                    <span class="property-value">
+					<PropertyTypeName> building containing a total of
+                        ±<BuildingArea> square feet
+                        (gross area) located on <Tract> of land totaling ±<LandAreaAcres> acres or
+                        ±<LandAreaSqFt> square feet.
+                        The subject property is located on the <SiteLocation>, <PropertyCity>,
+                        <CountyOrParish>,
+                        <PropertyState> <PropertyZip>. The subject has a physical address of
+                        <PhysicalAddress>, <PropertyCity>, <PropertyState> <PropertyZip>.
+                    </span>
+                </div>
+            </div>
+            <p>Dear <ClientLastName>:</p>
+            <p>At your request, I have completed an appraisal for the purpose of determining the “Retrospective”
+                Investment
+                Value of the short-life depreciation components for the above referenced property. The effective
+                date of
+                this
+                analysis for the subject property is the retrospective date of <EffectiveDate>, as provided by
+                the
+                client.
+                The
+                date of a site visit to the property was <SiteVisitDate>.</p>
+            <p>This appraisal report has been prepared in compliance with the Uniform Standards of Professional
+                Appraisal
+                Practice (USPAP). At the client’s request, the scope of this assignment is to prepare a Restricted
+                Appraisal
+                Report. A full file memorandum is maintained in our office.</p>
+            <p>This report presents no discussions of the data, reasoning, and analyses that were used in the
+                appraisal
+                process
+                to develop the appraiser’s opinion of value. Supporting documentation concerning the data, reasoning
+                and
+                analyses is in the appraiser’s work file. The depth of discussion retained in this report is
+                specific to
+                the
+                needs of the client and for the intended use stated below.</p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page3">
+        <div class="content">
+            <p>
+                <ReportDate>
+            </p>
+            <p>O’Connor & Associates is a professional real estate appraisal and consulting firm, providing service to a
+                variety
+                of corporate, institutional, governmental and private clientele. In the past 12 months our firm has
+                completed
+                numerous valuation assignments involving similar properties.</p>
+            <p>The appraiser is not responsible for unauthorized use of this report. The appraisal was prepared
+                utilizing
+                the
+                methodology recognized and adopted by the Tax Court in The Hospital Corporation of America case which
+                was
+                later
+                affirmed by the 6th Circuit Court of Appeals. The value concluded herein is specifically contingent upon
+                the
+                basic assumptions and limiting conditions listed within the body of this report. At the request of the
+                client,
+                we have performed only the Cost Approach (exclusive of land valuation and Highest and Best Use Analysis)
+                for
+                the
+                short-life depreciation components, as well as provided a breakdown of the 27.5-year or 39-year real
+                property
+                building components. The Sales Comparison Approach, the Income Approach, and the Highest and Best use
+                Analysis
+                were not prepared as they were not necessary to form a credible opinion of investment value.</p>
+            <p>Based on these considerations, the “Retrospective” Investment Value of the short-life depreciation
+                components, as
+                of the retrospective date of <EffectiveDate>, was concluded as follows:</p>
+            <table style="margin-left: 30%;" class="bold-text">
+                <tr>
+                    <th colspan="3" class="">SHORT-LIFE DEPRECIATION COMPONENTS </th>
+                </tr>
+                <tr>
+                    <td style="text-align: end;">5 Year Items - </td>
+                    <td>$ </td>
+                    <td> <FiveYrVal></td>
+                </tr>
+                <tr>
+                    <td style="text-align: end;">7 Year Items - </td>
+                    <td>$ </td>
+                    <td><SeveYrVal></td>
+                </tr>
+                <tr>
+                    <td style="text-align: end;">15 Year Items -</td>
+                    <td>$ </td>
+                    <td><FifYrVal></td>
+                </tr>
+            </table>
+            <p class="bold-text">Note: See “Summary Spreadsheet” in Addenda Section of report for more detailed analysis
+                of property short
+                life
+                assets.</p>
+            <p>Attached is the description of the subject property and the valuation process. Should you have any
+                questions,
+                please contact our office.</p>
+            <p>Respectfully submitted,</p>
+            <hr style="width: 20%; margin-left: 0;" />
+            <p>
+                <FTRAppraiser> </p>
+            <p>
+                <FTRAppraiserLicenseNumber> </p>
+            <p>
+                <FTRAppraiserTitle> </p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page4">
+        <div class="content">
+            <header>
+                <h2 style="text-decoration: underline;">CERTIFICATION OF APPRAISAL</h2>
+            </header>
+            <p>I certify that, to the best of my knowledge and belief:</p>
+            <ol>
+                <li>&nbsp;&nbsp;The statements of fact contained in this report are true and correct.</li>
+                <li>&nbsp;&nbsp;The reported analyses, opinions and conclusions are limited only by the reported assumptions and
+                    limiting conditions, and are my personal, impartial, and unbiased professional analyses, opinions,
+                    and conclusions.</li>
+                <li>&nbsp;&nbsp;I have no present or prospective interest in the property that is the subject of this report, and no
+                    personal interest with respect to the parties involved.</li>
+                <li>&nbsp;&nbsp;I have no bias with respect to the property that is the subject of this report or to the parties
+                    involved with this assignment.</li>
+                <li>&nbsp;&nbsp;My engagement in this assignment was not contingent upon developing or reporting predetermined
+                    results.</li>
+                <li>&nbsp;&nbsp;My compensation for completing this assignment is not contingent upon the development or reporting
+                    of a predetermined value or direction in value that favors the cause of the client, the amount of
+                    the value opinion, the attainment of a stipulated result, or the occurrence of a subsequent event
+                    directly related to the intended use of this appraisal.</li>
+                <li>&nbsp;&nbsp;My analyses, opinions, and conclusions were developed, and this report has been prepared, in
+                    conformity with the requirements of the Uniform Standards of Professional Appraisal Practice.</li>
+                <li>&nbsp;&nbsp;<SiteVistedPersonName>, an employee of <span style="text-align: center;">O’Connor &
+                        Associates,</span> has viewed the interior and exterior of the subject improvements. Joseph S.
+                    Sloan has not viewed the subject improvements.</li>
+                <li>&nbsp;&nbsp;No one provided significant real property appraisal assistance to the person(s) signing this
+                    certification.</li>
+                <li>&nbsp;&nbsp;I have performed no services, as an appraiser or in any other capacity, regarding the property that
+                    is the subject of this report within the three-year period immediately preceding acceptance of this
+                    assignment.</li>
+            </ol>
+            <hr style="width: 20%; margin-left: 0;" />
+            <FTRAppraiser> </p>
+            <p>
+                <FTRAppraiserLicenseNumber> </p>
+            <p>
+                <FTRAppraiserTitle> </p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page5">
+        <div class="content">
+            <div class="a4-sheet-pg4">
+                <div class="header-page-bg-color">
+                    Summarization of Important <br />
+                    Data & Conclusions
+                    <hr class="hrwhite" />
+                </div>
+
+                <div class="content-texts">
+                    <div style="margin-top: 500px">
+                        <img src="./assets/images/oconnor logo.png" alt="">
+                    </div>
+                </div>
+            </div>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page6">
+        <div class="content">
+            <header>
+                <h2 style="text-decoration: underline;">SUMMARIZATION OF IMPORTANT DATA AND CONCLUSIONS</h2>
+            </header>
+            <div class="property-container">
+                <div class="property-item">
+                    <span class="property-key">Client and Intended User:</span>
+                    <span class="property-value"><ClientName1ClientCompany>
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Location:</span>
+                    <span class="property-value editable-span" id="LocationInfo" contenteditable="true">The subject property is located on the
+                        <SiteLocation> in <PropertyCity>,
+                        <CountyOrParish>,
+                        <PropertyState> - <PropertyZip>. The subject
+                        property has a physical address of <PhysicalAddress>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Purpose of Appraisal:</span>
+                    <span class="property-value editable-span" id="PurposeOfAppraisalInfo" contenteditable="true">To determine the value of short-life depreciation components
+                        subject to assumptions and limiting conditions listed herein.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Intended Use of the
+                        Appraisal:</span>
+                    <span class="property-value"><EstateName>
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Site Description:</span>
+                    <span class="property-value editable-span" id="SiteDescriptionInfo" contenteditable="true"> The subject site is
+                        <SiteDescription> tract of land containing
+                        ±<LandAreaAcres> acres (±
+                        <LandAreaSqFt> square feet) as provided by
+                        <Source>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Improvement Description:</span>
+                    <span class="property-value editable-span" id="ImprovementDescriptionInfo" contenteditable="true">The site is improved with
+                        <BuildingDescription>, with a gross building area
+                        of ±
+                        <BuildingArea> square feet built in <YearBuilt>.
+                        <ParkingDescription>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Scope of Work:</span>
+                    <span class="property-value"> The appraisal included a site visit of
+                        the subject property by <SiteVistedPersonName>, on
+                        <DateOfSiteVisit> to view interior and exterior
+                        improvements, and to provide clerical and source
+                        information to the appraiser. The appraiser has prepared
+                        this report to identify IRS designated
+                        components of commercial property that depreciate over a
+                        shorter life than the primary structure. In
+                        preparing this report, the appraiser calculated the
+                        basis for short-life and long-life components,
+                        measured, quantified and qualified items to determine
+                        new and replacement costs, reviewed photos of
+                        items representing those components and grouped these
+                        items into similar class lives and placed in
+                        service dates to compute depreciation. Data, including
+                        the improvement basis of the subject, land square
+                        footage, building square footage, approximate year
+                        built, any applicable construction costs information
+                        and previous owner of record were obtained from sources
+                        considered to be reliable. Sources of
+                        information can include county appraisal district, plans
+                        and specifications, and the client.
+                    </span>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page7">
+        <div class="content">
+            <div class="property-container">
+                <div class="property-item">
+                    <span class="property-key"></span>
+                    <span class="property-value">A highest and best use analysis and the valuation of the
+                        land are not included in the scope of work of this
+                        assignment.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Extent of the Process of
+                        Collecting, Confirming,
+                        and Reporting Data: </span>
+                    <span class="property-value">Information used in this analysis can include courthouse
+                        records, county appraisal district records, land surveys, plans
+                        and specifications, construction cost information IRS Cost
+                        Segregation Audit Technique Guide, U.S. Master Tax
+                        Guide, U.S. Master Depreciation Guide and the Marshall &
+                        Swift Valuation Service. The data is reported in a Restricted
+                        Appraisal Report. The scope of our analysis includes the
+                        valuation of the short-life depreciation components via a
+                        segregated cost analysis. A complete file memorandum is
+                        retained in our office.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Intended Use of The Report:</span>
+                    <span class="property-value">This report was prepared for the internal use of the client.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Effective Date of Appraisal:</span>
+                    <span class="property-value"><EffectiveDate> (a
+                        retrospective date).
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Utilities:</span>
+                    <span class="property-value">All available.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Flood Plain:</span>
+                    <span class="property-value editable-span" id="FloodPlainInfo" contenteditable="true">Based on the Community-Panel Flood Rate Map
+                        <FloodMapPanel>, published for
+                        <CountyOrParish> and
+                        dated <FloodMapDate>, the subject site appears to
+                        be located within Zone <FloodMapZoneName>,
+                        <FloodZoneDescription>. This determination is made
+                        by graphic plotting only and accuracy is not
+                        guaranteed. A surveyor is recommended to determine exact
+                        flood plain status. A copy of a
+                        portion of the flood map is included within this report.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Current Use of the Real Estate:</span>
+                    <span class="property-value"><PropertyTypeNameForReport>.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Use of Real Estate in Report:</span>
+                    <span class="property-value"><PropertyTypeNameForReport>.
+                    </span>
+                </div>
+            </div>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page8">
+        <div class="content">
+            <div class="property-container">
+                <div class="property-item">
+                    <span class="property-key">Ownership History:</span>
+                    <span class="property-value editable-span" id="OwnershipHistoryInfo" contenteditable="true"> According to the
+                        <WhoprovidedCurrentOwnerInformation>, the subject
+                        property is currently under
+                        the ownership of <OwnerOfRecord> and was <OwnershipProcess>
+                        on <EffectiveDate>, for a reported <ReportedAsDesc>
+                        of
+                        <PurchasePrice>. Prior owner was
+                        <PriorOwner>. No other transactions involving the
+                        subject property
+                        have been reported in the last three years.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Legal Description</span>
+                    <span class="property-value">Legal Description: The legal description of the subject
+                        property was obtained from the
+                        <Source> and is included in the addenda of this
+                        report.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Tax Data:</span>
+                    <span class="property-value">Based on information obtained via
+                        <CountyOrParish> records, the subject property has
+                        the following
+                        account number(s) for the subject site:
+                        <AccountNumber>. It is unknown if the property
+                        taxes are current.
+                    </span>
+                </div>
+                <div class="property-item">
+                    <span class="property-key">Date of the Appraisal: </span>
+                    <span class="property-value"> The descriptions, analyses, and
+                        conclusions of this report forthe subject property is applicable as of the effective
+                        date of <EffectiveDate> (a retrospective date).
+                        The
+                        property was viewed on <DateOfSiteVisit>. The date
+                        of the report is <ReportDate>
+                    </span>
+                </div>
+            </div>
+            <p class="bold-text">The Restricted Appraisal Report is for Client Use only,
+                and the appraiser’s opinions and conclusions set forth
+                in
+                the report cannot be understood properly without
+                additional information in the appraiser’s work file.
+                Before
+                entering into this agreement, the appraiser has
+                established with the client that this type of report is
+                appropriate for this property. We have informed the
+                client concerning the restricted utility of the
+                Restricted
+                Appraisal Report.</p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page9">
+        <div class="content">
+            <div class="a4-sheet-pg4">
+                <div class="header-page-bg-color">
+                    Summarization of Important <br />
+                    Data & Conclusions
+                    <hr class="hrwhite" />
+                </div>
+                <div class="content-texts">
+                    <h3>Cost Segregation Methodology</h3><br />
+                    <h3>Assumptions and Limiting Conditions</h3><br />
+                    <h3>Environmental Assumptions</h3><br />
+                    <h3>Scope of Work</h3><br />
+                    <h3>Valuation Process Outline</h3><br />
+                    <h3>Definitions of Process, Value and Ownership</h3>
+                </div>
+                <div style="margin: 50px 0px;display: flex;justify-content: center;">
+                    <img src="./assets/images/oconnor logo.png" alt="">
+                </div>
+            </div>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page10">
+        <div class="content">
+            <header>
+                <h2>COST SEGREGATION METHODOLOGY</h2>
+            </header>
+            <p>The cost segregation procedure and methodology are
+                presented below.</p>
+            <ol>
+                <li>&nbsp;&nbsp;Counsel with clients to provide an in-depth explanation of all features, benefits, and technical
+                    aspects of a cost segregation study.</li>
+                <li>&nbsp;&nbsp;Research public records to obtain all general and specific information relating to the subject
+                    property.</li>
+                <li>&nbsp;&nbsp;Analyze information provided from a visit to the subject property to determine specific information
+                    in regards to size, design, structural components, equipment, construction materials, and mechanical
+                    systems of the building, including all directly accessible and observable areas; therefore, ensuring
+                    all qualifying property has been identified.</li>
+                <li>&nbsp;&nbsp;Consult with an accounting professional to determine the accelerated depreciation eligibility of
+                    various building components and special-use property under the provisions of the Internal Revenue
+                    Code, and precedents set forth in numerous tax-related judicial decisions.</li>
+                <li>&nbsp;&nbsp;Research replacement cost new of qualifying items via construction draws and/or invoices, knowledge
+                    of contractors, <span style="text-align: center;">O’Connor & Associates’</span> internal database of
+                    cost data, and various cost-related services. Additionally, the actual cost data is used when
+                    available.</li>
+                <li>&nbsp;&nbsp;Segregate a quantity take-off and properly allocate qualifying items into 5-year, 7-year, and
+                    15-year property classifications.</li>
+                <li>&nbsp;&nbsp;Calculate costs of qualifying short-life components based upon replacement cost estimates, and
+                    accurately reflect losses in value due to a diminishing economic life from physical depreciation.
+                </li>
+                <li>&nbsp;&nbsp;Perform a qualitative review and prepare a comprehensive analysis of short-life items to ensure
+                    accuracy in determining the effective age of all related assets that qualify for accelerated
+                    depreciation.</li>
+                <li>&nbsp;&nbsp;Prepare a written report which includes project background information, methodology, and segregated
+                    short-life property value conclusions.</li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page11">
+        <div class="content">
+            <h2>ASSUMPTIONS AND LIMITING CONDITIONS</h2>
+            <p>This report is subject to the following assumptions and
+                limiting conditions:</p>
+            <ol>
+                <li>&nbsp;&nbsp;No survey of the subject property was undertaken, and the appraiser(s) assumes no responsibility
+                    associated with such matters.</li>
+                <li>&nbsp;&nbsp;The value assumes responsible ownership and competent management. The subject property is assumed to
+                    be free and clear of all liens, except as may be otherwise described. No responsibility is assumed
+                    by the appraiser(s) for matters of a legal nature, nor is any opinion on the title rendered, which
+                    is assumed to be good and marketable.</li>
+                <li>&nbsp;&nbsp;The information contained herein has been gathered from sources deemed to be reliable, but the
+                    appraiser(s) assumes no responsibility for its accuracy. Correctness of estimates, opinions,
+                    dimensions, sketches, and other exhibits that have been furnished and used in this report are not
+                    guaranteed.</li>
+                <li>&nbsp;&nbsp;The value rendered herein is based on an allocation of the calculated replacement cost new (less
+                    depreciation) to the improvement basis of the subject property.</li>
+                <li>&nbsp;&nbsp;Any leases, agreements, or other written or verbal representations and/or communications and
+                    information received by the appraiser(s) have been reasonably relied upon in good faith but have not
+                    been analyzed for their legal implications. We urge and caution the user of this report to obtain
+                    legal counsel of his/her own choice to review the legal and factual matters, and to verify and
+                    analyze the underlying facts and merits of any investment decision in a reasonably prudent manner.
+                </li>
+                <li>&nbsp;&nbsp;The appraiser(s) assumes no responsibility for any hidden agreements known as “side reports,” which
+                    may or may not exist relative to this property, which have not been made known to us, unless
+                    specifically acknowledged within this report.</li>
+                <li>&nbsp;&nbsp;This report is to be used in whole, and not in part. Any separate valuation for improvements will
+                    not be used in conjunction with any other valuation and is invalid if so used. Possession of this
+                    report or any copy thereof does not carry within the right of publication nor may the same be used
+                    for any purpose by anyone but the client without the previous written consent of the appraiser(s),
+                    and in any event, only in its entirety.</li>
+                <li>&nbsp;&nbsp;The appraiser(s), by reason of this report, is not required to give testimony in court with
+                    reference to the property unless notice and proper arrangements have been previously made therefore.
+                </li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page12">
+        <div class="content">
+            <ol start="9">
+                <li>&nbsp;&nbsp;Neither all nor any part of the contents of this report will be conveyed to the public through
+                    advertising, public relations, news sales, or other media without prior written consent and approval
+                    of the author.</li>
+                <li>&nbsp;&nbsp;No subsoil data or analysis based on engineering core boring or other tests were furnished to us. We
+                    have assumed that there are no subsoil defects present that would impair development of the land to
+                    its maximum permitted use, or would render it more or less valuable. No responsibility is assumed
+                    for engineering which might be required to discover such factors.</li>
+                <li>&nbsp;&nbsp;The construction and physical condition of the improvements described herein are based on visual
+                    observation. No liability is assumed by the appraiser(s) for the soundness of structural members
+                    since no engineering tests were conducted. No liability is assumed for the condition or adequacy of
+                    mechanical equipment, plumbing, or electrical components. No responsibility is assumed for
+                    engineering which might be required to discover such factors. We urge the user of this report to
+                    retain an expert in this field.</li>
+                <li>&nbsp;&nbsp;Unless otherwise stated in this report, the existence of hazardous substances, including without
+                    limitation asbestos, polychlorinated biphenyls, petroleum leakage, or agricultural chemicals, which
+                    may or may not be present in or on the property, or other environmental conditions, were not called
+                    to the attention of the appraiser(s) nor was the appraiser made aware of such during the site visit.
+                    The appraiser has no knowledge of the existence of such materials on or in the property unless
+                    otherwise stated. The appraiser, however, is not qualified to test such substances or conditions. If
+                    the presence of such substances as asbestos, urea formaldehyde, foam insulation, or other hazardous
+                    substance or environmental conditions may affect the value of the property, the value is predicated
+                    on the assumption that there is no such condition on or in the property or in such proximity thereto
+                    as to cause a loss in value. No responsibility is assumed for any such conditions, or for any
+                    expertise or engineering knowledge required to detect or discover them. We urge the user of this
+                    report to retain an expert in the field of environmental impacts on real estate if so desired.</li>
+                <li>&nbsp;&nbsp;The client or user of this report agrees to notify the appraiser of any error, omission, or
+                    inaccurate data contained in the report within 15 days of receipt, and return the report and all
+                    copies thereof to the appraiser(s) for correction prior to any use.</li>
+                <li>&nbsp;&nbsp;The acceptance of this report, and its subsequent use by the client or any other party in any manner
+                    whatsoever for any purpose, is acknowledgment by the user that the report has been read and
+                    understood, and specifically agrees that the data and analyses, to their knowledge, are correct and
+                    acceptable.</li>
+                <li>&nbsp;&nbsp;This assignment was not based upon a requested minimum valuation, a specific valuation, or the
+                    approval of a loan.</li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page13">
+        <div class="content">
+            <ol start="16">
+                <li>&nbsp;&nbsp;The Americans with Disabilities Act (ADA) became effective on January 26, 1992. We have not made a
+                    specific compliance survey and analysis of this property to determine whether or not it is in
+                    conformity with the various detailed requirements of the ADA. It is possible that a compliance
+                    survey of the property, together with a detailed analysis of the requirements of the ADA, could
+                    reveal that the property is not in compliance with one or more requirements of the act. If so, this
+                    fact could negatively impact the value of the property. However, since we have no direct evidence
+                    relating to the issue of compliance, we did not consider a possible noncompliance with the
+                    requirements of ADA in forming an opinion of the value of the property.</li>
+                <li>&nbsp;&nbsp;This is a Restricted Appraisal Report, which is intended to comply with the reporting requirements
+                    set forth under Standard Rule 2-2(b) of the Uniform Standards of Professional Appraisal Practice for
+                    a Restricted Appraisal Report. As such, it includes limited discussions of the data, reasoning, and
+                    analyses that were used in the appraisal process to develop the appraiser’s opinion of value.
+                    Supporting documentation concerning the data, reasoning, and analyses is retained in the appraiser’s
+                    work file. The information contained in this report is specific to the needs of the client.</li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page14">
+        <div class="content">
+            <header>
+                <h2>ENVIRONMENTAL ASSUMPTIONS</h2>
+            </header>
+            <ol>
+                <li>&nbsp;&nbsp;There is a safe, lead-free, adequate supply of drinking water.</li>
+                <li>&nbsp;&nbsp;The subject property is free of soil contamination.</li>
+                <li>&nbsp;&nbsp;There is no uncontained friable asbestos or other hazardous asbestos material on the property.</li>
+                <li>&nbsp;&nbsp;There are no uncontained PCB’s on or near the property.</li>
+                <li>&nbsp;&nbsp;The radon level is at or below EPA recommended levels.</li>
+                <li>&nbsp;&nbsp;Any functioning underground storage tanks (UST’s) are not leaking and are properly registered; any
+                    abandoned UST’s are free from contamination and were properly drained, filled, and sealed.</li>
+                <li>&nbsp;&nbsp;There are no hazardous waste sites on or near the subject property that negatively affect the value
+                    and/or safety of the property.</li>
+                <li>&nbsp;&nbsp;There is no significant Urea formaldehyde (UFFI) insulation or other Urea formaldehyde material on
+                    the property.</li>
+                <li>&nbsp;&nbsp;There is no flaking or peeling of lead-based paint on the property.</li>
+                <li>&nbsp;&nbsp;The property is free of air pollution.</li>
+                <li>&nbsp;&nbsp;There are no wetlands/flood plains on the property (other than as stated in the report).</li>
+                <li>&nbsp;&nbsp;There are no other miscellaneous hazardous substances and/or detrimental environmental conditions on
+                    or in the area of the site (excess noise, radiation, light pollution, magnetic radiation, acid mine
+                    drainage, agricultural pollution, waste heat, miscellaneous chemical, infectious medical wastes,
+                    pesticides, herbicides, and the like).</li>
+            </ol>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page15">
+        <div class="content">
+            <header>
+                <h2>SCOPE OF WORK</h2>
+            </header>
+            <p>Scope of Work is defined by the Uniform Standards of
+                Professional Appraisal Practice as “the type and extent
+                of
+                research and analyses in an assignment”. Under the Scope
+                of Work Rule, the appraiser must:</p>
+            <ol>
+                <li>&nbsp;&nbsp;identify the problem to be solved;</li>
+                <li>&nbsp;&nbsp;determine and perform the scope of work necessary to develop credible assignment results; and</li>
+                <li>&nbsp;&nbsp;disclose the scope of work in the report.</li>
+            </ol>
+            <p>The reported analyses, opinions and conclusions were
+                developed, and this report has been prepared, in
+                conformity
+                with the requirements of the Uniform Standards of
+                Professional Appraisal Practice, in a manner necessary
+                to
+                produce a credible result.</p>
+            <p>This Restricted Appraisal Report has been prepared under
+                Standards Rule 2-2(b) of an appraisal performed under
+                Standards Rule 1 of USPAP. The values set forth herein
+                were determined after application and analysis by the
+                Cost Approach (exclusive of land valuation and highest
+                and best use analysis).</p>
+            <p>This appraisal included a site visit of the subject
+                property <SiteVistedPersonName>, on
+                <DateOfSiteVisit> to
+                view interior and exterior improvements, and to provide
+                clerical and source information to the
+                appraiser. The appraiser has prepared this report to
+                identify IRS designated components of commercial
+                property that depreciate over a shorter life than the
+                primary structure. In preparing this report, the
+                appraiser calculated the basis for short-life and
+                long-life components, measured, quantified, and
+                qualified items to determine new and replacement costs,
+                reviewed photos of items representing those
+                components and grouped these items into similar class
+                lives and placed in service dates to compute
+                depreciation. Data, including the improvement basis of
+                subject, land square footage, building square
+                footage, approximate year built, any applicable
+                construction costs information and previous owner of
+                record were obtained from sources considered to be
+                reliable. Sources of information can include the
+                county appraisal district, land surveys, plans and
+                specifications, and the client. A highest and best
+                use analysis and the valuation of the land are not
+                included in the scope of work of this assignment.</p>
+            <p>
+                FTRAppraiser> is the author of this report, and has not visited the subject site. </p>
+            <p>
+                <PointOfContact>, the point of contact for the
+                subject property,
+                <PointOfContactAccompanied> accompany
+                <SiteVistedPersonName> on the site
+                visit.
+            </p>
+            <p>Copies of this report and the data included
+                herein have been retained in our files.</p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page16">
+        <div class="content">
+            <h2>Intended Use and Users</h2>
+            <p>Client (<ClientName1ClientCompany>)
+                represents that he/she intend(s) to use the
+                appraisal report for internal
+                accounting purposes and for no other purpose.
+            </p>
+            <h2>Type and Definition of Value</h2>
+            <p>The type of value necessary to produce a credible
+                result in this assignment is market value,
+                whereby the value is
+                to be the most probable price in terms of cash.
+                Investment Value is defined by the Appraisal
+                Institute as
+                follows:</p>
+            <p>Investment Value: The value of a property
+                interest to a particular investor or class of
+                investors based on the
+                investor’s specific requirements. Investment
+                value may be different from market value because
+                it depends on a
+                set of investment criteria that are not
+                necessarily typical of the market.</p>
+            <h2>Date of the Appraisal Report</h2>
+            <p>The preparation of this appraisal report was
+                completed on <ReportDate>.</p>
+            <h2>Effective Date of the Appraisal</h2>
+            <p>The descriptions, analyses, and conclusions of
+                this report for the subject property are
+                applicable as of
+                <EffectiveDate>, which is a retrospective
+                date.
+            </p>
+            <h2>Assignment Conditions</h2>
+            <p>Assignment conditions include assumptions that
+                affect the scope of work, other than those
+                previously discussed in
+                the “Assumptions and Limiting Conditions”. For
+                the intended use of this assignment, there are
+                no additional
+                assignment conditions.</p>
+            <h2>Fee Simple Estate</h2>
+            <p>This bundle of ownership rights refer to the
+                “absolute ownership unencumbered by any other
+                interest or estate
+                subject only to the four powers of government”.
+            </p>
+            <h2>Property Rights Appraised</h2>
+            <p>The property rights appraised in this assignment
+                are <EstateName> of the subject property.</p>
+            <h2>Assets Appraised</h2>
+            <p>The assets appraised in this appraisal
+                assignment include the 5-year, 7-year,
+                and 15-year short-life depreciative
+                components (only). No title policy was
+                submitted to the appraiser and
+                reservations, if any, are unknown. Due
+                to
+                IRS regulations, we have provided a
+                breakdown of 27.5 year or 39-year
+                depreciable assets by major category.
+                This
+                breakdown is found at the bottom of the
+                Summary Spreadsheet in the Addenda
+                section of this report.</p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page17">
+        <div class="content">
+            <p>If property rights differ from the above
+                definitions, the value may be affected.
+                Our value conclusions are
+                subject to revision should a current
+                title policy indicate adverse easements
+                or encroachments not visible during
+                our site visit.</p>
+            <h2>Environmental Conditions</h2>
+            <p>No environmental report was available to
+                us and no recent environmental tests
+                were performed. Because we have no
+                evidence to the contrary, we have
+                assumed that the property is free of any
+                material which would adversely affect
+                the value, including, but not limited
+                to, asbestos and toxic waste. Our value
+                conclusions are subject to
+                revision should these assumptions prove
+                incorrect. We caution and advise the
+                user of this report to obtain
+                environmental studies which may be
+                required to ascertain status of the
+                property with regard to asbestos and
+                other hazardous materials.</p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+    <div style="page-break-after: always;"><hr></div>
+    <section class="page18">
+        <div class="content">
+            <header>
+                <h2>DEFINITIONS OF PROCESS, VALUE AND
+                    OWNERSHIP</h2>
+            </header>
+
+            <p>The following are definitions of Value
+                and Ownership rights that will be
+                referred to in the following analyses.
+            </p>
+            <p>Based on Standard Rule 2-2(b) a
+                Restricted Appraisal Report must, at a
+                minimum;</p>
+            <ul class="ul-design" style="list-style-type: upper-roman;">
+                <li>&nbsp;&nbsp;State the identity of the client, unless the client has specifically requested otherwise; and state
+                    a prominent use restriction that limits use of the report to the client and warns that the rationale
+                    for how the appraiser arrived at the opinions and conclusions set forth in the report may not be
+                    understood properly without additional information in the appraiser’s workfile;</li>
+                <li>&nbsp;&nbsp;State the intended use of the appraisal;</li>
+                <li>&nbsp;&nbsp;State information sufficient to identify the real estate or personal property involved in the
+                    appraisal;</li>
+                <li>&nbsp;&nbsp;State the property interest appraised;</li>
+                <li>&nbsp;&nbsp;State the type of value and cite the source of its definition;</li>
+                <li>&nbsp;&nbsp;State the effective date of the appraisal and the date of the report;</li>
+                <li>&nbsp;&nbsp;State the scope of work used to develop the appraisal;</li>
+                <li>&nbsp;&nbsp;State the appraisal methods and techniques employed, state the value opinion(s) and conclusion(s)
+                    reached, and reference the workfile; exclusion of the sales comparison approach, cost approach, or
+                    income approach must be explained;</li>
+                <li>&nbsp;&nbsp;State the use of the property existing as of the date of value and the use of the real estate
+                    reflected in the appraisal;</li>
+                <li>&nbsp;&nbsp;When an opinion of highest and best use or the appropriate market or market level was developed by
+                    the appraiser, state that opinion;</li>
+                <li>&nbsp;&nbsp;Clearly and conspicuously:</li>
+                <ul  style="list-style-type: disc;" >
+                    <li>state all extraordinary assumptions and hypothetical conditions; and</li>
+                    <li>state that their use might have affected the assignment results; and</li>
+                </ul>
+                <li>&nbsp;&nbsp;Include a signed certification in accordance with Standards Rule 2-3 or 8-3.</li>
+            </ul>
+            <p>Per prior agreement with the client, we have performed a Restricted Appraisal Report for Client, and
+                the appraiser’s opinions and conclusions set forth in the report cannot be understood properly
+                without additional information in the appraiser’s work file. Before entering into this agreement,
+                the appraiser has established with the client that this type of report is appropriate for this
+                property. We have informed the client concerning the restricted utility of the Restricted Appraisal
+                Report.</p>
+        </div>
+        <footer>
+            <div class="grid-container">
+                <div class="item2"> <span><JBNU></span></div>
+                <div class="item5"> O’Connor & Associates</div>
+            </div>
+        </footer>
+    </section>
+</body>
+</html>

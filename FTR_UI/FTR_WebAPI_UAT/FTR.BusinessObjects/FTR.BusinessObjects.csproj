@@ -1,0 +1,90 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{35CA9B74-B0E9-4282-AA4C-4B2811A18220}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>FTR.BusinessObjects</RootNamespace>
+    <AssemblyName>FTR.BusinessObjects</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Common\ReportType.cs" />
+    <Compile Include="EmailDetailsBO.cs" />
+    <Compile Include="GooglePlacesBO.cs" />
+    <Compile Include="Reports\CalculativeFieldsBO.cs" />
+    <Compile Include="Reports\CapitalGains\AssumptionsCapitalGainsBO.cs" />
+    <Compile Include="Reports\CapitalGains\CapitalGainsBO.cs" />
+    <Compile Include="Reports\CapitalGains\TaxConsequenceCapitalGainsBO.cs" />
+    <Compile Include="ClientDetails\ClientDetailsBO.cs" />
+    <Compile Include="Common\CityDetails.cs" />
+    <Compile Include="Common\CountyDetails.cs" />
+    <Compile Include="Common\StateDetails.cs" />
+    <Compile Include="Reports\Depreciation\DepreciationBO.cs" />
+    <Compile Include="Reports\Depreciation\Depreciation_ListBO.cs" />
+    <Compile Include="EventLogBO.cs" />
+    <Compile Include="Reports\FormFields\FormFieldsBO.cs" />
+    <Compile Include="Reports\NPV\NPVBO.cs" />
+    <Compile Include="Reports\NPV\NPV_ListBO.cs" />
+    <Compile Include="Reports\NPV\NPV_PropertyBO.cs" />
+    <Compile Include="Reports\NPV\NPV_TotalListBO.cs" />
+    <Compile Include="Reports\PrelimCover\PrelimCoverBO.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="PropertyDetails\PropertyDetailsBO.cs" />
+    <Compile Include="Reports\ReportsBO.cs" />
+    <Compile Include="Reports\ReportStreamBO.cs" />
+    <Compile Include="ReportWriter\AppraiserInformation.cs" />
+    <Compile Include="ReportWriter\DetailedReportSummary.cs" />
+    <Compile Include="ReportWriter\DetailedReportWriter.cs" />
+    <Compile Include="ReportWriter\ExcelInput.cs" />
+    <Compile Include="ReportWriter\UserDetails.cs" />
+    <Compile Include="UserDetails\UserDetailsBO.cs" />
+    <Compile Include="Reports\Year1Summary\Year1SummaryBO.cs" />
+    <Compile Include="Reports\Year1Summary\Year1Summary_ListBO.cs" />
+    <Compile Include="Reports\Yield\YieldBO.cs" />
+    <Compile Include="Reports\Yield\Yield_ListBO.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

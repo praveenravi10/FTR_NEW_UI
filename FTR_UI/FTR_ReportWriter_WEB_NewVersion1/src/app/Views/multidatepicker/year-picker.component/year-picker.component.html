@@ -1,0 +1,25 @@
+<div class="input-group border">
+       <input matInput class="datee border-0 form-control border-end-0 pe-0 ps-2" id="FTR_YearBuilt"
+              (click)="_openDatepickerOnClick(datepicker)" (keydown.arrowdown)="_openDatepickerOnClick(datepicker)"
+              (keydown.enter)="_openDatepickerOnClick(datepicker)" [formControl]="_inputCtrl" placeholder="YYYY"
+              [matDatepicker]="datepicker" [max]="_max" [min]="_min" readonly 
+              (focusout)="MandatoryCheck()" 
+              style="margin-top: 0.0625em !important; background-color: white;">
+       <mat-datepicker #datepicker (closed)="_takeFocusAway(datepicker)"
+              (yearSelected)="_yearSelectedHandler($event,datepicker)" [touchUi]="touchUi" startView="multi-year">
+       </mat-datepicker>
+       <mat-datepicker-toggle [for]="datepicker">
+              <mat-icon matDatepickerToggleIcon>
+                     <i class="far fa-calendar-alt me-0"></i>
+              </mat-icon>
+       </mat-datepicker-toggle>
+</div>
+<!-- <input [matDatepicker]="FloodMapdate" class="date border-0 form-control border-end-0 pe-0 ps-2"
+       formControlName="FTR_FloodMapdate" [(ngModel)]="date2" [ngClass]="{'is-invalid':DetailedReportWriter.get('FTR_FloodMapdate').touched 
+                      && DetailedReportWriter.get('FTR_FloodMapdate').invalid}" />
+<mat-datepicker-toggle [for]="FloodMapdate">
+       <mat-icon matDatepickerToggleIcon>
+              <i class="far fa-calendar-alt me-0"></i>
+       </mat-icon>
+</mat-datepicker-toggle>
+<mat-datepicker #FloodMapdate></mat-datepicker> -->

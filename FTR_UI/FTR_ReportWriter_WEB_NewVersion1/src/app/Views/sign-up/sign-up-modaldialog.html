@@ -1,0 +1,82 @@
+<h1 mat-dialog-title class="modal-dialog-title">SignUp Details</h1>
+<div mat-dialog-content>
+    <form name="SignUpForm" [formGroup]="SignUpForm" (ngSubmit)="SignUpForm.valid && SignUp()">
+
+        <div class="container">
+            <div class="form-group row">
+                <label class="col-sm-6 col-form-label font-weight-bold font-15">
+                    Name</label>
+                <div class="col-sm-6">
+                    <input type="text" formControlName="Name" class="form-control"
+                        [ngClass]="{'is-invalid':SignUpForm.get('Name').touched && SignUpForm.get('Name').invalid}">
+                    <div class="invalid-feedback">
+                        <div>Name Field is required.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-6 col-form-label font-weight-bold font-15">
+                    Email ID</label>
+                <div class="col-sm-6">
+                    <input type="text" formControlName="Email" class="form-control"
+                        [ngClass]="{'is-invalid':SignUpForm.get('Email').touched && SignUpForm.get('Email').invalid}">
+                    <div *ngIf="SignUpForm.get('Email').touched && SignUpForm.get('Email').invalid"
+                        class="invalid-feedback">
+                        <div *ngIf="SignUpForm.get('Email').errors.required">Email is required.</div>
+                        <div *ngIf="SignUpForm.get('Email').errors.email">Email is not valid.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-sm-6 col-form-label font-weight-bold font-15">
+                    Phone Number</label>
+                <div class="col-sm-6">
+                    <input type="text" formControlName="PhoneNumber" class="form-control" (keypress)="FormateMobileNumber($event)"
+                        [ngClass]="{'is-invalid':SignUpForm.get('PhoneNumber').touched && SignUpForm.get('PhoneNumber').invalid}">
+                    <div class="invalid-feedback">
+                        <div>PhoneNumber is required.</div>
+                    </div>
+                </div>
+            </div>
+            <div class="frmborder">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="uname"><b>User Name</b></label>
+                    </div>
+                    <div class="col-sm-6">
+                        <input type="text" formControlName="UserName" class="form-control"
+                            [ngClass]="{'is-invalid':SignUpForm.get('UserName').touched && SignUpForm.get('UserName').invalid}">
+                        <div class="invalid-feedback">
+                            <div>User Name is required.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label for="uname"><b>Password</b></label>
+                        <input type="password" formControlName="Password" class="form-control"
+                            [ngClass]="{'is-invalid':SignUpForm.get('Password').touched && SignUpForm.get('Password').invalid}">
+                        <div class="invalid-feedback">
+                            <div>Password is required.</div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="uname"><b>Confirm Password</b></label>
+                        <input type="password" formControlName="ConfirmPassword" class="form-control"
+                            [ngClass]="{'is-invalid':SignUpForm.get('ConfirmPassword').touched && SignUpForm.get('ConfirmPassword').invalid}">
+                        <div class="invalid-feedback">
+                            <div>Confirm Password is required.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-12 text-center">
+                <button type="submit" class="sign-up-btn" [disabled]="!SignUpForm.valid" style="width: 100% !important">Sign Up</button>
+            </div>
+        </div>
+
+        <div class="container" style="background-color:#f1f1f1">
+            <button type="button" (click)="onNoClick()" class="cancelbtn">Cancel</button>
+        </div>
+    </form>
+</div>

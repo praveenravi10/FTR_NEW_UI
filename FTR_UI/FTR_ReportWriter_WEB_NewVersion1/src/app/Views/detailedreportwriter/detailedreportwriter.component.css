@@ -1,0 +1,3565 @@
+/* =========================================================
+   Detailed Report Writer – Professional Modern UI (v4)
+   CSS-only redesign. No HTML/logic changes.
+   ========================================================= */
+
+/* ---- Preserved functional styles ---- */
+#rcorners2 {
+    border-radius: 15px !important;
+    border: 2px solid #73AD21;
+    padding: 20px;
+    width: 400px;
+    height: 445px;
+    overflow-y: scroll;
+}
+#rcorners2::-webkit-scrollbar { width: 12px; }
+#rcorners2::-webkit-scrollbar-track { -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.3); border-radius: 10px; }
+#rcorners2::-webkit-scrollbar-thumb { border-radius: 10px; -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,.5); }
+.depItemColumn        { padding-bottom: 10px !important; }
+.rotate               { transform: rotate(-180deg); transition: .3s; }
+.rotate-reset         { transform: rotate(0deg); transition: .3s; }
+.shortLifeHeader      { cursor: pointer; }
+.upload-controls,
+.action-buttons       { gap: 2px; text-align: center; margin: 15px 0; }
+.preview-container    { display: flex; flex-direction: column; align-items: center; justify-content: center; margin-top: 20px; }
+.pdf-preview          { width: 100%; height: 80vh; border: none; }
+.modal button.btn     { height: 30px; width: 70px; margin-top: 2px; }
+.custom-close         { width: 30px; height: 30px; border-radius: 50%; background-color: red; border: none; cursor: pointer; position: relative; }
+.custom-close::before { content: "×"; color: white; font-size: 22px; font-weight: bold; position: absolute; top: 42%; left: 50%; transform: translate(-50%, -50%); }
+.small-hint                { font-size: 0.75rem; }
+.margin-top-minus-1-2em    { margin-top: -1.2em !important; }
+
+
+/* =========================================================
+   Page & Host — fill the full viewport, no Bootstrap max-width cap
+   ========================================================= */
+:host { display: block; background: #f4f6f9; }
+
+main.container {
+    background: #f4f6f9;
+    min-height: 100vh;
+    margin-top: 0 !important;
+    max-width: 96% !important;
+    width: 96% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    padding-bottom: 0 !important;
+}
+
+/* Flex column so topline, scroll-form, and footer stack; no fixed height needed. */
+#mainContentPage {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Generate Report: keep the editable document area white (grey reads as read-only) */
+.drw-report-doc-frame {
+    width: 80%;
+    height: 100%;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+/* The Appraisal tab-pane has inline style="margin-left:-1%" — neutralise it */
+#nav-appraisel,
+#nav-excel,
+#nav-report,
+#nav-site {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+/* All tab panes: push content below the fixed nav bar.
+   The nav is position:fixed at top:8% with height:55px.
+   We add top padding so no heading ever overlaps the tab bar. */
+.tab-pane {
+    padding-top: 28px !important;
+}
+
+/* The Appraisal tab already has col-6 cards with internal padding,
+   so slightly less extra space is needed there */
+#nav-appraisel {
+    padding-top: 12px !important;
+}
+
+
+/* =========================================================
+   Tab Navigation
+   ========================================================= */
+.customTab {
+    background: #fff !important;
+    border-bottom: 2px solid #e8f5e9 !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08) !important;
+    height: auto !important;
+    padding: 10px 24px !important;
+    gap: 6px;
+    align-items: center;
+    /* Tab bar matches the 96% container: centered with 2% gap each side */
+    width: 96% !important;
+    left: 2% !important;
+}
+
+.customTab .nav-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #64748b;
+    padding: 9px 26px;
+    border-radius: 8px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    transition: all 0.18s ease;
+    letter-spacing: 0.1px;
+}
+
+.customTab .nav-link:hover {
+    color: #15803d;
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+}
+
+.customTab .nav-link.active {
+    background: linear-gradient(135deg, #166534, #15803d) !important;
+    color: #fff !important;
+    border-color: transparent !important;
+    border-radius: 8px !important;
+    box-shadow: 0 3px 14px rgba(22,101,52,0.35) !important;
+}
+
+
+/* =========================================================
+   Section Cards
+   ========================================================= */
+.custom-box-shadow {
+    background: #fff;
+    border-radius: 14px;
+    border: 1px solid #e8edf2;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+    padding: 22px 22px 14px !important;
+    margin-bottom: 12px;          /* tighter vertical gap between cards */
+}
+
+/* Bootstrap rows used as cards (Appraiser, Upload docs):
+   The col-12 parent adds 12px padding each side. Using -12px margin
+   here cancels that extra indentation so these cards align exactly
+   with the col-6.custom-box-shadow cards beside them. */
+.row.custom-box-shadow {
+    margin-left: -12px !important;
+    margin-right: -12px !important;
+}
+
+/* col-6 cards sitting side by side: keep Bootstrap's gutter untouched */
+.col-6.custom-box-shadow,
+.col-12.custom-box-shadow {
+    border-radius: 14px;
+}
+
+/* Gap between the two side-by-side col-6 cards (Property Info / Flood Info etc.)
+   The adjacent sibling selector targets only the RIGHT card in each pair. */
+.col-6.custom-box-shadow + .col-6.custom-box-shadow {
+    margin-left: 14px !important;
+    /* Shrink width to compensate so layout still fits 100% */
+    width: calc(50% - 14px) !important;
+    max-width: calc(50% - 14px) !important;
+    flex: 0 0 calc(50% - 14px) !important;
+}
+
+
+/* =========================================================
+   Section Headings — full green border on all sides
+   ========================================================= */
+h6.border-bottom {
+    font-size: 0.85rem !important;
+    font-weight: 700 !important;
+    color: #166534 !important;
+    letter-spacing: 0.15px !important;
+    text-transform: none !important;
+    padding: 10px 14px !important;
+    /* Full green border, thicker on the left */
+    border: 1.5px solid #16a34a !important;
+    border-left: 4px solid #16a34a !important;
+    border-radius: 8px !important;
+    background: #f0fdf4 !important;
+    margin-bottom: 20px !important;
+    line-height: 1.4;
+}
+
+/* Sub-section headings INSIDE a card (e.g. Ownership History inside Flood card) */
+#OHD {
+    margin-top: 24px !important;
+}
+
+
+/* =========================================================
+   Form Labels
+   ========================================================= */
+.form-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+/* Eraser icon next to date label */
+.form-label + i.fa-eraser,
+label.form-label ~ i.fa-eraser,
+label.form-label ~ i.fa-solid {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    cursor: pointer;
+    margin-left: 6px;
+    transition: color 0.15s;
+}
+.form-label + i.fa-eraser:hover,
+label.form-label ~ i.fa-eraser:hover { color: #ef4444; }
+
+
+/* =========================================================
+   Input Fields — text, number
+   ========================================================= */
+.form-control {
+    background: #fff;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 9px;
+    padding: 9px 13px;
+    font-size: 0.855rem;
+    color: #1e293b;
+    height: 40px;
+    min-height: 40px;
+    line-height: 1.5;
+    transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    width: 100%;
+}
+.form-control::placeholder { color: #b0bec5; font-size: 0.82rem; }
+.form-control:hover:not(:disabled):not([readonly]) {
+    border-color: #94a3b8;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.form-control:focus {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+    outline: none;
+    background: #fff;
+}
+.form-control:disabled,
+.form-control[readonly] {
+    background: #f8fafc;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+.form-control.is-invalid {
+    border-color: #ef4444 !important;
+    box-shadow: 0 0 0 3px rgba(239,68,68,0.1) !important;
+}
+
+
+/* =========================================================
+   Native Select Dropdowns
+   ========================================================= */
+select.form-select,
+select.form-control {
+    background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24'%3E%3Cpath fill='%2364748b' d='M7 10l5 5 5-5z'/%3E%3C/svg%3E") no-repeat right 12px center;
+    background-size: 18px;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 9px;
+    padding: 9px 36px 9px 13px;
+    font-size: 0.855rem;
+    color: #1e293b;
+    height: 40px;
+    min-height: 40px;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    width: 100%;
+}
+select.form-select:hover,
+select.form-control:hover { border-color: #94a3b8; }
+select.form-select:focus,
+select.form-control:focus {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+    outline: none;
+}
+select.form-select option,
+select.form-control option { font-size: 0.855rem; }
+
+
+/* =========================================================
+   Date Picker Group  (div.input-group.border)
+   ========================================================= */
+.input-group.border {
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 9px !important;
+    overflow: visible !important;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: border-color 0.15s, box-shadow 0.15s;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    position: relative;
+}
+.input-group.border:hover { border-color: #94a3b8 !important; }
+.input-group.border:focus-within {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+}
+
+/* Input inside date group */
+.input-group.border .form-control,
+.input-group.border input.date {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 10px !important;
+    font-size: 0.855rem !important;
+    color: #1e293b !important;
+    flex: 1 !important;
+    width: auto !important;
+}
+
+/* Mat datepicker toggle button inside the group */
+::ng-deep .input-group.border mat-datepicker-toggle button,
+::ng-deep .input-group.border .mat-datepicker-toggle button {
+    width: 38px !important;
+    height: 38px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    color: #16a34a !important;
+    padding: 0 !important;
+    border-radius: 0 9px 9px 0 !important;
+    transition: background 0.15s !important;
+}
+::ng-deep .input-group.border mat-datepicker-toggle button:hover {
+    background: #f0fdf4 !important;
+}
+::ng-deep .input-group.border mat-datepicker-toggle .mat-mdc-icon-button {
+    width: 38px !important;
+    height: 38px !important;
+    padding: 0 !important;
+    line-height: 38px !important;
+}
+::ng-deep .input-group.border mat-datepicker-toggle .mat-mdc-button-touch-target {
+    width: 38px !important;
+    height: 38px !important;
+}
+::ng-deep .input-group.border mat-datepicker-toggle i {
+    font-size: 0.9rem !important;
+    color: #16a34a !important;
+}
+
+/* Datepicker calendar popup */
+::ng-deep .mat-datepicker-content {
+    border-radius: 12px !important;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.14) !important;
+    border: 1px solid #e2e8f0 !important;
+    z-index: 9999 !important;
+}
+::ng-deep .cdk-overlay-container { z-index: 9999 !important; }
+::ng-deep .mat-calendar-header { background: #166534 !important; border-radius: 12px 12px 0 0 !important; }
+::ng-deep .mat-calendar-header button,
+::ng-deep .mat-calendar-header .mat-calendar-period-button { color: #fff !important; }
+::ng-deep .mat-calendar-body-selected {
+    background-color: #166534 !important;
+    color: #fff !important;
+    border-radius: 50% !important;
+}
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+    border-color: #16a34a !important;
+}
+::ng-deep .mat-calendar-body-cell:not(.mat-calendar-body-disabled):hover > .mat-calendar-body-cell-content {
+    background-color: #f0fdf4 !important;
+    color: #166534 !important;
+}
+
+
+/* =========================================================
+   $ / Input-group-text (Purchase Price etc.)
+   ========================================================= */
+.input-group:not(.border) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    position: relative;
+}
+.input-group-text {
+    font-size: 0.855rem !important;
+    font-weight: 600 !important;
+    border: 1.5px solid #d1d9e0 !important;
+    border-right: none !important;
+    border-radius: 9px 0 0 9px !important;
+    background: #f8fafc !important;
+    color: #475569 !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    padding: 0 13px !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    transition: border-color 0.15s !important;
+    white-space: nowrap !important;
+}
+.input-group:not(.border) > .form-control:not(:first-child),
+.input-group:not(.border) > input:not(:first-child) {
+    border-radius: 0 9px 9px 0 !important;
+    border-left: none !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+}
+.input-group:not(.border):focus-within .input-group-text {
+    border-color: #16a34a !important;
+}
+.input-group:not(.border):focus-within > .form-control {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+}
+
+
+/* =========================================================
+   Read-only display box
+   ========================================================= */
+.readonly-box {
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.855rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 9px;
+    height: 40px;
+    min-height: 40px;
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+
+/* =========================================================
+   Checkboxes & Radio
+   ========================================================= */
+.form-check-input {
+    width: 16px;
+    height: 16px;
+    border: 1.5px solid #d1d9e0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.15s;
+}
+.form-check-input:checked {
+    background-color: #16a34a;
+    border-color: #16a34a;
+}
+.form-check-input:focus {
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.15);
+    border-color: #16a34a;
+}
+.form-check-label {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #334155;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   (OR) Dividers
+   ========================================================= */
+.col-md-2 > .mt-4 > b,
+.col-md-1 > .mt-4 > b {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+}
+
+
+/* =========================================================
+   Buttons — Primary
+   ========================================================= */
+.btn-primary {
+    background: linear-gradient(135deg, #166534, #15803d) !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-size: 0.82rem !important;
+    font-weight: 600 !important;
+    padding: 9px 22px !important;
+    letter-spacing: 0.15px;
+    box-shadow: 0 2px 10px rgba(22,101,52,0.28) !important;
+    transition: all 0.18s !important;
+    color: #fff !important;
+}
+.btn-primary:hover {
+    background: linear-gradient(135deg, #14532d, #166534) !important;
+    box-shadow: 0 4px 16px rgba(22,101,52,0.38) !important;
+    transform: translateY(-1px);
+    color: #fff !important;
+}
+.btn-primary:active { transform: translateY(0) !important; }
+
+
+/* =========================================================
+   + Add Date button
+   ========================================================= */
+.btn-AddDate {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: #f0fdf4;
+    color: #166534;
+    border: 1.5px solid #86efac;
+    border-radius: 20px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    padding: 7px 18px;
+    cursor: pointer;
+    transition: all 0.16s;
+    white-space: nowrap;
+    letter-spacing: 0.1px;
+    box-shadow: 0 1px 4px rgba(22,101,52,0.1);
+}
+.btn-AddDate:hover {
+    background: #166534;
+    color: #fff;
+    border-color: #166534;
+    box-shadow: 0 3px 10px rgba(22,101,52,0.25);
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   Download Template badge / link
+   ========================================================= */
+.download-badge {
+    background: #f0fdf4 !important;
+    border: 1.5px solid #86efac !important;
+    color: #166534 !important;
+    border-radius: 8px !important;
+    padding: 8px 16px !important;
+    font-size: 0.8rem !important;
+    font-weight: 600 !important;
+    transition: all 0.15s !important;
+}
+.download-badge:hover {
+    background: #166534 !important;
+    color: #fff !important;
+    border-color: #166534 !important;
+    box-shadow: 0 2px 8px rgba(22,101,52,0.2) !important;
+}
+
+
+/* =========================================================
+   Fixed Footer Save Button
+   ========================================================= */
+.footerBtn {
+    background: linear-gradient(135deg, #166534, #15803d) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+    padding: 12px 46px !important;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 22px rgba(22,101,52,0.42) !important;
+    right: 24px !important;
+    bottom: 20px !important;
+    left: auto !important;
+    width: auto !important;
+    transition: all 0.18s !important;
+    color: #fff !important;
+}
+.footerBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 26px rgba(22,101,52,0.52) !important;
+    background: linear-gradient(135deg, #14532d, #166534) !important;
+}
+
+
+/* =========================================================
+   "Go To" Sidebar — fixed right panel, never in document flow
+   ========================================================= */
+.goto {
+    position: fixed !important;
+    right: 0 !important;
+    top: 40% !important;
+    z-index: 1050 !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    /* remove from document flow so it doesn't affect layout */
+    display: block !important;
+}
+
+/* The inline-styled "Go To" span is already fixed — style it */
+.goto > span {
+    position: fixed !important;
+    right: 0 !important;
+    top: 40% !important;
+    writing-mode: vertical-lr !important;
+    transform: rotate(180deg) !important;
+    background: linear-gradient(180deg, #166534, #15803d) !important;
+    color: #fff !important;
+    font-size: 0.62rem !important;
+    font-weight: 700 !important;
+    padding: 12px 8px !important;
+    border-radius: 6px 0 0 6px !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: -2px 0 10px rgba(22,101,52,0.2) !important;
+    z-index: 1051 !important;
+}
+
+.goto-content {
+    position: fixed !important;
+    right: 0 !important;
+    top: calc(40% + 28px) !important;
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-right: none !important;
+    border-radius: 10px 0 0 10px !important;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.1) !important;
+    padding: 8px 0 !important;
+    min-width: 190px !important;
+    z-index: 1050 !important;
+}
+
+.goto-content a {
+    display: block;
+    padding: 9px 16px;
+    font-size: 0.74rem;
+    color: #334155;
+    text-decoration: none;
+    transition: all 0.13s;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    font-weight: 500;
+}
+.goto-content a:hover {
+    background: #f0fdf4;
+    color: #166534;
+    border-left-color: #16a34a;
+}
+
+
+/* =========================================================
+   Excel Upload Cards
+   ========================================================= */
+.card {
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06) !important;
+    overflow: hidden;
+}
+.card-header {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9) !important;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #374151;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 11px 16px !important;
+    border-radius: 12px 12px 0 0 !important;
+    display: flex;
+    align-items: center;
+}
+.card-body          { padding: 16px; }
+.card-body dt       { font-size: 0.72rem; color: #64748b; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+.card-body dd       { font-size: 0.8rem; color: #1e293b; }
+
+
+/* =========================================================
+   Angular Material — mat-form-field (small-input / Cityformfield)
+   ========================================================= */
+::ng-deep .mat-form-field {
+    font-size: 12px;
+    font-weight: 400;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+::ng-deep .mat-form-field-appearance-fill .mat-form-field-flex {
+    border-radius: 9px; padding: 0; min-height: 40px;
+}
+
+::ng-deep mat-form-field.small-input,
+::ng-deep mat-form-field.Cityformfield { width: 100%; }
+
+::ng-deep mat-form-field.small-input .mdc-text-field--filled,
+::ng-deep mat-form-field.Cityformfield .mdc-text-field--filled {
+    background-color: #fff !important;
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 9px !important;
+    padding: 0 13px !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+::ng-deep mat-form-field.small-input .mdc-text-field--filled:not(.mdc-text-field--disabled),
+::ng-deep mat-form-field.Cityformfield .mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: #fff !important;
+}
+::ng-deep mat-form-field.small-input .mdc-text-field--filled:hover,
+::ng-deep mat-form-field.Cityformfield .mdc-text-field--filled:hover {
+    border-color: #94a3b8 !important;
+}
+::ng-deep mat-form-field.small-input .mdc-text-field--filled:focus-within,
+::ng-deep mat-form-field.Cityformfield .mdc-text-field--filled:focus-within {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+}
+::ng-deep mat-form-field.small-input .mdc-line-ripple,
+::ng-deep mat-form-field.Cityformfield .mdc-line-ripple { display: none !important; }
+::ng-deep mat-form-field.small-input .mat-mdc-form-field-subscript-wrapper,
+::ng-deep mat-form-field.Cityformfield .mat-mdc-form-field-subscript-wrapper { display: none !important; }
+::ng-deep mat-form-field.small-input .mat-mdc-form-field-infix,
+::ng-deep mat-form-field.Cityformfield .mat-mdc-form-field-infix {
+    padding: 0 !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+::ng-deep mat-form-field.small-input .mat-mdc-text-field-wrapper,
+::ng-deep mat-form-field.Cityformfield .mat-mdc-text-field-wrapper {
+    padding: 0 !important;
+    height: 40px !important;
+}
+::ng-deep mat-form-field.small-input input.mat-mdc-input-element,
+::ng-deep mat-form-field.Cityformfield input.mat-mdc-input-element {
+    font-size: 0.855rem !important;
+    line-height: 40px !important;
+    font-family: inherit !important;
+    color: #1e293b !important;
+    padding-left: 0 !important;  /* padding comes from the wrapper, not the input itself */
+}
+::ng-deep mat-form-field.small-input input.mat-mdc-input-element::placeholder,
+::ng-deep mat-form-field.Cityformfield input.mat-mdc-input-element::placeholder {
+    font-size: 0.82rem !important;
+    font-family: inherit !important;
+    color: #b0bec5 !important;
+}
+/* Ensure the text-field wrapper (which holds padding) is applied */
+::ng-deep mat-form-field.small-input .mat-mdc-text-field-wrapper.mdc-text-field,
+::ng-deep mat-form-field.Cityformfield .mat-mdc-text-field-wrapper.mdc-text-field {
+    padding-left: 13px !important;
+    padding-right: 13px !important;
+}
+
+/* Autocomplete panel */
+::ng-deep .mat-autocomplete-panel,
+::ng-deep .mat-mdc-autocomplete-panel {
+    border-radius: 10px !important;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.12) !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 4px !important;
+    overflow: hidden;
+}
+::ng-deep .mat-option,
+::ng-deep .mat-mdc-option {
+    font-size: 0.855rem !important;
+    height: 40px !important;
+    padding: 0 14px !important;
+    line-height: 40px !important;
+    border-radius: 6px !important;
+    color: #1e293b !important;
+}
+::ng-deep .mat-option:hover,
+::ng-deep .mat-mdc-option:hover {
+    background: #f0fdf4 !important;
+    color: #166534 !important;
+}
+::ng-deep .mat-option.mat-selected:not(.mat-option-disabled),
+::ng-deep .mat-mdc-option.mat-mdc-option-active {
+    background: #dcfce7 !important;
+    color: #166534 !important;
+    font-weight: 600 !important;
+}
+
+
+/* =========================================================
+   Small column inputs — prevent overflow in narrow cols
+   ========================================================= */
+[class*="col-md-1"] .form-control,
+[class*="col-md-2"] .form-control {
+    min-width: 0 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Year Built — jp-multi-datepicker
+   Nuclear overflow: visible on EVERY descendant so no wrapper clips the border
+   ========================================================= */
+jp-multi-datepicker {
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+    padding-bottom: 3px !important;  /* buffer below so bottom border is never cut */
+}
+
+/* Wildcard: every element inside the datepicker must not clip children */
+::ng-deep jp-multi-datepicker * {
+    overflow: visible !important;
+    max-height: none !important;
+}
+
+/* Reset any fixed heights the component might set on wrappers */
+::ng-deep jp-multi-datepicker div,
+::ng-deep jp-multi-datepicker span {
+    height: auto !important;
+}
+
+/* Style the inner <input> to match all other form controls */
+::ng-deep jp-multi-datepicker input {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 9px !important;
+    min-height: 40px !important;
+    height: 40px !important;
+    padding: 0 10px !important;
+    font-size: 0.855rem !important;
+    color: #1e293b !important;
+    background: #fff !important;
+    outline: none !important;
+    /* inset shadow duplicates the bottom border as a fallback if the real border clips */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04), inset 0 -1.5px 0 0 #d1d9e0 !important;
+    transition: border-color 0.15s, box-shadow 0.15s !important;
+}
+::ng-deep jp-multi-datepicker input:focus {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14),
+                inset 0 -1.5px 0 0 #16a34a !important;
+}
+::ng-deep jp-multi-datepicker .datepicker-toggle,
+::ng-deep jp-multi-datepicker button {
+    color: #16a34a !important;
+}
+
+/* =========================================================
+   Land Area (Acres) — read-only via CSS since Angular reactive
+   form controls ignore the HTML disabled attribute at runtime.
+   pointer-events: none prevents typing; visual styles signal disabled.
+   ========================================================= */
+#FTR_LandAreaAcres {
+    pointer-events: none !important;
+    user-select: none !important;
+    background: #f8fafc !important;
+    color: #64748b !important;
+    border-color: #e2e8f0 !important;
+    cursor: not-allowed !important;
+    box-shadow: none !important;
+}
+
+/* =========================================================
+   Select2 Dropdown — global theme
+   ========================================================= */
+::ng-deep .select2-container--default .select2-selection--single {
+    background: #fff;
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 9px !important;
+    height: 40px !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 13px !important;
+    font-size: 0.855rem !important;
+    color: #1e293b !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+    transition: border-color 0.15s, box-shadow 0.15s !important;
+    cursor: pointer !important;
+}
+::ng-deep .select2-container--default .select2-selection--single:hover {
+    border-color: #94a3b8 !important;
+}
+::ng-deep .select2-container--default.select2-container--open .select2-selection--single,
+::ng-deep .select2-container--default .select2-selection--single:focus {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+    outline: none !important;
+}
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__rendered {
+    color: #1e293b !important;
+    font-size: 0.855rem !important;
+    line-height: 38px !important;
+    padding: 0 !important;
+}
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__placeholder {
+    color: #b0bec5 !important;
+    font-size: 0.82rem !important;
+}
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__arrow {
+    height: 38px !important;
+    right: 10px !important;
+}
+::ng-deep .select2-container--default .select2-selection--single .select2-selection__arrow b {
+    border-color: #64748b transparent transparent transparent !important;
+}
+::ng-deep .select2-container--default.select2-container--open .select2-selection--single .select2-selection__arrow b {
+    border-color: transparent transparent #16a34a transparent !important;
+}
+
+/* Select2 multi */
+::ng-deep .select2-container--default .select2-selection--multiple {
+    background: #fff !important;
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 9px !important;
+    min-height: 40px !important;
+    padding: 4px 8px !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04) !important;
+}
+::ng-deep .select2-container--default .select2-selection--multiple .select2-selection__choice {
+    background: #dcfce7 !important;
+    border: 1px solid #86efac !important;
+    border-radius: 6px !important;
+    color: #166534 !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    padding: 2px 8px !important;
+}
+::ng-deep .select2-container--default.select2-container--open .select2-selection--multiple {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3.5px rgba(22,163,74,0.14) !important;
+}
+
+/* Select2 dropdown panel */
+::ng-deep .select2-dropdown {
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.12) !important;
+    padding: 6px !important;
+    overflow: hidden;
+    z-index: 9999 !important;
+}
+::ng-deep .select2-container--default .select2-search--dropdown .select2-search__field {
+    border: 1.5px solid #d1d9e0 !important;
+    border-radius: 7px !important;
+    padding: 7px 12px !important;
+    font-size: 0.82rem !important;
+    outline: none !important;
+    transition: border-color 0.15s, box-shadow 0.15s !important;
+}
+::ng-deep .select2-container--default .select2-search--dropdown .select2-search__field:focus {
+    border-color: #16a34a !important;
+    box-shadow: 0 0 0 3px rgba(22,163,74,0.12) !important;
+}
+::ng-deep .select2-container--default .select2-results__option {
+    font-size: 0.855rem !important;
+    color: #1e293b !important;
+    padding: 8px 12px !important;
+    border-radius: 6px !important;
+    transition: background 0.12s !important;
+}
+::ng-deep .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    background-color: #f0fdf4 !important;
+    color: #166534 !important;
+}
+::ng-deep .select2-container--default .select2-results__option[aria-selected=true] {
+    background-color: #dcfce7 !important;
+    color: #166534 !important;
+    font-weight: 600 !important;
+}
+
+/* =========================================================
+   Detailed report writer modern layout
+   ========================================================= */
+
+/* Top line: context bar (back + job/address) + stepper share one sticky row */
+.drw-topline {
+    flex-shrink: 0;   /* never pushed into the form's scroll zone */
+    z-index: 20;
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 2px;
+}
+
+/* Neutralize the stale green underline bar from the old customTab design,
+   which floated below the active pill into the gap under the stepper. */
+.drw-stepper .nav-link.active::after,
+.drw-stepper .nav-link:hover::after {
+    display: none !important;
+}
+
+/* Context bar: back button + current job / property address */
+.drw-context-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #ffffff 0%, #f3faf5 100%);
+    border: 1px solid #dcede2;
+    border-left: 4px solid #27b24d;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+}
+
+.drw-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid #cbe6d4;
+    border-radius: 8px;
+    background: #fff;
+    color: #1f9740;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    flex-shrink: 0;
+}
+
+.drw-back-btn i {
+    font-size: 0.78rem;
+}
+
+.drw-back-btn:hover {
+    background: #27b24d;
+    border-color: #27b24d;
+    color: #fff;
+}
+
+.drw-context-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.drw-context-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    min-width: 0;
+}
+
+.drw-context-label {
+    font-size: 0.58rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #94a3b8;
+    line-height: 1.1;
+    flex-shrink: 0;
+}
+
+.drw-context-value {
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+}
+
+.drw-context-divider {
+    width: 1px;
+    align-self: stretch;
+    min-height: 20px;
+    background: #d9e6dd;
+    flex-shrink: 0;
+}
+
+@media (max-width: 1200px) {
+    .drw-context-bar {
+        flex: 1 1 100%;
+    }
+
+    .drw-context-value {
+        max-width: none;
+    }
+}
+
+@media (max-width: 700px) {
+    .drw-context-value {
+        max-width: 220px;
+    }
+
+    .drw-context-divider {
+        display: none;
+    }
+}
+
+.drw-stepper {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    flex: 1 1 360px;
+    width: auto !important;
+    height: auto !important;
+    z-index: 20 !important;
+    gap: 8px;
+    padding: 6px 8px;
+    margin: 0 !important;
+    background: rgba(248, 250, 252, 0.96) !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+    backdrop-filter: blur(8px);
+}
+
+.drw-stepper .nav-item {
+    flex: 1 1 0;
+}
+
+.drw-stepper .nav-link {
+    min-height: 40px;
+    border-radius: 8px !important;
+    border: 1px solid transparent;
+    background: #fff;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 0.84rem;
+    font-weight: 650;
+    box-shadow: none;
+}
+
+.drw-stepper .nav-link:hover {
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.drw-stepper .nav-link.active {
+    background: linear-gradient(135deg, #334155 0%, #1e293b 100%) !important;
+    border-color: #1e293b;
+    color: #fff !important;
+}
+
+.drw-stepper .step-index {
+    width: 22px;
+    height: 22px;
+    border-radius: 999px;
+    background: #e2e8f0;
+    color: #334155;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.74rem;
+    font-weight: 800;
+    flex: 0 0 22px;
+}
+
+.drw-stepper .nav-link.active .step-index {
+    background: #27b24d;
+    color: #fff;
+}
+
+/* Breakdown of 250px:
+   66px  mainTop padding-top (body .mainTop, style.css)
+   56px  .drw-topline  (context-bar + stepper, 1 row)
+    2px  topline margin-bottom
+   18px  footer margin-top
+   72px  footer height (padding + buttons)
+   36px  safety buffer (topline wrap on narrow screens)
+   ──────
+   250px */
+#nav-tabContent {
+    background: #f6f8fb !important;
+    padding: 0 12px 0 !important;
+    margin-top: 0 !important;
+    height: calc(100vh - 250px);
+    overflow-y: auto;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #c1cdd9 #f6f8fb;
+}
+
+#nav-tabContent::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+#nav-tabContent::-webkit-scrollbar-track {
+    background: #f6f8fb;
+}
+
+#nav-tabContent::-webkit-scrollbar-thumb {
+    background: #c1cdd9;
+    border-radius: 6px;
+}
+
+#nav-tabContent::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+#nav-tabContent .tab-pane {
+    padding: 0 0 20px;
+}
+
+#nav-tabContent .row {
+    --bs-gutter-x: 1rem;
+}
+
+#nav-tabContent .custom-box-shadow {
+    background: #fff !important;
+    border: 1px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06) !important;
+    padding: 14px !important;
+    margin: 0 0 10px !important;
+}
+
+#nav-tabContent .col-6.custom-box-shadow {
+    width: calc(50% - 8px);
+}
+
+#nav-tabContent h6.border-bottom {
+    border-bottom: 1px solid #e2e8f0 !important;
+    color: #0f172a;
+    font-size: 0.95rem;
+    font-weight: 750;
+    padding-bottom: 8px !important;
+    margin-bottom: 10px !important;
+}
+
+#nav-tabContent h6.border-bottom b {
+    font-weight: 750;
+}
+
+#nav-tabContent .form-label {
+    color: #475569;
+    font-size: 0.76rem;
+    font-weight: 650;
+    margin-bottom: 5px;
+}
+
+#nav-tabContent .form-control,
+#nav-tabContent .form-select,
+#nav-tabContent .readonly-box,
+#nav-tabContent .input-group.border {
+    min-height: 36px;
+    border: 1px solid #cfd8e3 !important;
+    border-radius: 8px !important;
+    background-color: #fff !important;
+    color: #111827;
+    font-size: 0.84rem;
+    box-shadow: none !important;
+}
+
+#nav-tabContent .form-control,
+#nav-tabContent .form-select,
+#nav-tabContent .readonly-box {
+    padding: 7px 10px;
+}
+
+#nav-tabContent .input-group .form-control {
+    border: 0 !important;
+    min-height: 34px;
+}
+
+#nav-tabContent .form-control:focus,
+#nav-tabContent .form-select:focus {
+    border-color: #27b24d !important;
+    box-shadow: 0 0 0 3px rgba(39, 178, 77, 0.14) !important;
+}
+
+#nav-tabContent .mb-4,
+#nav-tabContent .mb-5 {
+    margin-bottom: 9px !important;
+}
+
+#nav-tabContent .mb-1 {
+    margin-bottom: 8px !important;
+}
+
+#nav-tabContent .customFile {
+    min-height: 150px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    padding: 12px;
+    position: relative;
+}
+
+#nav-tabContent .customFile img {
+    max-width: 34px;
+    opacity: 0.86;
+}
+
+#nav-tabContent .btn-primary {
+    border: 0;
+    border-radius: 8px;
+    background: #27b24d;
+    box-shadow: 0 8px 18px rgba(39, 178, 77, 0.2);
+    font-weight: 650;
+}
+
+#nav-tabContent .btn-primary:hover {
+    background: #1f9740;
+}
+
+#nav-tabContent .btn-AddDate {
+    border-radius: 8px;
+    border: 1px solid #cfd8e3;
+    background: #fff;
+    color: #1f9740;
+    font-weight: 650;
+}
+
+.goto {
+    display: none !important;
+}
+
+.drw-footer-actions {
+    flex-shrink: 0;   /* always visible below the scroll area — not inside the form */
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 18px 0 0;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #dbe3ee;
+    border-radius: 10px;
+    box-shadow: 0 -10px 30px rgba(15, 23, 42, 0.1);
+}
+
+.drw-progress-area {
+    flex: 1;
+    min-width: 280px;
+}
+
+.drw-progress-copy {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-bottom: 8px;
+}
+
+.drw-progress-copy strong {
+    color: #0f172a;
+    font-size: 1rem;
+}
+
+.drw-progress-label {
+    color: #334155;
+    font-weight: 700;
+}
+
+.drw-progress-track {
+    height: 8px;
+    width: min(420px, 100%);
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.drw-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #27b24d 0%, #1f9740 100%);
+    border-radius: inherit;
+    transition: width 0.2s ease;
+}
+
+.drw-footer-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.drw-unsaved-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #fef3c7;
+    color: #92400e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.drw-unsaved-indicator i {
+    font-size: 0.5rem;
+    color: #f59e0b;
+}
+
+/* Success Toast */
+.drw-toast {
+    position: fixed;
+    top: 70px;
+    right: 24px;
+    z-index: 1090;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 280px;
+    max-width: 380px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    background: #fff;
+    border: 1px solid #d1fae5;
+    border-left: 4px solid #10b981;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+    opacity: 0;
+    transform: translateY(-16px);
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+.drw-toast-show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.drw-toast-icon {
+    color: #10b981;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.drw-toast-message {
+    flex: 1;
+    color: #064e3b;
+    font-weight: 700;
+    font-size: 0.92rem;
+}
+
+.drw-toast-close {
+    border: none;
+    background: transparent;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 2px;
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.drw-toast-close:hover {
+    color: #475569;
+}
+
+/* Toast — success (default green) */
+.drw-toast-success {
+    border-color: #d1fae5;
+    border-left-color: #10b981;
+}
+.drw-toast-success .drw-toast-icon { color: #10b981; }
+.drw-toast-success .drw-toast-message { color: #064e3b; }
+
+/* Toast — error (red) */
+.drw-toast-error {
+    border-color: #fee2e2;
+    border-left-color: #dc2626;
+    background: #fff;
+}
+.drw-toast-error .drw-toast-icon { color: #dc2626; }
+.drw-toast-error .drw-toast-message { color: #7f1d1d; }
+
+/* Toast — warning (amber) */
+.drw-toast-warning {
+    border-color: #fef3c7;
+    border-left-color: #d97706;
+    background: #fff;
+}
+.drw-toast-warning .drw-toast-icon { color: #d97706; }
+.drw-toast-warning .drw-toast-message { color: #78350f; }
+
+.drw-btn-secondary,
+.drw-btn-primary {
+    min-width: 96px;
+    height: 38px;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.drw-btn-secondary {
+    color: #334155;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+}
+
+.drw-btn-secondary:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #94a3b8;
+}
+
+.drw-btn-secondary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.drw-btn-primary {
+    color: #fff;
+    background: #27b24d;
+    border: 1px solid #1f9740;
+    box-shadow: 0 8px 18px rgba(39, 178, 77, 0.22);
+}
+
+.drw-btn-primary:hover:not(:disabled) {
+    background: #1f9740;
+    border-color: #1f9740;
+}
+
+.drw-btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+@media (max-width: 1100px) {
+    .drw-stepper {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .drw-stepper .nav-item {
+        min-width: 190px;
+    }
+
+    #nav-tabContent .col-6.custom-box-shadow {
+        width: 100%;
+    }
+
+    .drw-footer-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .drw-footer-buttons {
+        justify-content: flex-end;
+    }
+}
+
+/* First step: full-width horizontal sections with aligned field grids */
+#nav-appraisel {
+    margin-left: 0 !important;
+}
+
+#nav-appraisel > .row,
+#nav-property > .row {
+    gap: 14px;
+}
+
+#nav-appraisel > .row > .custom-box-shadow,
+#nav-property > .row > .custom-box-shadow {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+#nav-appraisel .custom-box-shadow > .col-lg-12,
+#nav-appraisel .custom-box-shadow > .col-md-12,
+#nav-appraisel .custom-box-shadow > .col-12,
+#nav-property .custom-box-shadow > .col-lg-12,
+#nav-property .custom-box-shadow > .col-md-12,
+#nav-property .custom-box-shadow > .col-12 {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#nav-appraisel .custom-box-shadow .row,
+#nav-property .custom-box-shadow .row {
+    align-items: flex-start;
+    row-gap: 12px;
+}
+
+#nav-appraisel .custom-box-shadow .mb-1,
+#nav-appraisel .custom-box-shadow .mb-2,
+#nav-appraisel .custom-box-shadow .mb-4,
+#nav-appraisel .custom-box-shadow .mb-5,
+#nav-property .custom-box-shadow .mb-1,
+#nav-property .custom-box-shadow .mb-2,
+#nav-property .custom-box-shadow .mb-4,
+#nav-property .custom-box-shadow .mb-5 {
+    margin-bottom: 0 !important;
+}
+
+#nav-appraisel .custom-box-shadow .form-label,
+#nav-property .custom-box-shadow .form-label {
+    min-height: 18px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+}
+
+/* Step 2 columns are narrower and some labels are long, so let them wrap
+   instead of clipping. Reserve two lines so inputs stay roughly aligned. */
+#nav-property .custom-box-shadow .form-label {
+    min-height: 36px;
+    align-items: flex-end;
+    white-space: normal;
+    line-height: 1.2;
+}
+
+#nav-appraisel .custom-box-shadow .form-control,
+#nav-appraisel .custom-box-shadow .form-select,
+#nav-appraisel .custom-box-shadow .input-group.border,
+#nav-appraisel .custom-box-shadow .readonly-box,
+#nav-appraisel .custom-box-shadow .select2-container .select2-selection--single,
+#nav-property .custom-box-shadow .form-control,
+#nav-property .custom-box-shadow .form-select,
+#nav-property .custom-box-shadow .input-group.border,
+#nav-property .custom-box-shadow .readonly-box,
+#nav-property .custom-box-shadow .select2-container .select2-selection--single {
+    height: 38px !important;
+    min-height: 38px !important;
+}
+
+#nav-appraisel .custom-box-shadow .input-group-text,
+#nav-property .custom-box-shadow .input-group-text {
+    height: 38px !important;
+    border-color: #cfd8e3 !important;
+    border-radius: 8px 0 0 8px !important;
+}
+
+#nav-appraisel mat-form-field.small-input .mat-mdc-text-field-wrapper,
+#nav-property mat-form-field.small-input .mat-mdc-text-field-wrapper {
+    height: 38px !important;
+    min-height: 38px !important;
+}
+
+#nav-appraisel mat-form-field.small-input .mat-mdc-form-field-infix,
+#nav-property mat-form-field.small-input .mat-mdc-form-field-infix {
+    min-height: 38px !important;
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+#nav-appraisel .custom-box-shadow [align="right"],
+#nav-property .custom-box-shadow [align="right"] {
+    text-align: left !important;
+}
+
+#nav-appraisel .custom-box-shadow .mt-4,
+#nav-property .custom-box-shadow .mt-4 {
+    margin-top: 22px !important;
+}
+
+#nav-appraisel .custom-box-shadow .invalid-feedback,
+#nav-property .custom-box-shadow .invalid-feedback {
+    margin-top: 4px;
+    font-size: 0.72rem;
+}
+
+.drw-stepper .nav-link span:last-child {
+    white-space: nowrap;
+}
+
+#nav-documents-tab {
+    min-width: 190px;
+}
+
+.drw-report-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    padding-top: 6px;
+    align-items: stretch;
+}
+
+.drw-report-grid > .clearfix {
+    display: none !important;
+}
+
+.drw-report-box {
+    display: grid !important;
+    width: 100%;
+    position: relative;
+    padding: 44px 14px 14px;
+    border: 1px solid #dbe3ee;
+    border-top: 4px solid #27b24d;
+    border-left: 1px solid #dbe3ee;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: none;
+    grid-template-columns: 1fr !important;
+    row-gap: 14px;
+    align-items: start;
+    align-content: start;
+}
+
+.drw-report-box::before {
+    position: absolute;
+    top: 13px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.drw-report-box-identity::before {
+    content: "Core Dates";
+}
+
+.drw-report-box-money::before {
+    content: "Financial";
+}
+
+.drw-report-box-format::before {
+    content: "Report Setup";
+}
+
+.drw-report-box-effective::before {
+    content: "Effective Dates";
+}
+
+.drw-report-box-identity {
+    grid-template-columns: 1fr !important;
+}
+
+.drw-report-box-money {
+    grid-template-columns: 1fr !important;
+}
+
+.drw-report-box-format {
+    grid-template-columns: 1fr !important;
+    padding-top: 54px;
+}
+
+.drw-report-box-effective {
+    grid-template-columns: 1fr !important;
+}
+
+.drw-report-box > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.drw-report-box .mb-4 {
+    margin-bottom: 0 !important;
+}
+
+.drw-report-box .input-group {
+    min-width: 0;
+}
+
+.drw-report-box .input-group .form-control {
+    min-width: 0;
+}
+
+.drw-report-box .select2,
+.drw-report-box .select2-container,
+.drw-report-box .select2-container .select2-selection--single {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.drw-report-box .select2-container .select2-selection__rendered {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.drw-report-box-money .input-group {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    height: 38px;
+    border: 1px solid #cfd8e3;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+
+.drw-report-box-money .input-group-text {
+    height: 38px !important;
+    min-width: 38px;
+    justify-content: center;
+    border: 0 !important;
+    border-right: 1px solid #e2e8f0 !important;
+    border-radius: 0 !important;
+    background: #f8fafc !important;
+    color: #334155;
+    font-weight: 700;
+}
+
+.drw-report-box-money .form-control {
+    height: 36px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+.drw-date-field {
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    height: 38px !important;
+    border-color: #cfd8e3 !important;
+    border-radius: 8px !important;
+    overflow: hidden;
+    background: #fff;
+}
+
+.drw-date-field .form-control {
+    height: 36px !important;
+    min-height: 36px !important;
+}
+
+.drw-date-field mat-datepicker-toggle {
+    flex: 0 0 36px;
+}
+
+.drw-date-clear {
+    flex: 0 0 34px;
+    width: 34px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-left: 1px solid #e2e8f0;
+    background: transparent;
+    color: #64748b;
+    font-size: 0.78rem;
+}
+
+.drw-date-clear:hover {
+    color: #0f172a;
+    background: #e8f7ee;
+}
+
+.drw-effective-add-icon {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid #cfd8e3;
+    border-radius: 8px;
+    background: #fff;
+    color: #27b24d;
+    font-size: 0.78rem;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.06);
+}
+
+.drw-effective-add-icon:hover {
+    border-color: #27b24d;
+    background: #eafaf0;
+    color: #1f9740;
+}
+
+#RI,
+.drw-section-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    margin: -2px 0 12px !important;
+    padding: 8px 16px 8px 20px !important;
+    border: 1px solid #e2e8f0 !important;
+    border-left: 0 !important;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f8 100%);
+    color: #0f172a;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    overflow: visible;
+}
+
+#RI::before,
+.drw-section-banner::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 50%, #1d4ed8 100%);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+}
+
+.drw-section-banner-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.drw-section-banner-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #fff;
+    font-size: 0.92rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.26);
+    flex-shrink: 0;
+}
+
+.drw-section-banner-icon i {
+    line-height: 1;
+}
+
+#RI b,
+.drw-section-banner b {
+    font-size: 1rem;
+    font-weight: 750;
+    letter-spacing: 0.015em;
+    color: #0b1f44;
+}
+
+.drw-section-banner-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.drw-banner-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 18px;
+    font-size: 0.86rem;
+    font-weight: 650;
+    line-height: 1.2;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.drw-banner-btn i {
+    font-size: 0.82rem;
+}
+
+/* Word embed info banner */
+.drw-word-embed-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 16px;
+    margin-bottom: 8px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 3px solid #0078d4;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e40af;
+}
+
+.drw-word-embed-info i {
+    flex-shrink: 0;
+    margin-top: 2px;
+    color: #0078d4;
+}
+
+.drw-banner-btn-sharepoint {
+    background: linear-gradient(135deg, #0078d4 0%, #005a9e 100%);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(0, 120, 212, 0.28);
+}
+
+.drw-banner-btn-sharepoint:hover {
+    background: linear-gradient(135deg, #005a9e 0%, #004880 100%);
+    box-shadow: 0 6px 14px rgba(0, 120, 212, 0.36);
+    color: #fff;
+}
+
+.drw-banner-btn-sync {
+    background: #fff;
+    color: #0078d4;
+    border: 1.5px solid #93c5fd;
+    box-shadow: none;
+}
+
+.drw-banner-btn-sync:hover:not(:disabled) {
+    background: #eff6ff;
+    border-color: #0078d4;
+}
+
+.drw-banner-btn-sync:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* SharePoint status bar */
+.drw-sp-status-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 13px;
+    color: #1e40af;
+    line-height: 1.5;
+}
+
+.drw-sp-status-dot {
+    flex-shrink: 0;
+    width: 9px;
+    height: 9px;
+    margin-top: 4px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+    animation: drwPulse 2s infinite;
+}
+
+@keyframes drwPulse {
+    0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25); }
+    50%       { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.10); }
+}
+
+.drw-sp-status-text { flex: 1; }
+
+.drw-banner-btn-save {
+    background: linear-gradient(135deg, #27b24d 0%, #1f9740 100%);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(31, 151, 64, 0.26);
+}
+
+.drw-banner-btn-save:hover {
+    background: linear-gradient(135deg, #1f9740 0%, #18803a 100%);
+    box-shadow: 0 6px 14px rgba(31, 151, 64, 0.32);
+}
+
+.drw-banner-btn-download {
+    background: #fff;
+    color: #1d4ed8;
+    border-color: #93b4f5;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.14);
+}
+
+.drw-banner-btn-download:hover {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    color: #fff;
+    border-color: #2563eb;
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+}
+
+/* ------------------------------------------------------------------ */
+/* Appraisal-themed loading overlay                                    */
+/* ------------------------------------------------------------------ */
+#DRRPreLoaderOverlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.drw-loader-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 30px 40px;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 24px 60px rgba(15, 23, 42, 0.28);
+    border: 1px solid #e2e8f0;
+    pointer-events: auto;
+}
+
+.drw-loader-ring {
+    position: relative;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drw-loader-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 5px solid #e6efe9;
+    border-top-color: #27b24d;
+    border-right-color: #2563eb;
+    animation: drw-loader-spin 0.9s linear infinite;
+}
+
+.drw-loader-core-icon {
+    font-size: 1.9rem;
+    color: #1f9740;
+    animation: drw-loader-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes drw-loader-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes drw-loader-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.12);
+        opacity: 0.78;
+    }
+}
+
+.drw-loader-icons {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.drw-loader-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f8 100%);
+    border: 1px solid #e2e8f0;
+    color: #2563eb;
+    font-size: 0.95rem;
+    animation: drw-loader-bounce 1.4s ease-in-out infinite;
+}
+
+.drw-loader-chip:nth-child(1) { animation-delay: 0s; color: #1f9740; }
+.drw-loader-chip:nth-child(2) { animation-delay: 0.12s; color: #2563eb; }
+.drw-loader-chip:nth-child(3) { animation-delay: 0.24s; color: #1f9740; }
+.drw-loader-chip:nth-child(4) { animation-delay: 0.36s; color: #2563eb; }
+.drw-loader-chip:nth-child(5) { animation-delay: 0.48s; color: #b91c1c; }
+
+@keyframes drw-loader-bounce {
+    0%, 100% {
+        transform: translateY(0);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    40% {
+        transform: translateY(-8px);
+        box-shadow: 0 10px 16px rgba(15, 23, 42, 0.12);
+    }
+}
+
+.drw-loader-text {
+    font-size: 1rem;
+    font-weight: 750;
+    color: #0f172a;
+    letter-spacing: 0.01em;
+}
+
+.drw-loader-sub {
+    font-size: 0.8rem;
+    color: #64748b;
+    margin-top: -6px;
+}
+
+.drw-proposal-search {
+    display: grid;
+    grid-template-columns: auto minmax(150px, 210px) auto auto minmax(150px, 210px);
+    gap: 8px;
+    align-items: center;
+    margin-left: 18px;
+}
+
+.drw-proposal-search .form-label {
+    min-height: auto !important;
+    margin: 0 !important;
+    color: #475569;
+    font-size: 0.72rem;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.drw-proposal-search .form-control,
+.drw-proposal-search .form-select,
+.drw-proposal-search .select2-container .select2-selection--single {
+    height: 34px !important;
+    min-height: 34px !important;
+    background: #fff;
+}
+
+/* select2 builds the Proposal ID dropdown at runtime and sets an inline width
+   that ignores its grid column. ::ng-deep + width:100% makes the container fill
+   the column and line up (and match height) with the New Proposal Id textbox. */
+::ng-deep .drw-proposal-search .select2-container {
+    display: block !important;
+    width: 100% !important;
+    height: 34px !important;
+    min-height: 34px !important;
+}
+
+::ng-deep .drw-proposal-search .select2-container .select2-selection--single {
+    height: 34px !important;
+    min-height: 34px !important;
+    box-sizing: border-box !important;
+}
+
+.drw-proposal-or {
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+.drw-client-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    align-items: stretch !important;
+}
+
+.drw-client-box {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 12px;
+    min-width: 0;
+    padding: 44px 14px 14px;
+    border: 1px solid #dbe3ee;
+    border-top: 4px solid #27b24d;
+    border-radius: 8px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.drw-client-box::before {
+    position: absolute;
+    top: 13px;
+    left: 14px;
+    right: 14px;
+    color: #0f172a;
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.04em;
+    line-height: 1.25;
+    text-transform: uppercase;
+}
+
+.drw-client-box-contact1::before {
+    content: "Contact 1";
+}
+
+.drw-client-box-contact2::before {
+    content: "Contact 2";
+}
+
+.drw-client-box-company::before {
+    content: "Company";
+}
+
+.drw-client-box-poc::before {
+    content: "Point of Contact";
+}
+
+.drw-prop-box-identity::before {
+    content: "Identification";
+}
+
+.drw-prop-box-descriptions::before {
+    content: "Descriptions";
+}
+
+.drw-prop-box-address::before {
+    content: "Address";
+}
+
+.drw-prop-box-dimensions::before {
+    content: "Dimensions";
+}
+
+.drw-client-box > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.drw-client-box .form-label {
+    min-height: auto !important;
+    margin: 0 0 6px !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+}
+
+.drw-client-box .mb-2,
+.drw-client-box .mb-1 {
+    margin-bottom: 0 !important;
+}
+
+.drw-client-box .form-control,
+.drw-client-box .form-select,
+.drw-client-box .readonly-box,
+.drw-client-box .select2-container .select2-selection--single {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* Force select2 widgets to behave as block-level controls inside the client
+   boxes so their height is reserved in the grid cell and the next field's
+   label can't overlap them. select2 builds this DOM at runtime via jQuery, so
+   ::ng-deep is required to pierce Angular's view encapsulation. */
+::ng-deep .drw-client-box .select2-container {
+    display: block !important;
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+}
+
+::ng-deep .drw-client-box .select2-container .select2-selection--single {
+    height: 38px !important;
+    min-height: 38px !important;
+    box-sizing: border-box !important;
+}
+
+.drw-client-box-poc .select2-container .select2-selection__rendered {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Appraiser Information columns: reuse the client-box card styling but drop the
+   reserved title space since these columns have no header label. */
+.drw-appraiser-col {
+    padding-top: 14px !important;
+}
+
+.drw-appraiser-or {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* Two fields side by side inside a single drw-client-box column
+   (e.g. Land Area Sqft + Acres). */
+.drw-field-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+/* Horizontal section rows (Flood Information, Ownership History): four
+   equal-width fields in a single row, collapsing on smaller screens. */
+.drw-flat-row {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    width: 100%;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    align-items: start;
+}
+
+.drw-flat-row > [class*="col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.drw-flat-row .form-control,
+.drw-flat-row .form-select {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* select2 builds its DOM at runtime via jQuery, outside Angular's view
+   encapsulation, so ::ng-deep is required to reserve its height in the cell. */
+::ng-deep .drw-flat-row .select2-container {
+    display: block !important;
+    width: 100% !important;
+    height: 38px !important;
+    min-height: 38px !important;
+}
+
+::ng-deep .drw-flat-row .select2-container .select2-selection--single {
+    height: 38px !important;
+    min-height: 38px !important;
+    box-sizing: border-box !important;
+}
+
+.drw-client-box-company {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.drw-client-box-company::before {
+    grid-column: 1 / -1;
+}
+
+.drw-client-box-company > [class*="col-"]:nth-child(1),
+.drw-client-box-company > [class*="col-"]:nth-child(2),
+.drw-client-box-company > [class*="col-"]:nth-child(3) {
+    grid-column: 1 / -1;
+}
+
+.drw-client-box-company > [class*="col-"]:nth-child(4),
+.drw-client-box-company > [class*="col-"]:nth-child(5) {
+    grid-column: auto;
+}
+
+.drw-client-box .select2,
+.drw-client-box .select2-container,
+.drw-client-box .select2-container .select2-selection--single {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.drw-client-box mat-form-field.small-input {
+    width: 100% !important;
+}
+
+.drw-client-box mat-form-field.small-input .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+}
+
+@media (max-width: 1200px) {
+    .drw-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .drw-client-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .drw-flat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .drw-section-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .drw-proposal-search {
+        width: 100%;
+        margin-left: 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .drw-report-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .drw-client-grid,
+    .drw-flat-row,
+    .drw-proposal-search {
+        grid-template-columns: 1fr;
+    }
+
+    .drw-report-box {
+        padding: 42px 12px 12px;
+    }
+
+    .drw-client-box {
+        padding: 42px 12px 12px;
+    }
+}
+
+/* ===== Step 3: Documents & Photos ===== */
+#nav-documents > .row.custom-box-shadow {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 0 16px;
+    padding: 16px 18px 18px;
+}
+
+/* Even spacing between the upload tiles as they wrap. */
+#nav-documents .row {
+    row-gap: 14px;
+}
+
+/* Uniform dashed upload tiles. */
+#nav-documents .customFile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 158px;
+    height: 100%;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+#nav-documents .customFile:hover {
+    border-color: #93b4f5;
+    background: #f2f7ff;
+}
+
+/* Card title: consistent height, centered, no overflow from inline widths. */
+#nav-documents .customFile > .form-label,
+#nav-documents .customFile > label.form-label {
+    width: 100% !important;
+    min-height: 34px;
+    margin-bottom: 8px;
+    text-align: center;
+    font-weight: 650;
+    font-size: 0.8rem;
+    color: #334155;
+    white-space: normal;
+    line-height: 1.2;
+}
+
+#nav-documents .customFile label.d-inline-block {
+    width: 100%;
+    margin-bottom: 0;
+}
+
+/* "+ Add" buttons render as a dashed add-tile matching the card height. */
+#nav-documents .btn-AddDate {
+    width: 100%;
+    min-height: 158px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #fff;
+    color: #2563eb;
+    font-weight: 650;
+}
+
+#nav-documents .btn-AddDate:hover {
+    border-color: #93b4f5;
+    background: #f2f7ff;
+}
+
+/* Description field under each "Other Photo" tile. */
+#nav-documents .customFile input[type="text"].form-control {
+    display: block !important;
+    position: relative !important;
+    width: 100%;
+    margin-top: 8px;
+    height: 32px;
+}
+
+/* ===== Step 4: Excel Utility =====
+   Each section is a white card (.custom-box-shadow), stacked vertically:
+   Internal Information  ->  Upload Excel Utility  ->  Excel Export        */
+#nav-excel > .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* full-width banner inside the Internal Information card */
+#nav-excel .drw-excel-banner-cell {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 6px;
+}
+
+/* All 7 Internal Information fields on a single line (wide screens). */
+.drw-excel-info-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px 12px;
+    align-items: start;  /* top-align so short labels don't drop the field below tall ones */
+}
+
+.drw-excel-info-col {
+    min-width: 0;
+}
+
+@media (max-width: 1500px) {
+    .drw-excel-info-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 992px) {
+    .drw-excel-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .drw-excel-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* "Other Details" sub-heading inside the Internal Information card */
+#nav-excel .drw-excel-other-heading {
+    margin-top: 6px;
+}
+
+#nav-excel .form-label {
+    min-height: 0;
+    margin: 0 0 4px !important;
+    color: #334155;
+    font-size: 0.74rem;
+    font-weight: 750;
+    line-height: 1.18;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+}
+
+#nav-excel .mb-4,
+#nav-excel .mb-5 {
+    margin-bottom: 0 !important;
+}
+
+#nav-excel .form-control,
+#nav-excel .form-select,
+#nav-excel .select2-container .select2-selection--single {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 38px !important;
+    min-height: 38px !important;
+}
+
+::ng-deep #nav-excel .select2-container {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+/* ---- Upload Excel Utility card ---- */
+.drw-excel-upload-section .drw-section-banner {
+    margin-bottom: 14px !important;
+}
+
+.drw-excel-upload-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.drw-excel-upload-actions .drw-doc-upload-btn {
+    min-height: 36px;
+    padding: 8px 12px !important;
+    white-space: nowrap;
+}
+
+.drw-excel-upload-scaffold {
+    position: absolute !important;
+    left: -99999px !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+/* Wider 9-column excel grid: allow horizontal scroll & keep cells compact. */
+.drw-excel-table-wrap {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 320px;
+    scrollbar-width: thin;
+    scrollbar-color: #c1cdd9 transparent;
+}
+
+.drw-excel-table-wrap::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.drw-excel-table-wrap::-webkit-scrollbar-track {
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+.drw-excel-table-wrap::-webkit-scrollbar-thumb {
+    background: #c1cdd9;
+    border-radius: 6px;
+}
+
+.drw-excel-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.drw-excel-table {
+    min-width: 920px;
+}
+
+.drw-excel-table th,
+.drw-excel-table td {
+    white-space: nowrap;
+}
+
+.drw-excel-table .drw-doc-name span {
+    white-space: normal;
+}
+
+/* ---- Excel Export card (4 checkboxes + export button) ---- */
+/* ----- Step 4: Excel file selection column ----- */
+.drw-excel-select-col {
+    width: 44px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.drw-excel-check {
+    width: 16px;
+    height: 16px;
+    accent-color: #1f9740;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+.drw-excel-table tbody tr.drw-excel-row-selected {
+    background: #f0fbf4;
+}
+
+/* ----- Step 4: inline Excel export options (shown below the grid) ----- */
+.drw-excel-export-inline {
+    margin-top: 14px;
+    padding: 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #f8fafc 0%, #eef2f8 100%);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Segmented switch: 4 mutually exclusive options */
+.drw-excel-switch {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 4px;
+    background: #e8eef5;
+    border: 1px solid #dbe3ec;
+    border-radius: 12px;
+    width: fit-content;
+    max-width: 100%;
+}
+
+.drw-excel-switch-opt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 150px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.drw-excel-switch-opt:hover {
+    background: rgba(255, 255, 255, 0.6);
+    color: #1e293b;
+}
+
+.drw-excel-switch-opt.active {
+    background: #ffffff;
+    border-color: #cfe6d7;
+    color: #14361f;
+    box-shadow: 0 4px 12px rgba(31, 151, 64, 0.16);
+}
+
+.drw-excel-switch-title {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+.drw-excel-switch-opt.active .drw-excel-switch-title {
+    color: #1f9740;
+}
+
+.drw-excel-switch-hint {
+    font-size: 0.68rem;
+    color: #94a3b8;
+    line-height: 1.1;
+}
+
+.drw-excel-download-btn {
+    margin-left: auto;
+    min-height: 40px;
+    padding: 8px 22px;
+}
+
+@media (max-width: 900px) {
+    .drw-excel-upload-section .drw-section-banner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .drw-excel-upload-actions {
+        justify-content: flex-start;
+    }
+
+    .drw-excel-switch {
+        width: 100%;
+    }
+
+    .drw-excel-switch-opt {
+        flex: 1 1 45%;
+        min-width: 0;
+    }
+
+    .drw-excel-download-btn {
+        width: 100%;
+        align-self: stretch;
+        justify-content: center;
+    }
+}
+
+/* ===== Step 3: Documents — banner upload button, type picker & table ===== */
+
+/* Allow the type-picker dropdown to escape the banner's clipping. */
+#UD,
+#UP,
+#EXUP {
+    overflow: visible;
+    z-index: 5;
+}
+
+.drw-doc-upload-action {
+    position: relative;
+    display: inline-flex;
+    flex-shrink: 0;
+}
+
+.drw-doc-upload-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #27b24d 0%, #1f9740 100%);
+    color: #fff !important;
+    font-size: 0.82rem;
+    font-weight: 650;
+    letter-spacing: 0.01em;
+    box-shadow: 0 4px 12px rgba(39, 178, 77, 0.28);
+    transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+.drw-doc-upload-btn:hover {
+    filter: brightness(1.06);
+}
+
+.drw-doc-upload-btn:active {
+    transform: translateY(1px);
+}
+
+.drw-doc-type-menu {
+    position: fixed;
+    z-index: 9999;
+    width: 268px;
+    padding: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+    animation: drwDocMenuIn 0.12s ease-out;
+}
+
+@keyframes drwDocMenuIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.drw-doc-type-menu-header {
+    padding: 6px 10px 8px;
+    font-size: 0.68rem;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #94a3b8;
+}
+
+.drw-doc-type-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #1e293b;
+    font-size: 0.83rem;
+    font-weight: 550;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.drw-doc-type-item i {
+    width: 18px;
+    color: #2563eb;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.drw-doc-type-item:hover {
+    background: #eef4ff;
+    color: #1d4ed8;
+}
+
+/* Uploaded documents table. */
+.drw-doc-table-wrap {
+    width: 100%;
+    border: 1px solid #e6edf7;
+    border-radius: 10px;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 320px;
+    scrollbar-width: thin;
+    scrollbar-color: #c1cdd9 transparent;
+}
+
+.drw-doc-table-wrap::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.drw-doc-table-wrap::-webkit-scrollbar-track {
+    background: #f8fafc;
+    border-radius: 6px;
+}
+
+.drw-doc-table-wrap::-webkit-scrollbar-thumb {
+    background: #c1cdd9;
+    border-radius: 6px;
+}
+
+.drw-doc-table-wrap::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+.drw-doc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+}
+
+.drw-doc-table thead th {
+    padding: 11px 16px;
+    background: #f1f5f9;
+    color: #475569;
+    font-weight: 700;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.drw-doc-table tbody td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #eef2f7;
+    color: #334155;
+    vertical-align: middle;
+}
+
+.drw-doc-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.drw-doc-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+.drw-doc-name {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    color: #0f172a;
+    max-width: 360px;
+}
+
+.drw-doc-name i {
+    color: #2563eb;
+    flex-shrink: 0;
+}
+
+.drw-doc-thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    flex-shrink: 0;
+    cursor: pointer;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.drw-doc-thumb:hover {
+    border-color: #93b4f5;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.drw-doc-name span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.drw-doc-type-pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #eef4ff;
+    color: #1d4ed8;
+    font-size: 0.72rem;
+    font-weight: 650;
+}
+
+.drw-doc-date {
+    color: #94a3b8;
+}
+
+.drw-doc-desc-cell {
+    min-width: 180px;
+}
+
+.drw-doc-desc-input {
+    width: 100%;
+    padding: 5px 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #fff;
+    color: #334155;
+    font-size: 0.8rem;
+    transition: border-color 0.12s ease, box-shadow 0.12s ease;
+}
+
+.drw-doc-desc-input:focus {
+    outline: none;
+    border-color: #93b4f5;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
+
+.drw-doc-actions-col {
+    width: 110px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.drw-doc-action {
+    width: 30px;
+    height: 30px;
+    margin-left: 6px;
+    border: 1px solid #e2e8f0;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 0.8rem;
+    transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.drw-doc-view {
+    color: #27b24d;
+}
+
+.drw-doc-view:hover {
+    background: #eafaf0;
+    border-color: #93b4f5;
+}
+
+.drw-doc-del {
+    color: #dc2626;
+}
+
+.drw-doc-del:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+/* Empty state. */
+.drw-doc-empty {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px 22px;
+    border: 1px dashed #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.84rem;
+    line-height: 1.4;
+}
+
+.drw-doc-empty i {
+    font-size: 1.4rem;
+    color: #94a3b8;
+    flex-shrink: 0;
+}
+
+/* Legacy per-type upload tiles are kept in the DOM (so the existing
+   UploadFile / editor / viewer / save logic keeps working) but moved
+   off-screen. They must stay rendered and clickable, so we position them
+   away rather than using display:none. */
+.drw-doc-scaffold {
+    position: absolute !important;
+    left: -99999px !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    .drw-doc-type-menu {
+        width: 230px;
+    }
+    .drw-doc-name {
+        max-width: 160px;
+    }
+}
+
+/* =========================================================
+   Image Editor Modal
+   ========================================================= */
+.img-ed-dialog {
+    max-width: 860px;
+    width: 95vw;
+}
+
+.img-ed-content {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.22);
+}
+
+/* Header */
+.img-ed-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.img-ed-header-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.img-ed-header-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: rgba(39, 178, 77, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #27b24d;
+    font-size: 0.9rem;
+}
+
+.img-ed-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    margin: 0 0 2px;
+}
+
+.img-ed-subtitle {
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+.img-ed-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    color: #94a3b8;
+    font-size: 0.78rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.img-ed-close:hover { background: rgba(255,255,255,0.18); color: #f1f5f9; }
+
+/* Body layout */
+.img-ed-body {
+    display: flex;
+    height: 500px;
+    background: #0f172a;
+}
+
+/* Sidebar toolbar */
+.img-ed-toolbar {
+    width: 88px;
+    flex-shrink: 0;
+    background: #1e293b;
+    border-right: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 8px;
+    gap: 6px;
+}
+
+.img-ed-tool-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+}
+
+.img-ed-tool-btn {
+    width: 68px;
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.04);
+    color: #94a3b8;
+    font-size: 0.72rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.img-ed-tool-btn i { font-size: 1rem; }
+
+.img-ed-tool-btn:hover {
+    background: rgba(39, 178, 77, 0.15);
+    border-color: rgba(39, 178, 77, 0.3);
+    color: #27b24d;
+}
+
+.img-ed-tool-active {
+    background: rgba(39, 178, 77, 0.2) !important;
+    border-color: #27b24d !important;
+    color: #27b24d !important;
+}
+
+.img-ed-apply-btn {
+    background: rgba(39, 178, 77, 0.2) !important;
+    border-color: #27b24d !important;
+    color: #27b24d !important;
+}
+
+.img-ed-cancel-crop-btn {
+    background: rgba(185, 28, 28, 0.15) !important;
+    border-color: rgba(185, 28, 28, 0.3) !important;
+    color: #f87171 !important;
+}
+
+.img-ed-tool-divider {
+    width: 48px;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 4px 0;
+}
+
+/* Canvas area */
+.img-ed-canvas-area {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+.img-ed-canvas-wrap {
+    position: relative;
+    display: inline-block; /* shrink-wraps canvas exactly */
+    line-height: 0;
+}
+
+.img-ed-crop-cursor { cursor: crosshair; }
+
+.img-ed-canvas {
+    /* Sized by canvas.width/height attributes set in drawImage() — no CSS constraints */
+    display: block;
+    border-radius: 6px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+.img-ed-crop-hint {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.7);
+    color: #fff;
+    font-size: 0.78rem;
+    padding: 6px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+/* Footer */
+.img-ed-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 14px 20px;
+    background: #1e293b;
+    border-top: 1px solid rgba(255,255,255,0.07);
+}
+
+.img-ed-btn-cancel {
+    padding: 9px 22px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 8px;
+    background: transparent;
+    color: #94a3b8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+}
+
+.img-ed-btn-cancel:hover { background: rgba(255,255,255,0.06); color: #f1f5f9; }
+
+.img-ed-btn-done {
+    padding: 9px 22px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #27b24d 0%, #1f9740 100%);
+    color: #fff;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(39, 178, 77, 0.35);
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.img-ed-btn-done:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(39, 178, 77, 0.45);
+}
+
+/* ── Delete Confirmation Modal ───────────────────────────────────────── */
+.drw-confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.50);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    animation: drwFadeIn 0.18s ease;
+}
+
+@keyframes drwFadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.drw-confirm-dialog {
+    background: #ffffff;
+    border-radius: 14px;
+    width: 460px;
+    max-width: calc(100vw - 32px);
+    box-shadow: 0 24px 64px rgba(15, 23, 42, 0.22);
+    overflow: hidden;
+    animation: drwSlideUp 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes drwSlideUp {
+    from { transform: translateY(24px) scale(0.97); opacity: 0; }
+    to   { transform: translateY(0)    scale(1);    opacity: 1; }
+}
+
+/* Header */
+.drw-confirm-header {
+    background: linear-gradient(135deg, #991b1b 0%, #b91c1c 100%);
+    padding: 10px 20px;
+}
+
+.drw-confirm-header-title {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+/* Body */
+.drw-confirm-body {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 28px 24px 20px;
+}
+
+/* Animated trash icon */
+.drw-confirm-icon-wrap {
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+    background: #fff1f2;
+    border: 2px solid #fecdd3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.drw-confirm-trash {
+    font-size: 30px;
+    color: #dc2626;
+    animation: drwTrashWiggle 0.6s ease 0.15s both;
+    transform-origin: top center;
+}
+
+@keyframes drwTrashWiggle {
+    0%   { transform: rotate(0deg)   scale(1);    }
+    15%  { transform: rotate(-15deg) scale(1.1);  }
+    30%  { transform: rotate(15deg)  scale(1.1);  }
+    45%  { transform: rotate(-10deg) scale(1.05); }
+    60%  { transform: rotate(10deg)  scale(1.05); }
+    75%  { transform: rotate(-4deg)  scale(1);    }
+    90%  { transform: rotate(4deg)   scale(1);    }
+    100% { transform: rotate(0deg)   scale(1);    }
+}
+
+/* Text rows */
+.drw-confirm-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.drw-confirm-row1 {
+    font-size: 14px;
+    color: #475569;
+    margin: 0;
+}
+
+.drw-confirm-row2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+    word-break: break-all;
+}
+
+.drw-confirm-row3 {
+    font-size: 13px;
+    color: #94a3b8;
+    margin: 0;
+    font-style: italic;
+}
+
+/* Buttons — bottom right */
+.drw-confirm-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 0 24px 22px;
+}
+
+.drw-confirm-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 20px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+
+.drw-confirm-cancel {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #cbd5e1;
+}
+
+.drw-confirm-cancel:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+.drw-confirm-delete {
+    background: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28);
+}
+
+.drw-confirm-delete:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(220, 38, 38, 0.38);
+}

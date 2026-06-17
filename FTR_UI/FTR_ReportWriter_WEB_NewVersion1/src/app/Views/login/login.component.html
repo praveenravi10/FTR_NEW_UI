@@ -1,0 +1,73 @@
+<div class="login-page">
+
+  <!-- Left panel — branding -->
+  <div class="login-left">
+    <div class="login-brand">
+
+      <img [src]="loginIcon" alt="FTR Illustration" class="login-left-image">
+
+    </div>
+
+    <div class="login-left-footer">
+      <span>Trusted by professionals nationwide</span>
+    </div>
+  </div>
+
+  <!-- Right panel — form -->
+  <div class="login-right">
+    <!-- Logo -->
+    <div class="login-card-logo">
+      <img [src]="logo1Icon" class="login-form-logo" alt="FTR Logo" />
+    </div>
+    <div class="login-card">
+
+      <div class="login-card-header">
+        <h2 class="login-title">Welcome back</h2>
+        <p class="login-subtitle">Sign in to your FTR Report Writer account</p>
+      </div>
+
+      <form name="LoginForm" [formGroup]="LoginForm" (ngSubmit)="AuthenticateUser()">
+
+        <div class="login-field">
+          <label class="login-label">Email / Username</label>
+          <div class="login-input-wrap">
+            <i class="fas fa-envelope login-input-icon"></i>
+            <input type="email" formControlName="EmailId" class="login-input" placeholder="Enter your email"
+              [ngClass]="{'login-input-error': LoginForm.get('EmailId').touched && LoginForm.get('EmailId').invalid}">
+          </div>
+          <div class="login-error-msg" *ngIf="LoginForm.get('EmailId').touched && LoginForm.get('EmailId').invalid">
+            Email / Username is required.
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label class="login-label">Password</label>
+          <div class="login-input-wrap">
+            <i class="fas fa-lock login-input-icon"></i>
+            <input type="password" formControlName="Password" class="login-input" placeholder="Enter your password"
+              [ngClass]="{'login-input-error': LoginForm.get('Password').touched && LoginForm.get('Password').invalid}">
+          </div>
+          <div class="login-error-msg" *ngIf="LoginForm.get('Password').touched && LoginForm.get('Password').invalid">
+            Password is required.
+          </div>
+        </div>
+
+        <div class="login-error-banner" *ngIf="ErrorLabel">
+          <i class="fas fa-exclamation-circle me-2"></i>Invalid email or password. Please try again.
+        </div>
+
+        <button type="submit" class="login-btn">
+          <span>Sign In</span>
+          <i class="fas fa-arrow-right ms-2"></i>
+        </button>
+
+      </form>
+
+    </div>
+  </div>
+
+</div>
+
+<div id="LoginPreLoaderOverlay" style="position: fixed; z-index: 999; top: 300px; left: 48%; display: none;">
+  <img class="center" [src]="Progressbar">
+</div>

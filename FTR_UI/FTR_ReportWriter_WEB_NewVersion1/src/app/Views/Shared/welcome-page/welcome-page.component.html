@@ -1,0 +1,202 @@
+<div class="row form-space">
+  <div class="col-xl-6 col-lg-4 col-md-12 col-sm-12 d-flex align-content-center">
+    <div class="home-content-sec text-center">
+      <div class="col-md-12">
+        <!-- <h1>
+          Welcome to O'Connor & Associates
+        </h1> -->
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-6 col-lg-8 col-md-12 col-sm-12 align-self-center mt-lg-7 mt-0">
+    <div class="col-md-12">
+      <div class="panel panel-default card-view">
+        <div class="panel-wrapper d-block">
+          <div class="panel-body">
+            <form class="form-horizontal" name="LoginForm" [formGroup]="LoginForm"
+              (ngSubmit)="LoginForm.valid && AuthendicateUser()">
+              <div class="form-group row">
+                <label for="staticEmail" class="col-sm-6 col-form-label font-weight-bold font-24">User
+                  Name</label>
+                <div class="col-sm-6">
+                  <input type="text" formControlName="UserName" class="form-control" placeholder="Enter UserName"
+                    [ngClass]="{'is-invalid':LoginForm.get('UserName').touched && LoginForm.get('UserName').invalid}">
+                  <div class="invalid-feedback">
+                    <div>UserName Field is required.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="mt-30"></div>
+              <div class="form-group row">
+                <label style="letter-spacing: 2px;" for="inputPassword"
+                  class="col-sm-6 col-form-label font-weight-bold font-24">Password</label>
+                <div class="col-sm-6">
+                  <input type="Password" formControlName="Password" class="form-control" placeholder="Enter Password"
+                    [ngClass]="{'is-invalid':LoginForm.get('Password').touched && LoginForm.get('Password').invalid}">
+                  <div class="invalid-feedback">
+                    <div>Password Field is required.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group mb-0">
+                <div class="col-sm-12">
+                  <button type="submit" class="btn btn-primary btn-lg" [disabled]="!LoginForm.valid"
+                    style="width: 100%;">Sign
+                    In</button>
+                </div>
+              </div>
+              <div class="form-group row" *ngIf="ErrorLabel">
+                <label style="letter-spacing: 2px;" class="col-sm-12 col-form-label font-weight-bold">Invalid
+                  UserName/Password</label>
+              </div>
+            </form>
+          </div>
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-5 col-5">
+                <button class="sign-up-btn" style="width:auto;" (click)="openSignUp_ModalDialog()">Sign Up</button>
+              </div>
+              <div class="col-lg-7 col-7 text-center">
+                <button class="log-in-btn" style="width:auto;" (click)="openForgotPassword_ModalDialog()">
+                  <span class="psw text-white">Forgot
+                    <a class="text-info">password?</a>
+                  </span>
+                </button>
+                <!-- <a href="#" class="text-dark text-14 font-weight-bold">Forgot Password</a> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- <div id="id01" class="modal">
+        <form class="modal-content animate">
+          <div class="imgcontainer">
+            <span onclick="document.getElementById('id01').style.display='none'" class="close"
+              title="Close Modal">&times;</span>
+
+          </div>
+
+          <div class="container">
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                    Name</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Name">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold"> Email
+                    Id</label>
+                  <div class="col-sm-10">
+                    <input type="email" class="form-control" id="staticEmail" placeholder="Enter Email Id">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold"> Date Of
+                    Birth</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control datepicker-here" data-language='en'
+                      data-date-format="dd - mm - yyyy" id="dp1" placeholder="Enter DOB">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold"> Mobile
+                    Number</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Mobile Number">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                    Password</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Password">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold"> Retype
+                    Password</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Retype Password">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                    City</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter City">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                    State</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter State">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold"> Zip
+                    Code</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Zipcode">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                    Company</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Company Name">
+                  </div>
+                </div>
+                <div class="form-group row">
+                  <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                    Address</label>
+                  <div class="col-sm-10">
+                    <input type="text" class="form-control" id="staticEmail" placeholder="Enter Address">
+                  </div>
+                </div>
+                <div class="mt-4 login-user-create">
+                  <h4 class="text-left">Login Details</h4>
+                  <div class="form-group row">
+                    <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                      Name</label>
+                    <div class="col-sm-10">
+                      <input type="text" class="form-control" id="staticEmail" placeholder="Name">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold">
+                      Password</label>
+                    <div class="col-sm-10">
+                      <input type="text" class="form-control" id="staticEmail" placeholder="Password">
+                    </div>
+                  </div>
+                  <div class="form-group row">
+                    <label for="staticEmail" class="col-sm-2 col-form-label text-dark font-weight-bold"> Retype
+                      Password</label>
+                    <div class="col-sm-10">
+                      <input type="text" class="form-control" id="staticEmail" placeholder="Retype Password">
+                    </div>
+                  </div>
+                  <div class="form-group mb-0">
+                    <div class="col-3 offset-md-5 col-sm-3 col-12">
+                      <button type="button" class="btn btn-primary btn-lg">Create</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="container" style="background-color:#f1f1f1">
+            <button type="button" onclick="document.getElementById('id01').style.display='none'"
+              class="cancelbtn">Cancel</button>
+
+          </div>
+        </form>
+      </div> -->
+  </div>
+</div>
