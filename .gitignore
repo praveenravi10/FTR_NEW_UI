@@ -11,6 +11,36 @@ dist/
 **/dist/
 tmp/
 out-tsc/
+[Bb]in/
+**/[Bb]in/
+[Oo]bj/
+**/[Oo]bj/
+
+# Visual Studio IDE files
+.vs/
+**/.vs/
+*.suo
+*.user
+*.userosscache
+*.rsuser
+
+# MSBuild artifacts
+*.cache
+*.csprojResolveAssemblyReference.cache
+*.csproj.FileListAbsolute.txt
+TempPE/
+TemporaryGeneratedFile_*
+build.force
+
+# Compiled outputs
+*.dll
+*.exe
+*.pdb
+
+# NuGet
+packages/
+!**/packages/repositories.config
+*.nupkg
 
 # Large binary / archive files
 *.rar
@@ -24,8 +54,6 @@ out-tsc/
 !.vscode/launch.json
 !.vscode/extensions.json
 .idea/
-*.suo
-*.user
 
 # OS
 .DS_Store
