@@ -9,8 +9,8 @@
       "Bash(node -e ' *)",
       "Bash(xargs grep -ln \"class WebConfig\\\\|WebConfig {\")",
       "mcp__Claude_in_Chrome__list_connected_browsers",
-      "Read(//c/Thirumurugan/Application Codes/1. UAT/FTR CHECK/FTR_WEB_Angular17/FTR_WEB_UAT/src/app/**)",
-      "Read(//c/Thirumurugan/Application Codes/1. UAT/FTR UAT Merge/FTR_WebAPI_UAT/**)"
+      "Read(//c/Praveen WorkSpace/FTR/FTR_UI/FTR_ReportWriter_WEB_NewVersion1/src/app/**)",
+      "Read(//c/Praveen WorkSpace/FTR/FTR_UI/FTR_WebAPI_UAT/**)"
     ]
   }
 }
